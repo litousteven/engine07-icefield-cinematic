@@ -122,8 +122,10 @@ def main():
 
     # remove unused external datablocks (fonts were converted to meshes)
     for font in list(bpy.data.fonts):
-        if font.users == 0:
+        try:
             bpy.data.fonts.remove(font)
+        except Exception:
+            pass
     for img in list(bpy.data.images):
         if img.users == 0:
             bpy.data.images.remove(img)
