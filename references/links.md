@@ -25,6 +25,7 @@
 | `we1_netflix_trailer_0TDII5IkI3Y.mp4` | *The Wandering Earth* (2019) official trailer，Netflix | https://www.youtube.com/watch?v=0TDII5IkI3Y | 2:06，720p；冰雪/工业/发动机场景氛围 |
 | `we2_cmc_trailer_io2JYRWPrZw.mp4` | *The Wandering Earth 2* 预告片（CMC Pictures） | https://www.youtube.com/watch?v=io2JYRWPrZw | 2:20，720p；巨构尺度和工程内景 |
 | `we1_engine_fireup_clip__SfSS4V5CkI.mp4` | Earth Engine 点火场景剪辑（Trum Porange） | https://www.youtube.com/watch?v=_SfSS4V5CkI | 40s，1280×502；最直接的发动机/光柱参考 |
+| `we1we2_longtake_bili_BV1UV4y1y7g3_1920x864.mp4` | 【4K/60帧】史诗级长镜头：行星发动机+太空电梯（粉丝剪辑；含《流浪地球 1/2》镜头） | https://www.bilibili.com/video/BV1UV4y1y7g3 | 169s，1920×864 AVC（4K/60 需 B 站会员，未下载）；**当前主时刻“雪暴白昼”与动态镜头的主要参考**；0–21s 雪暴地面/航拍，26–29s 橙白核心，32–34s 世界尺度光柱，80–84s 喷口近景 |
 | （未下载） | 《流浪地球》行星发动机版预告（电影流浪地球官方频道） | https://www.youtube.com/watch?v=UIP2ZOezoH0 | 1:14；下载时 YouTube 返回 403，保留链接供人工查看 |
 
 每个视频都已抽取帧到 `references/videos/frames/`：
@@ -32,7 +33,8 @@
 - `we1_*.jpg`：*The Wandering Earth* 预告片，每 8 秒一帧
 - `we2_*.jpg`：*The Wandering Earth 2* 预告片，每 8 秒一帧
 - `we1engine_*.jpg`：发动机点火剪辑，每 2.5 秒一帧
-- 快速浏览：`references/videos/contact_we1.jpg`、`contact_we1engine.jpg`、`contact_we2.jpg`
+- `bili_longtake_*.jpg`：B 站长镜头合辑精选帧（0/3/6/10/14/18/21/26/29/32/34/80/82/150 s），`contact_bili_longtake.jpg` 为每 4 s 缩略表
+- 快速浏览：`references/videos/contact_we1.jpg`、`contact_we1engine.jpg`、`contact_we2.jpg`、`contact_bili_longtake.jpg`
 
 ## 精选参考板
 
