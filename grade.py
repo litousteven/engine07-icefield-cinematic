@@ -46,10 +46,10 @@ def process(t,file):
   bank=clip((y-.36+.189*m)*2.2)*clip((dist-18-z)/45)*clip((abs(x-.51)-.28)*5)
   haze=clip(haze+bank*.84+cloud*.66)
  elif first:
-  haze=clip((1-np.exp(-z*.016))*(.81+.17*m))
+  haze=clip((1-np.exp(-z*.016))*(.70+.17*m))
   center=.5;top=.1
  else:
-  haze=clip((z-16)/83+.051*m+.045)
+  haze=clip((z-16)/107+.04*m+.028)
   center=.53;top=.17
  sky=color(.51,.647,.82)+clip(.94-y+.32*m)[:,:,None]*color(.63,.68,.71)
  sky+=clip(1-x*1.6+.18*m)[:,:,None]*color(.44,.36,.26)
@@ -62,6 +62,14 @@ def process(t,file):
  im=mix(im,sky,(z>5000).astype('f'))
  im+=((far*glow*clip((.25-y)*9) if last else far*glow)[:,:,None]*color(.09,.48,.75))
  if last:
+  # Advect detail along the hot column. The mask comes from the ray-traced plate.
+  arc=clip((im[:,:,2]-2)*.26)*clip((.39-y)*16)*fire
+  flux=.5+.21*np.sin(870*x+2.7*m+18*y+t*.26)+.19*np.sin(361*x+1.6*m+31*y+t*.61)
+  im*=1-(arc*flux)[:,:,None]*color(.67,.27,.09)
+  # Side-lit vapour banks at the outer edge, allowing a clear central silhouette.
+  wind=resize(clouds(h//4,w//4,450+t*1.5)[:,:,None],h,w)[:,:,0]
+  plume=clip((abs(x-center)-.175)*5)*clip((.86-y+.19*wind)*2.41)*clip((.8*m+.63*wind+.31))*.62
+  im=mix(im,color(1.18,1.29,1.48)*(1+.16*wind[:,:,None]),plume)
   d=(x-center)**2+(.42*(y-top))**2
   zblend=clip((z-105)/96)
   beam=np.exp(-((x-center)/.081)**2)*clip((top+.042-y)*15)*zblend
@@ -80,6 +88,7 @@ def process(t,file):
  im=np.maximum(im-.017,0);im=im/(im+.56)
  im=clip(im)**.535
  im*=color(.969,1,1.028)
+ im=clip((im-.48)*1.08+.48)
  im*=clip(1.09-.76*(x-.5)**2-.48*(y-.5)**2)[:,:,None]
  if first or not last:
   rng=np.random.default_rng(741)

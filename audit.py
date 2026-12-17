@@ -37,3 +37,9 @@ for i in range(8):
   p=Vector((rad*math.sin(angle),-rad*math.cos(angle),25))
   assert tree.ray_cast(p,Vector((0,0,-1)),25)[0] is not None
 print("PASS: 8 arm axes, 8 unobstructed bays, 72 approach rays, 32 load paths")
+if len(b.data.scenes)>1:
+ base=b.data.scenes['02 • WEE07 | A–G map archive']
+ for name in ['WEE_Overlay_Target_'+x for x in 'ABCDEFG']+['WEE_Overlay_Route_'+x for x in ['Central','West','East']]+['WEE_C_PumpHall_ShellPumps','WEE_D_Bunker_Interior','WEE_F_Hangar_Shell']:
+  assert base.objects.get(name),name
+ assert not b.data.libraries
+ print("PASS: map scene, A–G, 3 routes, C/D/F geometry and no linked Blender libraries")

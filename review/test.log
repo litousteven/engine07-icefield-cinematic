@@ -1,0 +1,7 @@
+Full decode 432 frames. Min adjacent difference 0.27313432 largest cuts at [ 63  11  12 241 121]
+Stereo samples 864000 peak 0.8611519 RMS 0.16574848
+Still 80 vs decoded mean RGB difference 1.7005597
+Still 216 vs decoded mean RGB difference 1.5958022
+Still 260 vs decoded mean RGB difference 1.5602223
+Still 336 vs decoded mean RGB difference 1.5947294
+Still 415 vs decoded mean RGB difference 1.5587298
