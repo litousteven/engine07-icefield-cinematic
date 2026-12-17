@@ -105,6 +105,8 @@ def main():
                         ob.name.startswith('WEE_FX_Beam') or
                         ob.name.startswith('WEE_FX_Steam') or
                         ob.name in ('WEE_Engine_TowerShaft', 'WEE_Engine_Head',
+                                    'WEE_Engine_LowerCrown', 'WEE_Engine_CrownArms',
+                                    'WEE_Engine_HeadArms',
                                     'WEE_Engine_Sign_ENGINE07', 'WEE_Engine_Sign_CN')):
                     hidden.append((ob, ob.hide_render))
                     ob.hide_render = True

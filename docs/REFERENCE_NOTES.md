@@ -57,6 +57,7 @@
 看这些：
 
 - `references/images/11_engine_image_sina.jpg` — 橙色工业光下的发动机核心/机库：中间是一根巨大的垂直机械柱，四周有多层平台、吊臂、管线和细小的灯点；整体暗、橙、烟雾。
+- **注意：`11_engine_image_sina.jpg` 是行星发动机内部点火系统的结构参考，不是发动机外观参考。** 它只用于 E 喷射控制环/点火核心与室内暖橙工业氛围，不能拿来画外立面或塔顶。
 - `references/videos/frames/we1engine_05.jpg` — 从下仰望的内部空间：巨大的圆筒形/环形舱壁，顶部/远处有青白色点光照，中央竖向机械结构。
 - `references/videos/frames/we1engine_04.jpg` — 结构细节：平台、栏杆、梯子、吊臂、外挂管束，都是“工程设备”而不是流线型装饰。
 
@@ -103,6 +104,7 @@
 - 不要用参考里的外骨骼/人物造型（它们不属于发动机本体；相关不相关素材已从精选集中剔除）。
 - 不要做成干净的 NASA/星际飞船实验室或霓虹赛博城市；《流浪地球》的发动机是**重工业、工程队、钢铁与雪**的气质。
 - 不要把参考的公里级真实尺度直接搬进 Blender 导致地图只剩一个巨大剪影；可玩性优先。
+- 不要混淆参考用途：外观/基座/塔头以 `01_planet_engine_poster_gaobei.jpg`、`12_engine_design_wenhui_a.jpg`、`13_engine_design_wenhui_b.jpg` 为主；`14_engine_design_wenhui_c.jpg` 与 `11_engine_image_sina.jpg` 分别是点火核心井与内部点火系统的结构参考。
 
 ---
 

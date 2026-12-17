@@ -46,17 +46,23 @@ def build_lighting(M, C):
     # base deck cyan accents + collar amber inspection lights
     for deg in (45, 135, 225, 315):
         a = math.radians(deg)
-        add_point_light(f'WEE_Light_Collar_{deg}', (88.0 * math.cos(a), 88.0 * math.sin(a), 26.0),
+        add_point_light(f'WEE_Light_Collar_{deg}', (82.0 * math.cos(a), 82.0 * math.sin(a), 104.0),
                         2.2e5, '#ffab55', radius=4.0, shadow=False, collection=lighting)
     for deg in (0, 90, 180, 270):
         a = math.radians(deg)
-        add_point_light(f'WEE_Light_DeckCyan_{deg}', (102.0 * math.cos(a), 102.0 * math.sin(a), 13.0),
+        add_point_light(f'WEE_Light_DeckCyan_{deg}', (126.0 * math.cos(a), 126.0 * math.sin(a), 11.2),
                         1.1e5, '#9fe8ff', radius=2.5, shadow=False, collection=lighting)
     # E injector warm glow
     add_point_light('WEE_Light_InjectorWarm', (0.0, -55.0, 13.2), 1.3e4, '#ffb05a',
                     radius=3.5, shadow=True, collection=lighting)
     add_point_light('WEE_Light_InjectorFill', (0.0, -55.0, 11.5), 1600.0, '#ffe1b4',
                     radius=1.5, shadow=False, collection=lighting)
+    add_point_light('WEE_Light_InjectorColumn', (0.0, -55.0, 24.0), 4500.0, '#ffb05a',
+                    radius=2.0, shadow=False, collection=lighting)
+    # warm glow under the south bay overhang
+    for sx in (-25.0, 25.0):
+        add_point_light(f'WEE_Light_UnderCrown_{int(sx)}', (sx, -66.0, 54.0), 3.0e4, '#ffab55',
+                        radius=4.0, shadow=False, collection=lighting)
     # red aircraft-warning lights on tower
     for zz, energy in ((180.0, 700.0), (330.0, 900.0), (600.0, 1500.0)):
         add_point_light(f'WEE_Light_TowerBeacon_{int(zz)}', (0.0, -55.0, zz), energy, '#ff4a32',
@@ -148,8 +154,8 @@ def build_steam_volumes(M, C):
         return ob
 
     # E injector well rising steam (warm lit)
-    add_volume_obj('WEE_FX_Steam_E', 'cylinder', (0.0, -55.0, 15.0), M['steam_loose'],
-                   radius=8.0, depth=14.0)
+    add_volume_obj('WEE_FX_Steam_E', 'cylinder', (0.0, -55.0, 15.5), M['steam_loose'],
+                   radius=6.5, depth=13.0)
     # pump hall interior steam near ventricle vents
     add_volume_obj('WEE_FX_Steam_PumpHall', 'box', (-177.0, -87.0, 7.0), M['steam'],
                    size=(11.0, 6.0, 9.0))

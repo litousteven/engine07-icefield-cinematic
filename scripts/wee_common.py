@@ -615,6 +615,7 @@ def add_text(name, body, location, normal=(0, -1, 0), size=4.0, material=None,
     cu.align_x = align
     cu.align_y = 'CENTER'
     cu.extrude = extrude
+    cu.resolution_u = 2
     f = get_font(font)
     if f is not None:
         cu.font = f

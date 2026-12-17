@@ -143,47 +143,71 @@ def build_distant_engines(M, C):
     ]
     static_builder = Builder()
     for i, (x, y, h, r) in enumerate(specs):
-        # base + sloped skirt
-        static_builder.cylinder((x, y, 5.0), r, 10.0, M['concrete_dark'], segments=26)
-        static_builder.cylinder((x, y, 10.0 + 26.0), r * 0.95, 52.0, M['concrete_dark'],
-                                segments=26, top_radius=r * 0.38)
-        # collar
-        static_builder.cylinder((x, y, 75.0), r * 0.64, 28.0, M['steel_dark'], segments=26)
-        # shaft
-        shaft_bottom = 60.0
-        shaft_top = h * 0.65
-        static_builder.cylinder((x, y, (shaft_bottom + shaft_top) * 0.5), r * 0.36,
-                                shaft_top - shaft_bottom, M['steel_dark'], segments=24)
-        # rings
-        for frac in (0.34, 0.47, 0.58):
-            static_builder.cylinder((x, y, h * frac), r * 0.40, 9.0, M['steel'], segments=24)
-        # head tiers
-        tiers = [
-            (0.65 * h, 0.09 * h, 0.60 * r, M['steel_dark']),
-            (0.74 * h, 0.11 * h, 0.72 * r, M['steel_dark']),
-            (0.85 * h, 0.08 * h, 0.62 * r, M['steel']),
-            (0.93 * h, 0.07 * h, 0.46 * r, M['steel_dark']),
-        ]
-        for (zc, depth, rad, mat) in tiers:
-            static_builder.cylinder((x, y, zc), rad, depth, mat, segments=26)
-        # four simple fins around the collar/head silhouette
+        # wide low saucer base (reference 12) with radial arms
+        static_builder.cylinder((x, y, 4.0), r, 8.0, M['concrete_dark'], segments=26)
+        static_builder.cylinder((x, y, 8.0 + 25.0), r * 0.96, 50.0, M['concrete_dark'],
+                                segments=26, top_radius=r * 0.42)
         for deg in (45, 135, 225, 315):
             a = math.radians(deg)
-            cx, cy = x + math.cos(a) * r * 0.48, y + math.sin(a) * r * 0.48
-            static_builder.box((cx, cy, h * 0.26), (r * 0.55, r * 0.14, h * 0.38),
+            cx, cy = x + math.cos(a) * r * 0.62, y + math.sin(a) * r * 0.62
+            static_builder.box((cx, cy, 24.0), (r * 0.62, r * 0.16, 18.0),
                                M['steel_dark'], rot_z=a)
-        # small warning lights
-        for zz in (h * 0.70, h * 0.78, h * 0.96):
-            static_builder.sphere((x + r * 0.52, y, zz), 2.8, M['beacon_red'], segments=8, rings=5)
-        static_builder.sphere((x, y - r * 0.69, h * 0.82), 2.6, M['lamp_amber'], segments=8, rings=5)
+            static_builder.box((cx, cy, 34.0), (r * 0.40, r * 0.10, 5.0),
+                               M['steel'], rot_z=a)
+        # lower crown drum + brim + flared cup (reference 13 silhouette)
+        static_builder.cylinder((x, y, 68.0), r * 0.46, 20.0, M['steel_dark'], segments=26)
+        static_builder.cylinder((x, y, 86.0), r * 0.55, 7.0, M['steel_dark'], segments=26)
+        static_builder.cylinder((x, y, 102.0), r * 0.42, 25.0, M['steel_dark'],
+                                segments=26, top_radius=r * 0.50)
+        static_builder.cylinder((x, y, 117.0), r * 0.51, 6.0, M['steel'], segments=26)
+        for deg in (30, 90, 150, 210, 270, 330):
+            a = math.radians(deg)
+            cx, cy = x + math.cos(a) * r * 0.66, y + math.sin(a) * r * 0.66
+            static_builder.box((cx, cy, 96.0), (r * 0.30, r * 0.15, 9.0), M['steel_dark'], rot_z=a)
+            static_builder.box((cx, cy, 104.0), (r * 0.14, r * 0.13, 4.0), M['steel'], rot_z=a)
+        # slender shaft with collars
+        shaft_bottom = 120.0
+        shaft_top = h * 0.64
+        static_builder.cylinder((x, y, (shaft_bottom + shaft_top) * 0.5), r * 0.28,
+                                shaft_top - shaft_bottom, M['steel_dark'], segments=24)
+        for frac in (0.28, 0.40, 0.52):
+            static_builder.cylinder((x, y, h * frac), r * 0.32, 5.0, M['steel'], segments=24)
+        for deg in (0, 90, 180, 270):
+            a = math.radians(deg)
+            cx, cy = x + math.cos(a) * r * 0.30, y + math.sin(a) * r * 0.30
+            static_builder.box((cx, cy, (shaft_bottom + shaft_top) * 0.5),
+                               (r * 0.10, r * 0.07, shaft_top - shaft_bottom),
+                               M['steel_dark'], rot_z=a)
+        # wide top injector head (cup + brim + crenellation cue)
+        tiers = [
+            (h * 0.665, h * 0.045, r * 0.38, r * 0.42, M['steel_dark']),
+            (h * 0.700, h * 0.030, r * 0.50, r * 0.50, M['steel_dark']),
+            (h * 0.735, h * 0.040, r * 0.44, r * 0.44, M['steel']),
+            (h * 0.790, h * 0.080, r * 0.44, r * 0.52, M['steel_dark']),
+            (h * 0.855, h * 0.060, r * 0.52, r * 0.53, M['steel']),
+            (h * 0.900, h * 0.050, r * 0.40, r * 0.40, M['steel_dark']),
+            (h * 0.945, h * 0.045, r * 0.32, r * 0.30, M['steel_light']),
+            (h * 0.975, h * 0.030, r * 0.24, r * 0.20, M['steel_dark']),
+        ]
+        for (zc, depth, rad, top_rad, mat) in tiers:
+            static_builder.cylinder((x, y, zc), rad, depth, mat, segments=26, top_radius=top_rad)
+        for deg in (45, 135, 225, 315):
+            a = math.radians(deg)
+            cx, cy = x + math.cos(a) * r * 0.60, y + math.sin(a) * r * 0.60
+            static_builder.box((cx, cy, h * 0.82), (r * 0.26, r * 0.13, h * 0.075),
+                               M['steel_dark'], rot_z=a)
+        # warning lights
+        for zz in (h * 0.52, h * 0.70, h * 0.93):
+            static_builder.sphere((x + r * 0.51, y, zz), 2.8, M['beacon_red'], segments=8, rings=5)
+        static_builder.sphere((x, y - r * 0.64, h * 0.76), 2.6, M['lamp_amber'], segments=8, rings=5)
         # beam (separate object so materials can differ / animate)
         bb = Builder()
         top_z = 2400.0
-        depth = top_z - h * 0.97
+        depth = top_z - h * 0.985
         mat = M['beam_far_a'] if i % 2 == 0 else M['beam_far_b']
         bb.cylinder((0.0, 0.0, 0.0), max(5.0, r * 0.20), depth, mat, segments=14,
                     top_radius=max(7.0, r * 0.33))
         bo = obj_from_builder(bb, f'WEE_DistantEngine_Beam_{i:02d}', distant,
-                              location=(x, y, h * 0.97 + depth * 0.5))
+                              location=(x, y, h * 0.985 + depth * 0.5))
         bo['wee_asset'] = 'distant_beam'
     obj_from_builder(static_builder, 'WEE_DistantEngines_Silhouettes', distant)
