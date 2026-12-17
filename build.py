@@ -3,7 +3,7 @@ from math import *
 from mathutils import Vector
 b.ops.wm.read_factory_settings(use_empty=True)
 s=b.context.scene
-r=s.render;r.engine='CYCLES';s.cycles.samples=2;s.cycles.max_bounces=1;s.cycles.use_denoising=False
+r=s.render;r.engine='CYCLES';s.cycles.samples=2;s.cycles.max_bounces=0;s.cycles.use_denoising=False
 r.resolution_x=1920;r.resolution_y=804;r.resolution_percentage=50;r.fps=24;s.frame_end=432
 s.world=b.data.worlds.new('Polar dusk');s.world.color=(.32,.48,.68)
 random.seed(47);U=random.uniform;C=random.choice
@@ -14,7 +14,7 @@ def mat(name,color,e=0):
  if e:
   p.inputs['Emission Color'].default_value=(*color,1);p.inputs['Emission Strength'].default_value=e;m.cycles.emission_sampling='NONE'
  materials.append(m);return len(materials)-1
-dark,steel,ice,grey,rust,amber,red,blue,white=[mat(*a) for a in [('Graphite',(.034,.045,.06)),('Alloy',(.14,.17,.19)),('Frost',(.73,.83,.94)),('Concrete',(.32,.35,.37)),('Oxide',(.49,.16,.036)),('Sodium',(1,.34,.06),6),('Brake',(1,.012,.003),9),('Arc',(.09,.62,1),4),('Core',(.65,.97,1),10)]]
+dark,steel,ice,grey,rust,amber,red,blue,white=[mat(*a) for a in [('Graphite',(.034,.045,.06)),('Alloy',(.14,.17,.19)),('Frost',(.73,.83,.94)),('Concrete',(.32,.35,.37)),('Oxide',(.49,.16,.036)),('Sodium',(1,.34,.06),6),('Brake',(1,.012,.003),9),('Arc',(.09,.62,1),4),('Core',(.49,.9,1),8)]]
 v=[];f=[];ids=[];a=0
 def pt(x,y,z):return (x*cos(a)+y*sin(a),x*sin(a)-y*cos(a),z)
 def add(V,F,m):
@@ -37,7 +37,7 @@ def rod(p,q,r,m,n=8):
  prism([c+x*cos(i*tau/n)+y*sin(i*tau/n) for c in (l,h) for i in range(n)],m)
 def key(o,k,t,val):
  setattr(o,k,val);o.keyframe_insert(data_path=k,frame=t)
-ring(390,-7,7,ice,50.65,256)
+ring(550,-7,7,ice,50.2,256)
 flush('00 | Snowfield')
 exec(compile(open('saucer.py').read(),'saucer.py','exec'))
 r=s.render
@@ -97,15 +97,9 @@ for i in range(192):
  box(0,17,12.33,.5,.5,.51,steel)
 ring(16.45,17.35,.1,grey,16);ring(16.55,15.84,.23,steel,15)
 flush('05 | Ceramic vanes • piston packs • grilles')
+exec(compile(open('trim.py').read(),'trim.py','exec'))
 for i in range(8):
  a=(i+.5)*pi/4
- for j in [-1,1]:
-  for k in range(0):
-   y=15+k*.67;z=7.95-(y-31)*.32
-   box(j*(3.25+k*.052),y,z,1.8,.58,.13,C([grey,steel,ice]))
-   box(j*(1.55+k*.01),y,z-1.05,.12,.64,.14,C([dark,grey,amber]))
-   if k%4==0:box(j*(3+k*.054),y,z+.18,.4,.45,.32,steel)
-
  a=i*pi/4
  for k in range(140):
   y=U(19,46);x=C([-1,1])*U(3.12,y*.184);h=U(5,10)
@@ -116,18 +110,12 @@ for i in range(8):
   for k in range(17):
    y=19+1.6*k
    box(j*2.35,y,2.15,.42,.4,4.7,steel)
-   box(j*2.35,y,4.6,.6,.55,.15,amber)
+   box(j*2.35,y,4.6,.21,.29,.08,amber)
   box(j*2.35,32,4,.34,27,.56,dark)
 for i in range(360):
  a=i*tau/360
  box(0,49.6,-1,.76,1,2.7,C([grey,steel]))
  if i%3==0:box(0,49,.36,.19,.3,.2,amber)
- for j in range(1):
-  y=U(57,109)
-  if min(a,tau-a)<.05:continue
-  h=U(.16,1.46)
-  box(0,y,h*.5,1.1,1.5,h,steel);box(0,y,h,1.15,1.6,.13,ice)
-  box(0,y+.76,h*.7,.9,.03,.09,C([amber,blue,dark]))
 flush('06 | Refinery • intake galleries')
 a=0
 for j in [-1,1]:
@@ -170,15 +158,15 @@ for k in range(8):box(0,.74-k*.13,1.94,.66,.08,.08,grey)
 truck=flush('04 | Crawler')
 key(truck,'location',1,(0,-91,0));key(truck,'location',120,(0,-58,0))
 b.ops.object.light_add(type='SUN',rotation=(.95,-.6,-.3));sun=b.context.object;sun.data.energy=4;sun.data.color=(1,.68,.44)
-for start,end,lens,A,B in [(1,120,24,((-.65,-97,2.18),(0,-79,3.3)),((.45,-65,2.55),(0,-46,3.54))),(121,240,23,((-12,-33,14),(0,-14,16)),((6,-35,23),(0,-8,19.3))),(241,432,55,((45,-177,84),(-1,0,8)),((64,-231,105),(-8,0,10)))]:
+for start,end,lens,A,B in [(1,120,22,((-.65,-97,2.18),(0,-79,3.3)),((.45,-65,2.55),(0,-46,4.18))),(121,240,23,((-13,-35,14),(0,-12,17)),((9,-35,29),(0,-5,19.3))),(241,432,49,((52,-183,79),(-1,0,5)),((88,-231,87),(-11,0,7)))]:
  b.ops.object.camera_add();cam=b.context.object;cam.data.lens=lens;cam.data.clip_end=1600
  for t,(pos,target) in [(start,A),(end,B)]:
   key(cam,'location',t,pos);key(cam,'rotation_euler',t,(Vector(target)-Vector(pos)).to_track_quat('-Z','Y').to_euler())
  s.timeline_markers.new(str(start),frame=start).camera=cam
  if start==1:s.camera=cam
 s.world.use_nodes=True
-s.world.node_tree.nodes.get('Background').inputs[0].default_value=(.63,.72,.82,1)
-sun.data.energy=1.24;sun.rotation_euler=(1.34,-.87,-1.23);sun.data.angle=.42;sun.data.color=(.88,.94,1)
+s.world.node_tree.nodes.get('Background').inputs[0].default_value=(.92,1.02,1.15,1)
+sun.data.energy=2.05;sun.rotation_euler=(1.34,-.87,-1.23);sun.data.angle=.42;sun.data.color=(.88,.94,1)
 s.view_settings.exposure=-.27
 r.film_transparent=True
 s.cycles.samples=4
@@ -207,14 +195,14 @@ for i in range(3):
 a=0
 # The plasma starts at the upper face of the matrix. It is tapered,
 # with a white inner column and staggered strips inside a broader cyan edge.
-lathe([(0,0),(10.7,0),(10.45,3),(9.14,17),(8.4,108),(0,108)],blue,128)
+lathe([(.1,0),(10.7,0),(10.45,3),(9.14,17),(8.4,108),(.1,108)],white,128)
 lathe([(0,-.015),(9.18,-.015),(9.06,7),(8.07,26),(7.9,110),(0,110)],white,112)
 for k in range(210):
  a=k*tau/210
  z=U(1,29)
- rod((0,10.56,.12),(U(-.12,.12),U(8.62,9.03),U(63,112)),U(.018,.073),C([blue,white,blue]),5)
+ rod((0,10.56,.12),(U(-.12,.12),U(8.62,9.03),U(63,112)),U(.026,.127),C([blue,white,blue]),5)
 jet=flush('08 | Plasma')
-jet.location.z=22.43
+jet.location.z=22.29
 jet.hide_render=True
 jet.keyframe_insert(data_path='hide_render',frame=285)
 jet.hide_render=False
@@ -241,31 +229,9 @@ for i in range(180):
   add([peak(t,j),peak(t,j+1),peak(t+tau/180,j+1),peak(t+tau/180,j)],[(0,1,2),(0,2,3)],ice)
 flush('09 | Permafrost')
 
-# add industrial rooftops and transfer conduits
-random.seed(778)
-for i in range(96):
- a=U(.057,tau-.057)
- y=U(51,103);h=U(.6,2.2);w=U(.45,1.3)
- box(0,y,h/2,w,2.4,h,steel)
- box(0,y,h+.01,w+.04,2.45,.07,grey)
- for k in range(3):
-  box(U(-.12,.12),y-.7+k*.68,h+.14,.37,.45,.26,C([grey,steel,dark]))
-  box(0,y+1.23,h-.14-k*.16,w*.74,.04,.055,C([dark,amber,dark,blue,steel]))
- if i%3==0:
-  rod((0,y,h),(0,y,h+1.47),.087,dark,6)
-  box(0,y,h+1.5,.075,.075,.075,red)
-for i in range(8):
- a=(i+.5)*tau/8
- for j in [-1,1]:
-  rod((j*.26,49,2.5),(j*.26,110,2.5),.16,steel)
- for k in range(16):
-  y=50+3.9*k
-  box(0,y,1.2,.26,.34,2.5,grey)
-  box(0,y,2.38,1.24,.39,.45,dark)
-  box(.52,y,2.65,.12,.19,.096,amber)
-flush('10 | District heating • stacks • roof plant')
-s.frame_set(1)
-s.camera=s.timeline_markers.get("1").camera
+exec(compile(open('district.py').read(),'district.py','exec'))
+s.frame_set(266)
+s.camera=s.timeline_markers.get("241").camera
 # Give each system a clear editing collection for review and downstream work.
 groups={}
 for title in ['13 | Socket locks','00 | Snowfield','01 | Armoured saucer rim and crown','11 | Eight tapered load arms • anchor shoes • arched bays','02 | Locking arms','05 | Ceramic vanes • piston packs • grilles','12 | Circular matrix • perimeter armour','06 | Refinery • intake galleries','07 | Runway luminaires','03 | Viaduct','04 | Crawler','08 | Plasma','09 | Permafrost','10 | District heating • stacks • roof plant','CAM |']: 
@@ -291,6 +257,7 @@ for ob in list(s.objects):
  for c in list(ob.users_collection):c.objects.unlink(ob)
  group.objects.link(ob)
 if 'review' in sys.argv:
+ s.frame_set(1)
  for ob in s.objects:
   if ob.type=='MESH' and (ob.name[:2] not in ('01','02','05','11','12','13','00') or ob.get('distant')):ob.hide_render=True
  for m in materials:

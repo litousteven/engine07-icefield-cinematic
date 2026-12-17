@@ -37,48 +37,47 @@ def process(t,file):
  # depth falloff and low drifting fog
  if last:
   u=clip((t-241)/191);u=u*u*(3-2*u)
-  dist=168+49*u
-  depth=clip((z-dist-15)/120)
-  haze=clip(.06+depth*.89+.04*m)
-  center=.635+.016*u;top=.31+.026*u
-  bank=clip((y-.55+.115*m)*2.65)*clip((z-dist+65)/65)*.78
-  haze=clip(haze+bank*.64+.23*clip((y-.4)*6)*clip((.48-x)*6))
+  dist=206+56*u
+  depth=clip((z-dist-33)/97)
+  haze=clip(.034+depth*.90+.024*m)
+  center=.507+.05*u;top=.235+.06*u
+  # A low cloud bank drifts behind the far rim and breaks around the jet.
+  cloud=clip((.42+.159*m-y)*3.4)*clip((z-dist+6)/59)
+  bank=clip((y-.36+.189*m)*2.2)*clip((dist-18-z)/45)*clip((abs(x-.51)-.28)*5)
+  haze=clip(haze+bank*.84+cloud*.66)
  elif first:
-  haze=clip((1-np.exp(-z*.018))*(.8+.16*m))
+  haze=clip((1-np.exp(-z*.016))*(.81+.17*m))
   center=.5;top=.1
  else:
-  haze=clip((z-12)/67+.06*m+.04)
-  center=.53;top=.105
- sky=color(.079,.154,.222)+clip(.64-y+.18*m)[:,:,None]*color(.18,.22,.24)
- sky+=clip(1-x*1.6+.17*m)[:,:,None]*color(.24,.119,.037)
+  haze=clip((z-16)/83+.051*m+.045)
+  center=.53;top=.17
+ sky=color(.51,.647,.82)+clip(.94-y+.32*m)[:,:,None]*color(.63,.68,.71)
+ sky+=clip(1-x*1.6+.18*m)[:,:,None]*color(.44,.36,.26)
  if last:
-  sky*=.55
-  sky+=clip(.42-y+.11*m)[:,:,None]*color(.26,.12,.038)
-  sky+=bank[:,:,None]*color(.06,.069,.083)
- fog=sky*(.78+.12*m[:,:,None])
+  sky+=bank[:,:,None]*color(.24,.24,.23)
+ fog=sky*(.62+.109*m[:,:,None])
  far=z>350 if last else z>170
  glow=clip((im[:,:,2]-1)*.34)
  im=mix(im,fog,haze)
  im=mix(im,sky,(z>5000).astype('f'))
  im+=((far*glow*clip((.25-y)*9) if last else far*glow)[:,:,None]*color(.18,.88,1.34))
- # heat shimmer and plasma radiance
  if last:
   d=(x-center)**2+(.42*(y-top))**2
-  beam=np.exp(-((x-center)/.132)**2)*clip((top+.07-y)*12)
-  im+=(fire*beam*(1+.22*m))[:,:,None]*color(.015,.33,.62)
-  im+=(fire*np.exp(-d/.017)*(1.2+.22*m))[:,:,None]*color(.018,.18,.38)
+  beam=np.exp(-((x-center)/.081)**2)*clip((top+.042-y)*15)
+  im+=(fire*beam*(1+.22*m))[:,:,None]*color(.03,.54,1.1)
+  im+=(fire*np.exp(-d/.009)*(1.2+.22*m))[:,:,None]*color(.012,.18,.39)
   im+=color(.37,.65,.85)*hot*.87
  if not first:
-  thermal=heat*np.exp(-((x-center)/(.16 if last else .38))**2-((y-top)/.13)**2)
-  im+=thermal[:,:,None]*color(.77,.12,.012)
+  thermal=heat*np.exp(-((x-center)/(.086 if last else .29))**2-((y-top)/.106)**2)
+  im+=thermal[:,:,None]*color(.91,.213,.025)
  # optical diffusion
  sm=im[:h//3*3,:w//3*3].reshape(h//3,3,w//3,3,3).mean((1,3))
- bright=np.maximum(sm-.48,0)
+ bright=np.maximum(sm-1.75,0)
  bloom=blur(blur(bright,2),2)*.49+blur(blur(bright,11),15)*.29+blur(blur(bright,32),28)*.14
  im+=resize(bloom,h,w)
- im=im/(im+.66)
- im=clip(im)**.56
- im*=color(.9,1,1.04)
+ im=np.maximum(im-.017,0);im=im/(im+.49)
+ im=clip(im)**.535
+ im*=color(.969,1,1.028)
  im*=clip(1.09-.76*(x-.5)**2-.48*(y-.5)**2)[:,:,None]
  if first or not last:
   rng=np.random.default_rng(741)
@@ -91,6 +90,6 @@ def process(t,file):
  return (clip(im)*255+.5).astype('uint8')
 if __name__=='__main__':
  for arg in sys.argv[1:]:
-  t=int(arg);file=('hero' if t>240 else 'frames')+f'/f{t:04}.exr'
+  t=int(arg);file='v3'+f'/f{t:04}.exr'
   a=process(t,file);h,w=a.shape[:2]
   sp.run(['./ff','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{w}x{h}','-i','-','-vf','scale=960:402',f'g{t}.png'],input=a.tobytes(),check=True)
