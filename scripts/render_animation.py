@@ -86,7 +86,7 @@ def main():
         for ob in bpy.data.objects:
             if (ob.name.startswith('WEE_PFX_SnowEmitter') or
                     ob.name.startswith('WEE_FX_Beam') or
-                    ob.name in ('WEE_Engine_Crown', 'WEE_Engine_CrownArms',
+                    ob.name in ('WEE_Engine_Crown', 'WEE_Engine_ArmPods',
                                 'WEE_Engine_Sign_ENGINE07', 'WEE_Engine_Sign_CN')):
                 ob.hide_render = True
             # keep steam + beams so the map still pulses

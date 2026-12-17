@@ -620,11 +620,11 @@ def _build_arms(M, C, engine):
         for r, zt, wt, _ in stations[1:6:2]:
             B.sphere(_radial(a, r, zt + 0.5, -wt * 0.95), 0.28, M['lamp_amber'], segments=7, rings=4)
         # vertical buttress blade fin continuing up the crown wall
-        pts_fin = [(70.0, 38.5), (66.5, 48.0), (63.0, 59.0), (59.5, 69.0),
-                   (56.0, 68.2), (57.0, 57.0), (61.0, 45.0)]
-        _blade_fin(B, M, deg, pts_fin, 1.20, M['hull_mid'])
-        pts_fin2 = [(67.0, 43.0), (64.0, 53.0), (61.0, 64.5), (59.2, 64.0), (60.5, 53.0), (63.5, 43.0)]
-        _blade_fin(B, M, deg, pts_fin2, 1.50, M['hull_dark'])
+        pts_fin = [(68.0, 38.8), (64.5, 46.0), (61.0, 55.0), (57.5, 67.1),
+                   (54.0, 66.6), (55.0, 54.0), (59.0, 43.0)]
+        _blade_fin(B, M, deg, pts_fin, 1.15, M['hull_mid'])
+        pts_fin2 = [(65.5, 42.0), (62.5, 50.0), (59.2, 61.0), (57.6, 60.6), (58.8, 50.0), (62.0, 42.0)]
+        _blade_fin(B, M, deg, pts_fin2, 1.45, M['hull_dark'])
     obj_from_builder(B, 'WEE_Engine_RadialArms', engine)
 
 
@@ -686,11 +686,14 @@ def _crown_arm(B, M, a, z0=91.0, rs=58.0, re=70.0, rp=82.0):
 
 
 def _build_crown(M, C, engine, vfx):
-    """v5 ring crown: compact canopy (R68, not 92) on a low neck, narrower
-    upper drum (R39.5-43.5) and beam. Matches the 02/07 flat silhouette and
-    13 crown detail."""
+    """v6 low, flat-crown silhouette per user feedback on ref 07/02/13.
+
+    No giant umbrella/saucer overhang: only a compact machined flange collar
+    (R58.8) slightly wider than the squat upper crown drum (R43-46).  The whole
+    crown is low (top ~113 m) so the flat ~28 degree wedge base dominates.
+    """
     B = Builder()
-    # ---------------- foot ring + louver modules on the saucer top -----------
+    # ---------------- foot ring + low louver modules ---------------------------
     _revolve(B, [(39.0, 44.0), (42.5, 43.2), (47.0, 44.0), (49.4, 46.0), (50.0, 49.5),
                  (49.2, 52.5), (46.5, 54.0), (42.0, 54.2), (39.0, 52.8)], 112, M['hull_dark'])
     for k in range(20):
@@ -701,96 +704,58 @@ def _build_crown(M, C, engine, vfx):
         if k % 3 == 0:
             B.sphere(_radial(a, 52.8, 53.4), 0.22, M['lamp_amber'], segments=7, rings=4)
     # low shoulder ring
-    _revolve(B, [(40.0, 52.8), (45.0, 52.4), (50.0, 53.2), (52.8, 55.0), (53.8, 57.5),
-                 (53.0, 60.0), (49.0, 61.0), (44.0, 60.8), (40.0, 59.6)], 112, M['hull'])
-    # narrow recessed neck
-    B.cylinder((0.0, 0.0, 65.0), 42.0, 14.0, M['hull_dark'], segments=112)
-    for k in range(42):
-        a = math.radians(k * 360.0 / 42.0 + 4.0)
-        _arc_box(B, a, 42.4, 65.0, 0.7, 1.2, 12.0, M['hull_mid'] if k % 4 else M['hull'])
+    _revolve(B, [(40.0, 52.8), (45.0, 52.4), (50.0, 53.2), (53.8, 55.0), (55.0, 57.4),
+                 (54.4, 59.8), (50.0, 60.8), (44.0, 60.6), (40.0, 59.4)], 112, M['hull'])
+    # short recessed neck (z60..67)
+    B.cylinder((0.0, 0.0, 63.8), 44.0, 8.4, M['hull_dark'], segments=112)
+    for k in range(44):
+        a = math.radians(k * 360.0 / 44.0 + 4.0)
+        _arc_box(B, a, 44.3, 63.8, 0.65, 1.15, 7.4, M['hull_mid'] if k % 4 else M['hull'])
     for k in range(12):
         a = math.radians(k * 30.0 + 7.5)
-        _arc_box(B, a, 42.65, 65.0, 0.35, 6.4, 2.2, M['grille'])
+        _arc_box(B, a, 44.55, 63.8, 0.32, 6.4, 2.0, M['grille'])
+    # machined shoulder ring supporting the compact flange
+    _revolve(B, [(40.0, 66.4), (45.0, 66.1), (50.5, 66.9), (54.6, 68.2), (55.4, 69.8),
+                 (54.0, 71.0), (48.0, 70.4), (40.0, 69.6)], 112, M['hull_light'])
+
+    # ---------------- compact stepped flange collar (R58.8, no long canopy) -------
+    # under-skirt flare + thick machined rim + vent slots
+    _revolve(B, [(44.0, 68.4), (49.0, 68.2), (54.0, 69.2), (57.6, 71.0), (58.8, 73.0),
+                 (58.8, 74.2), (57.6, 75.2), (52.0, 75.8), (46.0, 75.0), (44.0, 74.2)],
+             120, M['hull'])
+    # bright machined lip ring on top of flange
+    _revolve(B, [(48.0, 75.2), (53.0, 75.0), (57.2, 75.4), (59.0, 76.4), (59.2, 77.6),
+                 (58.2, 78.6), (53.0, 78.0), (48.0, 77.4)], 120, M['hull_light'])
+    # outer flange rim: armor segments, vent slots, snow dusting
+    for k in range(60):
+        a = math.radians(k * 6.0 + 3.0)
+        _arc_box(B, a, 58.65, 73.4, 0.55, 4.5, 1.2, M['hull_mid'] if k % 3 else M['hull'])
+        _arc_box(B, a, 59.2, 73.4, 0.25, 3.8, 0.45, M['grille'] if k % 2 else M['hull_dark'])
+        if k % 5 == 1:
+            _arc_box(B, a, 58.6, 77.2, 0.9, 3.6, 0.25, M['snow_soft'])
+    # small radial ribs on flange top ring (between drum and rim)
+    for k in range(36):
+        a = math.radians(k * 10.0 + 5.0)
+        B.box(_radial(a, 51.4, 77.15), (9.2, 0.50, 0.34), M['hull_mid'], rot_z=a)
         if k % 3 == 0:
-            _arc_box(B, a, 43.5, 62.5, 1.0, 4.6, 2.4, M['hull_mid'])
-    # upper shoulder ring under the canopy
-    _revolve(B, [(39.5, 71.0), (44.0, 70.6), (48.8, 71.4), (51.4, 73.2), (52.0, 75.0),
-                 (50.4, 76.2), (45.0, 75.4), (39.5, 74.4)], 112, M['hull_light'])
-
-    # ---------------- compact overhanging canopy (R68) --------------------------
-    canopy_profile = [
-        (40.0, 72.0), (45.6, 72.3), (53.7, 74.1), (61.9, 76.5), (66.6, 78.6),
-        (67.9, 80.4), (68.0, 82.4), (67.3, 84.0), (64.3, 84.2), (59.6, 84.9),
-        (51.4, 86.7), (45.6, 88.2), (40.3, 88.3),
-    ]
-    _revolve(B, canopy_profile, 120, M['hull_mid'])
-
-    def canopy_z(r):
-        return 88.4 - (r - 43.0) * 0.19
-
-    # layered rim / lip ring
-    _revolve(B, [(64.5, 83.0), (65.8, 83.6), (67.3, 82.9), (68.2, 81.5), (68.2, 80.0),
-                 (67.2, 78.4), (65.6, 77.6), (64.0, 78.6), (64.0, 81.8)], 120, M['hull_light'])
-    # armor tiles on canopy top
-    bands = [(40.8, 48.5, 20), (48.5, 55.5, 24), (55.5, 62.0, 28), (62.0, 67.2, 28)]
-    for bi, (r0, r1, count) in enumerate(bands):
-        step = 2.0 * math.pi / count
-        for k in range(count):
-            a0 = k * step + math.radians(0.3)
-            a1 = (k + 1) * step - math.radians(0.3)
-            mat = [M['hull'], M['hull_mid'], M['hull_light'], M['hull_mid'], M['hull']][(k + bi * 2) % 5]
-            off = 0.30 + (0.16 if (k + bi) % 4 == 0 else 0.0)
-            _dome_patch(B, r0 + 0.3, r1 - 0.3, a0, a1, canopy_z, off, 0.38, mat,
-                        M['hull_dark'], nr=3, na=3)
-            if bi == 3 and k % 4 == 0:
-                _dome_patch(B, r0 + 0.8, r1 - 0.9, a0 + math.radians(1.0), a1 - math.radians(1.0),
-                            canopy_z, off + 0.09, 0.20, M['snow_soft'], M['snow_cap'],
-                            nr=2, na=3)
-            if bi == 2 and k % 7 == 3:
-                _dome_patch(B, r0 + 1.5, r1 - 1.5, a0 + math.radians(1.6), a1 - math.radians(1.6),
-                            canopy_z, off + 0.09, 0.16, M['grille'], M['hull_dark'],
-                            nr=2, na=2)
-            if bi == 1 and k % 5 == 1:
-                _dome_patch(B, r0 + 1.3, r1 - 1.3, a0 + math.radians(1.5), a1 - math.radians(1.5),
-                            canopy_z, off + 0.09, 0.18, M['hull_light'], M['hull_dark'],
-                            nr=2, na=2)
-    # underside ribs, ring beams and hanging lamps
+            B.box(_radial(a, 54.0, 77.34), (2.0, 1.4, 0.25), M['grille'], rot_z=a)
+    # underside vent boxes / warm lamps (short, tucked under flange)
     for k in range(24):
         a = math.radians(k * 15.0 + 7.5)
-        B.cylinder_between(_radial(a, 41.0, 72.1), _radial(a, 64.5, 77.9), 0.24, M['hull_mid'],
-                           segments=6)
-        B.cylinder_between(_radial(a, 47.0, 73.3), _radial(a, 57.0, 75.6), 0.18, M['hull_dark'],
-                           segments=6)
-        if k % 2 == 0:
-            _arc_box(B, a, 65.8, 77.2, 1.2, 3.8, 0.8, M['hull_dark'])
-            B.sphere(_radial(a, 65.8, 76.4), 0.22, M['lamp_cyan'] if k % 4 == 0 else M['lamp_amber'],
-                     segments=7, rings=4)
+        _arc_box(B, a, 55.4, 69.5, 2.0, 3.4, 1.1, M['hull_dark'])
         if k % 3 == 0:
-            _arc_box(B, a, 60.0, 76.6, 2.6, 4.4, 1.2, M['hull_dark'])
-            _arc_box(B, a, 60.2, 75.9, 0.4, 3.8, 0.45, M['grille'])
-    for rr, zz in ((48.0, 73.4), (57.5, 75.6)):
-        segs = 36
-        for k in range(segs):
-            a0 = 2 * math.pi * k / segs
-            a1 = 2 * math.pi * (k + 1) / segs
-            B.cylinder_between(_radial(a0, rr, zz), _radial(a1, rr, zz), 0.15, M['hull_dark'],
-                               segments=5)
-    for deg in (22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5):
-        a = math.radians(deg)
-        B.box(_radial(a, 47.0, 72.8), (10.5, 2.0, 1.2), M['hull'], rot_z=a)
-        B.cylinder_between(_radial(a, 43.0, 66.0), _radial(a, 52.5, 72.2), 0.26, M['hull_light'],
-                           segments=6)
+            B.sphere(_radial(a, 55.8, 68.7), 0.20, M['lamp_amber'], segments=7, rings=4)
 
-    # ---------------- narrower upper drum above the canopy -------------------------
-    z_bot, z_top = 86.0, 131.0
-    r_bot, r_top = 39.5, 43.5
+    # ---------------- squat wide upper crown drum (R43..46, z78..105) --------------
+    z_bot, z_top = 77.0, 105.0
+    r_bot, r_top = 42.0, 45.2
 
     def cup_r(z):
         return r_bot + (r_top - r_bot) * (z - z_bot) / (z_top - z_bot)
 
     B.cylinder((0.0, 0.0, 0.5 * (z_bot + z_top)), r_bot, z_top - z_bot, M['hull_shadow'],
                segments=112, top_radius=r_top)
-    edges = [86.0, 94.0, 103.0, 112.0, 121.0, 131.0]
+    edges = [77.0, 84.5, 92.0, 99.0, 105.0]
     bay_count = 36
     step = 360.0 / bay_count
     for k in range(bay_count):
@@ -799,7 +764,7 @@ def _build_crown(M, C, engine, vfx):
         a0 = math.radians(mid) - half
         a1 = math.radians(mid) + half
         for bi in range(len(edges) - 1):
-            z0, z1 = edges[bi] + 0.32, edges[bi + 1] - 0.32
+            z0, z1 = edges[bi] + 0.30, edges[bi + 1] - 0.30
             r0, r1 = cup_r(z0), cup_r(z1)
             mode = (k * 3 + bi * 2) % 7
             if mode in (2, 4):
@@ -808,110 +773,112 @@ def _build_crown(M, C, engine, vfx):
                 for sgn in (1, -1):
                     aa0 = a0 if sgn > 0 else a1
                     aa1 = a1 if sgn > 0 else a0
-                    B.cylinder_between(_radial(aa0, r0 + 0.85, z0), _radial(aa1, r1 + 0.85, z1),
+                    B.cylinder_between(_radial(aa0, r0 + 0.82, z0), _radial(aa1, r1 + 0.82, z1),
                                        0.13, M['hull_light'], segments=5)
                 zm = 0.5 * (z0 + z1)
-                B.cylinder_between(_radial(a0, cup_r(zm) + 0.85, zm),
-                                   _radial(a1, cup_r(zm) + 0.85, zm), 0.11, M['hull_mid'],
+                B.cylinder_between(_radial(a0, cup_r(zm) + 0.82, zm),
+                                   _radial(a1, cup_r(zm) + 0.82, zm), 0.11, M['hull_mid'],
                                    segments=5)
             else:
                 mat_key = ['hull', 'hull_mid', 'hull', 'hull_light', 'hull_mid'][(k + bi * 2) % 5]
-                off = 0.48 + (0.16 if (k * 2 + bi) % 5 == 0 else 0.0)
-                _cone_patch(B, z0, z1, r0, r1, a0, a1, off, 0.62, M[mat_key],
+                off = 0.46 + (0.16 if (k * 2 + bi) % 5 == 0 else 0.0)
+                _cone_patch(B, z0, z1, r0, r1, a0, a1, off, 0.60, M[mat_key],
                             M['hull_dark'], nz=2, na=3)
                 if (k * 3 + bi) % 5 == 1:
-                    zm0, zm1 = z0 + (z1 - z0) * 0.26, z0 + (z1 - z0) * 0.72
+                    zm0, zm1 = z0 + (z1 - z0) * 0.24, z0 + (z1 - z0) * 0.70
                     _cone_patch(B, zm0, zm1, cup_r(zm0), cup_r(zm1),
                                 a0 + (a1 - a0) * 0.25, a1 - (a1 - a0) * 0.25,
                                 off + 0.09, 0.15, M['grille'], M['hull_dark'], nz=1, na=2)
                 if (k + bi * 2) % 6 == 0:
                     zm = 0.5 * (z0 + z1)
-                    B.sphere(_radial(math.radians(mid), cup_r(zm) + off + 0.10, zm), 0.22,
+                    B.sphere(_radial(math.radians(mid), cup_r(zm) + off + 0.10, zm), 0.21,
                              M['lamp_amber'], segments=7, rings=4)
-    for z in (94.5, 103.5, 112.5, 121.5):
-        r = cup_r(z) + 0.58
-        _revolve(B, [(r, z - 0.48), (r + 0.54, z - 0.39), (r + 0.78, z - 0.10),
-                     (r + 0.78, z + 0.10), (r + 0.54, z + 0.39), (r, z + 0.48)],
-                 112, M['hull_light'] if z in (94.5, 112.5) else M['hull_mid'])
+    # horizontal machined ring bands
+    for z in (84.8, 92.2, 99.2):
+        r = cup_r(z) + 0.55
+        _revolve(B, [(r, z - 0.45), (r + 0.50, z - 0.36), (r + 0.74, z - 0.10),
+                     (r + 0.74, z + 0.10), (r + 0.50, z + 0.36), (r, z + 0.45)],
+                 112, M['hull_light'] if z in (84.8, 99.2) else M['hull_mid'])
+    # vertical pipes / external ribs
     for deg in (25, 85, 145, 205, 265, 325):
         a = math.radians(deg)
-        pts = [_radial(a, cup_r(z) + 0.95, z) for z in (88.0, 108.0, 130.0)]
+        pts = [_radial(a, cup_r(z) + 0.92, z) for z in (78.5, 92.0, 104.0)]
         for p, q in zip(pts[:-1], pts[1:]):
-            B.cylinder_between(p, q, 0.26, M['hull_mid'] if deg % 2 else M['warm_rust'], segments=8)
-        for z in (91.0, 111.0, 128.0):
-            B.box(_radial(a, cup_r(z) + 1.0, z), (1.4, 1.5, 0.58), M['hull_dark'], rot_z=a)
-    # top deck ring + crenellated armour ring
-    B.flat_ring((0.0, 0.0), 30.0, 43.6, 131.0, M['hull_dark'], segments=112)
-    B.flat_ring((0.0, 0.0), 31.5, 42.0, 131.12, M['floor_dark'], segments=112)
+            B.cylinder_between(p, q, 0.25, M['hull_mid'] if deg % 2 else M['warm_rust'], segments=8)
+        for z in (81.0, 96.5, 102.5):
+            B.box(_radial(a, cup_r(z) + 0.98, z), (1.3, 1.5, 0.55), M['hull_dark'], rot_z=a)
+    # top deck ring + low crenellated armour crown
+    B.flat_ring((0.0, 0.0), 33.0, 45.4, 105.0, M['hull_dark'], segments=112)
+    B.flat_ring((0.0, 0.0), 34.5, 43.8, 105.12, M['floor_dark'], segments=112)
     for k in range(36):
         ang = k * 10.0 + 5.0
         a = math.radians(ang)
-        h = 8.6 if k % 2 == 0 else 7.2
+        h = 8.0 if k % 2 == 0 else 6.6
         mat = [M['hull_mid'], M['hull'], M['hull_dark']][k % 3]
-        _arc_box(B, a, 44.0, 131.0 + h * 0.5, 2.3, 7.3, h, mat)
-        _arc_box(B, a, 44.0, 131.0 + h + 0.18, 1.9, 6.6, 0.40, M['hull_light'])
+        _arc_box(B, a, 45.8, 105.0 + h * 0.5, 2.3, 7.3, h, mat)
+        _arc_box(B, a, 45.8, 105.0 + h + 0.18, 1.9, 6.6, 0.38, M['hull_light'])
         if k % 3 == 1:
-            _arc_box(B, a, 43.8, 131.0 + h + 0.42, 1.6, 6.0, 0.20, M['snow_soft'])
-        _arc_box(B, a, 45.12, 131.0 + h * 0.58, 0.14, 4.6, h * 0.42, M['grille'])
-        for zz in (131.0 + h * 0.18, 131.0 + h * 0.86):
-            _arc_box(B, a, 45.18, zz, 0.14, 5.4, 0.30, M['hull_light'])
+            _arc_box(B, a, 45.6, 105.0 + h + 0.40, 1.6, 6.0, 0.20, M['snow_soft'])
+        _arc_box(B, a, 46.95, 105.0 + h * 0.58, 0.14, 4.6, h * 0.42, M['grille'])
+        for zz in (105.0 + h * 0.18, 105.0 + h * 0.86):
+            _arc_box(B, a, 47.0, zz, 0.14, 5.4, 0.28, M['hull_light'])
         if k % 4 == 0:
-            B.sphere(_radial(a, 45.25, 131.0 + h * 0.95), 0.22, M['lamp_amber'], segments=7, rings=4)
+            B.sphere(_radial(a, 47.05, 105.0 + h * 0.95), 0.22, M['lamp_amber'], segments=7, rings=4)
     for k in range(12):
         a = math.radians(k * 30.0 + 11.0)
-        _arc_box(B, a, 37.0, 131.5, 3.8, 3.8, 0.46, M['hull_mid'] if k % 2 else M['hull'])
-        _arc_box(B, a, 41.0, 131.4, 1.1, 4.8, 0.40, M['grille'])
+        _arc_box(B, a, 39.5, 105.5, 3.8, 4.0, 0.44, M['hull_mid'] if k % 2 else M['hull'])
+        _arc_box(B, a, 43.0, 105.4, 1.0, 4.8, 0.38, M['grille'])
     for deg in (30, 150, 270):
         a = math.radians(deg)
-        B.cylinder(_radial(a, 39.5, 134.5), 0.28, 12.0, M['hull_light'], segments=8)
-        B.sphere(_radial(a, 39.5, 140.8), 0.42, M['beacon_red'], segments=8, rings=5)
+        B.cylinder(_radial(a, 41.0, 108.5), 0.26, 10.5, M['hull_light'], segments=8)
+        B.sphere(_radial(a, 41.0, 114.0), 0.40, M['beacon_red'], segments=8, rings=5)
 
-    # ---------------- circular emitter grid cap ------------------------------------
-    _revolve(B, [(30.4, 130.5), (32.4, 130.7), (33.8, 131.7), (34.0, 132.8), (33.1, 133.5),
-                 (31.0, 133.4), (30.4, 132.2)], 112, M['hull_light'])
-    B.cylinder((0.0, 0.0, 131.05), 30.8, 0.4, M['hull_dark'], segments=96)
-    B.cylinder((0.0, 0.0, 131.48), 30.45, 0.24, M['emitter_cap'], segments=96)
-    for rr in (5.0, 10.0, 15.0, 20.0, 24.5, 28.5):
-        B.flat_ring((0.0, 0.0), rr, rr + 0.48, 131.64, M['hull_dark'], segments=72)
+    # ---------------- large circular emitter grid cap on the squat crown ------------
+    _revolve(B, [(32.6, 105.0), (34.8, 105.2), (36.2, 106.2), (36.5, 107.3), (35.6, 108.0),
+                 (33.4, 107.9), (32.6, 106.7)], 112, M['hull_light'])
+    B.cylinder((0.0, 0.0, 105.5), 33.2, 0.38, M['hull_dark'], segments=96)
+    B.cylinder((0.0, 0.0, 105.92), 32.9, 0.24, M['emitter_cap'], segments=96)
+    for rr in (5.2, 10.5, 15.8, 21.0, 25.8, 29.8):
+        B.flat_ring((0.0, 0.0), rr, rr + 0.48, 106.08, M['hull_dark'], segments=72)
     for k in range(48):
         a = math.radians(k * 7.5)
-        B.box(_radial(a, 15.2, 131.68), (29.2, 0.26, 0.18), M['hull_dark'], rot_z=a)
-    B.cylinder((0.0, 0.0, 131.98), 3.4, 0.9, M['hull_dark'], segments=28)
-    B.cylinder((0.0, 0.0, 132.5), 1.7, 0.28, M['hull_light'], segments=20)
-    B.flat_ring((0.0, 0.0), 30.45, 31.5, 131.9, M['hull_light'], segments=96)
+        B.box(_radial(a, 16.2, 106.12), (31.0, 0.26, 0.18), M['hull_dark'], rot_z=a)
+    B.cylinder((0.0, 0.0, 106.38), 3.6, 0.9, M['hull_dark'], segments=28)
+    B.cylinder((0.0, 0.0, 106.9), 1.8, 0.28, M['hull_light'], segments=20)
+    B.flat_ring((0.0, 0.0), 32.9, 33.9, 106.3, M['hull_light'], segments=96)
     for k in range(24):
         a = math.radians(k * 15.0 + 7.5)
-        B.sphere(_radial(a, 32.1, 133.4), 0.16, M['lamp_cyan'] if k % 3 else M['lamp_amber'],
+        B.sphere(_radial(a, 34.4, 107.9), 0.16, M['lamp_cyan'] if k % 3 else M['lamp_amber'],
                  segments=6, rings=4)
 
-    # south exterior sign panel on the upper drum wall (clear of canopy)
-    crown_sign_y = -47.0
-    B.box((0.0, -43.0, 112.0), (2.2, 7.0, 9.0), M['hull_dark'])
-    B.box((0.0, crown_sign_y, 112.0), (21.0, 0.75, 10.5), M['hull_dark'])
-    B.box((0.0, crown_sign_y - 0.42, 112.0), (20.2, 0.12, 9.6), M['hull_dark'])
+    # south exterior sign panel mounted on the squat upper crown wall
+    crown_sign_y = -52.0
+    B.box((0.0, -46.2, 90.0), (2.2, 7.5, 8.2), M['hull_dark'])
+    B.box((0.0, crown_sign_y, 90.0), (22.0, 0.75, 8.8), M['hull_dark'])
+    B.box((0.0, crown_sign_y - 0.42, 90.0), (21.2, 0.12, 8.0), M['hull_dark'])
     obj_from_builder(B, 'WEE_Engine_Crown', engine)
-    add_text('WEE_Engine_Sign_ENGINE07', 'ENGINE 07', (0.0, crown_sign_y - 0.66, 113.8),
-             normal=(0, -1, 0), size=4.4, material=M['sign_white'], collection=engine,
-             font='cn_bold', extrude=0.035)
-    add_text('WEE_Engine_Sign_CN', '行星发动机 07 · UEG 联合政府', (0.0, crown_sign_y - 0.66, 109.2),
-             normal=(0, -1, 0), size=1.5, material=M['sign_amber'], collection=engine,
-             font='cn', extrude=0.025)
+    add_text('WEE_Engine_Sign_ENGINE07', 'ENGINE 07', (0.0, crown_sign_y - 0.66, 91.1),
+             normal=(0, -1, 0), size=3.9, material=M['sign_white'], collection=engine,
+             font='cn_bold', extrude=0.032)
+    add_text('WEE_Engine_Sign_CN', '行星发动机 07 · UEG 联合政府', (0.0, crown_sign_y - 0.66, 87.0),
+             normal=(0, -1, 0), size=1.3, material=M['sign_amber'], collection=engine,
+             font='cn', extrude=0.022)
 
-    # ---------------- crown arms / pods hanging under the canopy rim ----------------
+    # ---------------- chunky curved mechanical arm pods tucked around flange ----------
     A = Builder()
     for deg in (30, 90, 150, 210, 270, 330):
-        _crown_arm(A, M, math.radians(deg), z0=67.0, rs=47.0, re=59.0, rp=70.5)
-    obj_from_builder(A, 'WEE_Engine_CrownArms', engine)
+        _crown_arm(A, M, math.radians(deg), z0=63.2, rs=47.0, re=56.5, rp=64.8)
+    obj_from_builder(A, 'WEE_Engine_ArmPods', engine)
 
-    # ---------------- plasma beam from emitter face ---------------------------------
-    beam_start = 133.0
+    # ---------------- plasma beam from emitter face ----------------------------------
+    beam_start = 107.6
     top_z = 2450.0
     depth = top_z - beam_start
     outer_b = Builder()
-    outer_b.cylinder((0, 0, 0), 28.0, depth, M['beam_outer'], segments=40, top_radius=52.0)
+    outer_b.cylinder((0, 0, 0), 30.0, depth, M['beam_outer'], segments=40, top_radius=54.0)
     obj_from_builder(outer_b, 'WEE_FX_BeamOuter', vfx, location=(0.0, 0.0, beam_start + depth * 0.5))
     core_b = Builder()
-    core_b.cylinder((0, 0, 0), 13.0, depth, M['beam_core'], segments=28, top_radius=22.0)
+    core_b.cylinder((0, 0, 0), 14.0, depth, M['beam_core'], segments=28, top_radius=23.0)
     obj_from_builder(core_b, 'WEE_FX_BeamCore', vfx, location=(0.0, 0.0, beam_start + depth * 0.5))
 
 
