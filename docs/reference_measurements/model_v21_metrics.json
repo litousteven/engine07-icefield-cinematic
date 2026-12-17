@@ -1,0 +1,72 @@
+{
+  "version": "v2.1 (measured rebuild)",
+  "geometry_units_m": {
+    "saucer_radius": 132.0,
+    "saucer_diameter": 264.0,
+    "skirt_formula": "z=8.0+(128-r)*0.435",
+    "skirt_slope_deg": 23.509,
+    "flange_outer_radius": 48.53,
+    "upper_crown_max_diameter": 91.88,
+    "emitter_diameter": 58.0,
+    "arm_pods_max_diameter": 143.4,
+    "flange_top_z": 77.4,
+    "crown_top_z": 104.23,
+    "mast_beacon_top_z": 106.16
+  },
+  "ratios": {
+    "flange_over_upper_crown": 1.0564,
+    "crown_over_saucer": 0.348,
+    "emitter_over_saucer": 0.2197,
+    "emitter_over_crown": 0.6313,
+    "upper_crown_stack_height_over_width": 0.292,
+    "arm_span_over_crown": 1.5607,
+    "top_height_over_saucer_width": 0.4021
+  },
+  "side_render_hough": {
+    "file": "preview_wee_side_profile.png",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "params": "Canny30-90, Hough th30 minLen70 maxGap14; base-slope filter 20..32deg length>=70px",
+    "angles_deg": [
+      23.63,
+      23.65,
+      24.57
+    ],
+    "median_deg": 23.65,
+    "mean_deg": 23.95,
+    "top_lines": [
+      [
+        174.6,
+        23.63,
+        [
+          548,
+          811,
+          708,
+          741
+        ]
+      ],
+      [
+        149.6,
+        23.65,
+        [
+          365,
+          891,
+          502,
+          831
+        ]
+      ],
+      [
+        77.0,
+        24.57,
+        [
+          1120,
+          557,
+          1190,
+          525
+        ]
+      ]
+    ]
+  }
+}

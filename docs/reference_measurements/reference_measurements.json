@@ -1,0 +1,163 @@
+{
+  "reference_measurements": {
+    "ref12": {
+      "file": "01_engine_exterior_primary/12_engine_design_wenhui_a.jpg",
+      "width_px": 1319,
+      "height_px": 563,
+      "saucer_left_x": 132.0,
+      "saucer_right_x": 1132.0,
+      "saucer_width_px": 1000.0,
+      "crown_silhouette_width_px": 348.0,
+      "crown_row155_x": [
+        483,
+        831
+      ],
+      "crown_width_rows140_170": [
+        344,
+        355
+      ],
+      "emitter_bright_run_rows": {
+        "104": [
+          584,
+          751,
+          168
+        ],
+        "106": [
+          598,
+          746,
+          149
+        ],
+        "108": [
+          588,
+          776,
+          189
+        ],
+        "110": [
+          598,
+          776,
+          179
+        ],
+        "112": [
+          608,
+          777,
+          170
+        ]
+      },
+      "emitter_band_width_px": 220.0,
+      "top_y": 67,
+      "bottom_y": 562,
+      "total_height_px": 495,
+      "ratios": {
+        "crown_silhouette_over_saucer": 0.348,
+        "emitter_over_saucer": 0.22,
+        "emitter_over_crown_silhouette": 0.6322,
+        "total_height_over_saucer_width": 0.495,
+        "total_height_over_emitter": 2.25
+      },
+      "caveat": "3/4 elevated perspective; rim closest to camera is foreshortened; bottom rim is clipped by frame -> height/width is a lower-bound projection."
+    },
+    "ref13": {
+      "file": "02_engine_exterior_secondary/13_engine_design_wenhui_b.jpg",
+      "width_px": 1317,
+      "height_px": 720,
+      "top_y": 30,
+      "top_rim_width_rows92_102_px": 614.0,
+      "upper_crown_width_rows150_235_median_px": 742.0,
+      "upper_crown_width_max_px": 776.0,
+      "flange_at_y310_run": [
+        264,
+        1041,
+        778
+      ],
+      "flange_width_px": 778.0,
+      "arm_span_x": [
+        48,
+        1205
+      ],
+      "arm_span_px": 1158,
+      "flange_top_row_used": 240,
+      "upper_crown_stack_height_px": 210,
+      "crown_center_x": 675.5,
+      "arm_span_symmetric_estimate_px": 1255,
+      "ratios": {
+        "flange_over_upper_crown_median": 1.0485,
+        "top_rim_over_upper_crown_median": 0.8275,
+        "upper_crown_stack_height_over_width": 0.283,
+        "arm_span_observed_over_upper_crown": 1.5606,
+        "arm_span_symmetric_over_upper_crown": 1.6914
+      },
+      "caveat": "Low front close-up of the crown; lower bowl/arms run out of frame; flange is partly occluded by arm pods at some rows (row310 chosen where crown core+lip is continuous)."
+    },
+    "ref07": {
+      "file": "02_engine_exterior_secondary/07_panorama_detail_sina_b.jpg",
+      "width_px": 714,
+      "height_px": 1000,
+      "roi_y": [
+        400,
+        840
+      ],
+      "longest_silhouette_line": {
+        "length_px": 762.9,
+        "angle_deg": 23.24,
+        "coords": [
+          6,
+          788,
+          707,
+          487
+        ]
+      },
+      "top10_by_length_angles_deg": [
+        23.24,
+        9.78,
+        21.15,
+        23.5,
+        24.44,
+        22.68,
+        20.91,
+        23.46,
+        20.44,
+        18.49
+      ],
+      "top10_median_deg": 21.92,
+      "top10_mean_deg": 20.81,
+      "long_lines_ge120px": 99,
+      "long_lines_angle_deg_percentiles_25_50_75": [
+        9.4,
+        20.12,
+        23.0
+      ],
+      "caveat": "Movie poster, perspective view along the wedge ridge; the longest Hough line follows the sharp top silhouette edge (y788->487). Sub-lines include structure ribs at slightly different depths."
+    },
+    "ref02": {
+      "file": "02_engine_exterior_secondary/02_planet_engine_city_poster_gaobei.jpg",
+      "width_px": 820,
+      "height_px": 321,
+      "bright_threshold": 150,
+      "bright_bands": {
+        "top_halo": [
+          334,
+          595,
+          262
+        ],
+        "canopy_light_band": [
+          281,
+          695,
+          415
+        ],
+        "horizon_city_band": [
+          270,
+          708,
+          439
+        ]
+      },
+      "top_y_used": 60,
+      "horizon_y_used": 290,
+      "height_px_used": 230,
+      "ratios": {
+        "height_over_canopy_light_band_width": 0.5542,
+        "canopy_light_band_over_top_halo_width": 1.584
+      },
+      "caveat": "Night street-level poster with heavy bloom/snow/city occlusion: treated as LOW-confidence range check only (widths are lit trims, not solid silhouette edges)."
+    }
+  }
+}
