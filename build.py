@@ -37,25 +37,14 @@ def rod(p,q,r,m,n=8):
  prism([c+x*cos(i*tau/n)+y*sin(i*tau/n) for c in (l,h) for i in range(n)],m)
 def key(o,k,t,val):
  setattr(o,k,val);o.keyframe_insert(data_path=k,frame=t)
-ring(64,-3,3,ice,50);ring(390,-4,4,ice,63,160);ring(50,-6,6,grey,49);ring(49,-7,1,dark)
-ring(16,-6,19,steel);ring(17,12,1,grey);ring(15,13,5,dark,10);ring(16,16,1,grey,10);ring(16.2,17.4,.6,steel,10);ring(13,18,5,steel,10)
-for i in range(8):
- a=(i+.5)*pi/4
- box(0,31,2,9,35,9,grey,-.32,1.65)
- box(0,31,6.6,4,35,.3,dark,-.32,1.5)
- for j in [-1,1]:
-  for k in range(11):
-   y=16+k*3
-   box(j*(3.25+k*.23),y,7.2-(y-31)*.32,2.1,2.93,1.4,C([grey,steel,grey]),-.32)
- a=i*pi/4
- for j in range(16):
-  t=(j+.5)*pi/16
-  rod((6*cos(t-.101),18,2+8*sin(t-.101)),(6*cos(t+.101),18,2+8*sin(t+.101)),2,steel,6)
-flush('01 | Foundation')
+ring(390,-7,7,ice,50.65,256)
+flush('00 | Snowfield')
+exec(compile(open('saucer.py').read(),'saucer.py','exec'))
+r=s.render
 for i in range(16):
  a=i*tau/16
- box(0,12,21,4.4,2.3,5.5,grey)
- box(0,17,14.6,2.6,6,1.6,steel)
+ box(0,14.75,20.8,4.4,.52,3.35,grey)
+ box(0,17.5,13.8,2.6,5,1.6,steel)
  for j in [-1,1]:
   rod((j,15,12),(j,19.5,14.6),.42,grey)
   rod((j*2,13,18),(j,13.8,22),.23,steel)
@@ -64,19 +53,19 @@ for i in range(32):
  a=i*tau/32
  for j in range(4):
   x=(j-1.5)*.57
-  box(x,13.43,20.8,.52,.33,4.7,C([steel,steel,grey,dark]))
+  box(x,15.15,20.8,.52,.33,4.7,C([steel,steel,grey,dark]))
   for k in range(8):
-   box(x,13.68,18.6+.57*k,.48,.13,.51,C([grey,steel,steel,dark]))
-  rod((x,13.7,22),(x,12.7,23.8),.085,grey)
+   box(x,15.4,18.6+.57*k,.48,.13,.51,C([grey,steel,steel,dark]))
+  rod((x,15.42,22),(x,12.7,23.8),.085,grey)
  for z in [18.5,20,22.2]:
-  box(0,13.83,z,2.52,.23,.13,grey)
+  box(0,15.55,z,2.52,.23,.13,grey)
  for j in [-1,1]:
-  rod((j*1.14,14.4,18),(j*.87,13.95,21.8),.18,steel)
-  rod((0,14.16,20),(j,14.16,21.4),.072,grey)
-  box(j*.87,14.15,21.8,.38,.48,.44,grey)
-  box(j*1.1,13.8,19,.085,.86,1.9,dark)
- box(0,14.1,21.43,2.1,.4,.18,steel)
- box(0,14.32,21.5,.65,.1,.036,C([amber,dark,blue]))
+  rod((j*1.14,16.12,18),(j*.87,15.67,21.8),.18,steel)
+  rod((-j,16.04,19.42),(j,15.88,21.4),.072,grey)
+  box(j*.87,15.87,21.8,.38,.48,.44,grey)
+  box(j*1.1,15.52,19,.085,.86,1.9,dark)
+ box(0,15.82,21.43,2.1,.4,.18,steel)
+ box(0,16.04,21.5,.65,.1,.036,C([amber,dark,blue]))
  box(0,11.4,23.34,1.95,1.7,.34,steel)
  for k in range(6):
   box((k-2.5)*.35,10.32,22.5,.22,.67,2.4,dark)
@@ -181,21 +170,21 @@ for k in range(8):box(0,.74-k*.13,1.94,.66,.08,.08,grey)
 truck=flush('04 | Crawler')
 key(truck,'location',1,(0,-91,0));key(truck,'location',120,(0,-58,0))
 b.ops.object.light_add(type='SUN',rotation=(.95,-.6,-.3));sun=b.context.object;sun.data.energy=4;sun.data.color=(1,.68,.44)
-for start,end,lens,A,B in [(1,120,24,((-.65,-97,2.18),(0,-79,3.15)),((.45,-65,2.55),(0,-46,3.54))),(121,240,23,((-12,-33,14),(0,-14,16)),((8,-32,19),(0,-13,19))),(241,432,65,((-54,-160,32),(-12,0,15)),((-76,-203,39),(-18,0,16)))]:
+for start,end,lens,A,B in [(1,120,24,((-.65,-97,2.18),(0,-79,3.3)),((.45,-65,2.55),(0,-46,3.54))),(121,240,23,((-12,-33,14),(0,-14,16)),((6,-35,23),(0,-8,19.3))),(241,432,65,((-45,-171,43),(-16,0,15)),((-65,-234,52),(-24,0,16)))]:
  b.ops.object.camera_add();cam=b.context.object;cam.data.lens=lens;cam.data.clip_end=1600
  for t,(pos,target) in [(start,A),(end,B)]:
   key(cam,'location',t,pos);key(cam,'rotation_euler',t,(Vector(target)-Vector(pos)).to_track_quat('-Z','Y').to_euler())
  s.timeline_markers.new(str(start),frame=start).camera=cam
  if start==1:s.camera=cam
 s.world.use_nodes=True
-s.world.node_tree.nodes.get('Background').inputs[0].default_value=(.24,.39,.61,1)
-sun.data.energy=2.2;sun.rotation_euler=(1.34,-.87,-1.23);sun.data.angle=.045
-s.view_settings.exposure=-1.05
+s.world.node_tree.nodes.get('Background').inputs[0].default_value=(.63,.72,.82,1)
+sun.data.energy=1.24;sun.rotation_euler=(1.34,-.87,-1.23);sun.data.angle=.42;sun.data.color=(.88,.94,1)
+s.view_settings.exposure=-.27
 r.film_transparent=True
 s.cycles.samples=4
 s.cycles.use_denoising=True
 s.cycles.use_adaptive_sampling=False
-r.use_persistent_data=True
+s.render.use_persistent_data=True
 for m in materials[:5]:
  nt=m.node_tree;P=nt.nodes.get('Principled BSDF')
  def node(n):return nt.nodes.new('ShaderNode'+n)
@@ -216,17 +205,31 @@ for i in range(3):
  for t,E,col in [(1,0,(1,.16,.02)),(161,0,(1,.16,.02)),(229,2700,(1,.15,.01)),(283,4700,(1,.23,.02)),(291,62000,(.14,.72,1)),(311,19000,(.1,.66,1)),(432,15000,(.1,.59,1))]:
   key(l,'energy',t,E);key(l,'color',t,col)
 a=0
-ring(9.8,0,85,white,0,80)
-for k in range(130):
- a=k*tau/130
- box(0,U(9.84,10.07),39,U(.03,.52),.08,80,C([white,blue,blue]))
+# The plasma starts at the upper face of the matrix. It is tapered,
+# with a white inner column and staggered strips inside a broader cyan edge.
+lathe([(0,0),(10.7,0),(10.45,3),(9.14,17),(8.4,108),(0,108)],blue,128)
+lathe([(0,-.015),(9.18,-.015),(9.06,7),(8.07,26),(7.9,110),(0,110)],white,112)
+for k in range(210):
+ a=k*tau/210
+ z=U(1,29)
+ rod((0,10.56,.12),(U(-.12,.12),U(8.62,9.03),U(63,112)),U(.018,.073),C([blue,white,blue]),5)
 jet=flush('08 | Plasma')
-jet.location.z=20
-for t,h in [(1,.0001),(285,.0001),(294,1),(432,1)]:key(jet,'scale',t,(1,1,h))
-for x,y in [(-180,208),(-383,455),(-115,380),(42,322)]:
- for obj in list(s.objects):
-  if obj.name[:2] in ['02','08']:
-   cp=obj.copy();cp.animation_data_clear();cp.location=(x,y,0);cp.scale=(.63,.63,2 if obj==jet else .7);s.collection.objects.link(cp)
+jet.location.z=22.43
+jet.hide_render=True
+jet.keyframe_insert(data_path='hide_render',frame=285)
+jet.hide_render=False
+jet.keyframe_insert(data_path='hide_render',frame=286)
+for t,h in [(285,.0001),(294,1),(432,1)]:key(jet,'scale',t,(1,1,h))
+hero_parts=[o for o in s.objects if o.name[:2] in ('01','11','12')]
+for x,y,z,k in [(-245,188,5,.53),(-196,228,4,.64),(-317,310,3,.45),(-358,428,1,.53),(-123,480,1,.48)]:
+ for obj in hero_parts+[jet]:
+  cp=obj.copy()
+  cp.animation_data_clear()
+  cp.hide_render=False
+  cp.location=(x,y,z+(jet.location.z*k-.12 if obj==jet else 0))
+  cp.scale=(k,k,k*2.4 if obj==jet else k)
+  cp['distant']=True
+  s.collection.objects.link(cp)
 a=0
 from mathutils.noise import fractal
 for i in range(180):
@@ -261,16 +264,61 @@ for i in range(32):
   box(0,y,2.38,1.24,.39,.45,dark)
   box(.52,y,2.65,.12,.19,.096,amber)
 flush('10 | District heating • stacks • roof plant')
-for ob in list(s.objects):
- if ob.name.startswith('08') and ob!=jet:
-  ob.location.z=13
-  ob.scale=(.39,.39,3)
-for X,Y in [(-390,411),(-290,360),(-206,268)]:
- cp=jet.copy();cp.animation_data_clear();cp.location=(X,Y,4);cp.scale=(.28,.28,3);s.collection.objects.link(cp)
-
 s.frame_set(1)
+for marker in s.timeline_markers:
+ if marker.camera:s.camera=marker.camera;s.frame_set(marker.frame);break
+# Give each system a clear editing collection for review and downstream work.
+groups={}
+for title in ['00 | Snowfield','01 | Armoured saucer rim and crown','11 | Eight tapered load arms • anchor shoes • arched bays','02 | Locking arms','05 | Ceramic vanes • piston packs • grilles','12 | Circular matrix • perimeter armour','06 | Refinery • intake galleries','07 | Runway luminaires','03 | Viaduct','04 | Crawler','08 | Plasma','09 | Permafrost','10 | District heating • stacks • roof plant','CAM |']: 
+ groups[title]=b.data.collections.new(title);s.collection.children.link(groups[title])
+for ob in list(s.objects):
+ name=ob.name
+ if name.startswith('CAM') or ob.type=='CAMERA':group=groups['CAM |']
+ elif ob.type=='LIGHT':group=groups['10 | District heating • stacks • roof plant']
+ elif name.startswith('00'):group=groups['00 | Snowfield']
+ elif name.startswith('01'):group=groups['01 | Armoured saucer rim and crown']
+ elif name.startswith('11'):group=groups['11 | Eight tapered load arms • anchor shoes • arched bays']
+ elif name.startswith('02'):group=groups['02 | Locking arms']
+ elif name.startswith('05'):group=groups['05 | Ceramic vanes • piston packs • grilles']
+ elif name.startswith('12'):group=groups['12 | Circular matrix • perimeter armour']
+ elif name.startswith('06'):group=groups['06 | Refinery • intake galleries']
+ elif name.startswith('07'):group=groups['07 | Runway luminaires']
+ elif name.startswith('03'):group=groups['03 | Viaduct']
+ elif name.startswith('04'):group=groups['04 | Crawler']
+ elif name.startswith('08'):group=groups['08 | Plasma']
+ elif name.startswith('09'):group=groups['09 | Permafrost']
+ else:group=groups['10 | District heating • stacks • roof plant']
+ for c in list(ob.users_collection):c.objects.unlink(ob)
+ group.objects.link(ob)
+if 'review' in sys.argv:
+ for ob in s.objects:
+  if ob.type=='MESH' and (ob.name[:2] not in ('01','02','05','11','12','00') and not ob.get('distant')):ob.hide_render=True
+ for m in materials:
+  n=m.node_tree.nodes.get('Principled BSDF')
+  if n:
+   for sock in [n.inputs['Normal'],n.inputs[0]]:
+    for edge in list(sock.links):m.node_tree.links.remove(edge)
+   n.inputs[0].default_value=(.45,.45,.45,1)
+   n.inputs['Metallic'].default_value=0
+   n.inputs['Emission Strength'].default_value=0
+ for marker in list(s.timeline_markers):s.timeline_markers.remove(marker)
+ if 'top' in sys.argv:pos,target,lens=(0,0,204),(0,0,0),25
+ elif 'side' in sys.argv:pos,target,lens=(0,-178,12),(0,0,12),45
+ elif 'crown' in sys.argv:pos,target,lens=(27,-51,39),(0,0,17),52
+ else:pos,target,lens=(34,-147,91),(0,0,6),32
+ b.ops.object.camera_add(location=pos);cam=b.context.object
+ cam.rotation_euler=(Vector(target)-Vector(pos)).to_track_quat('-Z','Y').to_euler()
+ cam.data.lens=lens;s.camera=cam
+ r.film_transparent=False;r.resolution_percentage=65;s.cycles.samples=6
+ s.world.node_tree.nodes.get('Background').inputs[0].default_value=(.65,.65,.65,1);sun.data.energy=1.1;sun.data.color=(1,1,1)
+ s.view_settings.exposure=0
+ r.filepath=os.path.abspath('review/'+sys.argv[-1]+'.png')
+ b.ops.render.render(write_still=True)
+ sys.exit(0)
+
 r.resolution_percentage=100
-s.cycles.samples=6
+s.cycles.samples=8
+s.cycles.device='GPU'
 b.context.preferences.filepaths.save_version=0
 for area in b.context.screen.areas:
  if area.type=='VIEW_3D':
@@ -278,4 +326,4 @@ for area in b.context.screen.areas:
   area.spaces.active.overlay.show_overlays=False
   area.spaces.active.shading.color_type='MATERIAL'
 
-b.ops.wm.save_as_mainfile(filepath=os.path.abspath('Ignition.blend'))
+b.ops.wm.save_as_mainfile(filepath=os.path.abspath(os.environ.get('ENGINE_BLEND','Ignition.blend')))
