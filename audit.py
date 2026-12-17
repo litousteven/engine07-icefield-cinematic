@@ -21,3 +21,19 @@ assert result['hero_bounds_m']['diameter']>100 and result['hero_bounds_m']['heig
 assert result['distant_engine_mesh_parts']>=5
 assert len(result['camera_markers'])==3
 assert len([x for x in b.context.scene.objects if x.type=='MESH' and x.get('distant')])>5
+import mathutils
+from mathutils.bvhtree import BVHTree
+body=next(o for o in eng if o.name.startswith('11'))
+tree=BVHTree.FromObject(body,b.context.evaluated_depsgraph_get())
+for i in range(8):
+ angle=i*math.pi/4
+ for lateral in (-1.5,0,1.5):
+  for h in (1.25,2.3,3.9):
+   ray=Vector((-math.sin(angle),math.cos(angle),0))
+   orig=Vector((lateral*math.cos(angle),lateral*math.sin(angle),h))-ray*46
+   assert tree.ray_cast(orig,ray,26)[0] is None,(i,lateral,h)
+ angle+=math.pi/8
+ for rad in (23,31,40,46):
+  p=Vector((rad*math.sin(angle),-rad*math.cos(angle),25))
+  assert tree.ray_cast(p,Vector((0,0,-1)),25)[0] is not None
+print("PASS: 8 arm axes, 8 unobstructed bays, 72 approach rays, 32 load paths")

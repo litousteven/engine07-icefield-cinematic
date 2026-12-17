@@ -1,0 +1,77 @@
+ ArchWarn: ARCH_CACHE_LINE_SIZE != Arch_ObtainCacheLineSize()
+ Function: Arch_ValidateAssumptions
+     File: /Users/jonas/blender-dev-deps/build_darwin/deps_arm64/build/usd/src/external_usd/pxr/base/arch/assumptions.cpp
+     Line: 140
+00:00.298  blend            | Read blend: "/Users/lixiangyu07/Documents/deepseek-harness/default-workspace/engine-cinematic/Engine07.blend"
+{
+  "blend": "/Users/lixiangyu07/Documents/deepseek-harness/default-workspace/engine-cinematic/Engine07.blend",
+  "hero_mesh_objects": [
+    "01 | Armoured saucer rim and crown",
+    "11 | Eight tapered load arms • anchor shoes • arched bays",
+    "12 | Circular matrix • perimeter armour"
+  ],
+  "hero_bounds_m": {
+    "min": [
+      -50.7,
+      -50.7,
+      -7.0
+    ],
+    "max": [
+      50.7,
+      50.7,
+      24.35
+    ],
+    "diameter": 101.4,
+    "height": 31.35
+  },
+  "distant_engine_mesh_parts": 20,
+  "crown_matrix_vertices": 25584,
+  "camera_count": 3,
+  "camera_markers": [
+    [
+      1,
+      "Camera"
+    ],
+    [
+      121,
+      "Camera.001"
+    ],
+    [
+      241,
+      "Camera.002"
+    ]
+  ],
+  "collections": {
+    "00 | Snowfield": 1,
+    "01 | Armoured saucer rim and crown": 6,
+    "02 | Locking arms": 1,
+    "03 | Viaduct": 1,
+    "04 | Crawler": 1,
+    "05 | Ceramic vanes • piston packs • grilles": 1,
+    "06 | Refinery • intake galleries": 1,
+    "07 | Runway luminaires": 1,
+    "08 | Plasma": 6,
+    "09 | Permafrost": 1,
+    "10 | District heating • stacks • roof plant": 5,
+    "11 | Eight tapered load arms • anchor shoes • arched bays": 6,
+    "12 | Circular matrix • perimeter armour": 6,
+    "13 | Socket locks": 1,
+    "CAM |": 3
+  },
+  "resolution": [
+    1920,
+    804,
+    100
+  ],
+  "frames": [
+    1,
+    432,
+    24
+  ],
+  "render_engine": "CYCLES",
+  "cycles_device": "GPU"
+}
+PASS: 8 arm axes, 8 unobstructed bays, 72 approach rays, 32 load paths
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02)
+
+Blender quit

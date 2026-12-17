@@ -3,7 +3,7 @@ from math import *
 from mathutils import Vector
 b.ops.wm.read_factory_settings(use_empty=True)
 s=b.context.scene
-r=s.render;r.engine='CYCLES';s.cycles.samples=2;s.cycles.max_bounces=0;s.cycles.use_denoising=False
+r=s.render;r.engine='CYCLES';s.cycles.samples=2;s.cycles.max_bounces=1;s.cycles.use_denoising=False
 r.resolution_x=1920;r.resolution_y=804;r.resolution_percentage=50;r.fps=24;s.frame_end=432
 s.world=b.data.worlds.new('Polar dusk');s.world.color=(.32,.48,.68)
 random.seed(47);U=random.uniform;C=random.choice
@@ -14,7 +14,7 @@ def mat(name,color,e=0):
  if e:
   p.inputs['Emission Color'].default_value=(*color,1);p.inputs['Emission Strength'].default_value=e;m.cycles.emission_sampling='NONE'
  materials.append(m);return len(materials)-1
-dark,steel,ice,grey,rust,amber,red,blue,white=[mat(*a) for a in [('Graphite',(.034,.045,.06)),('Alloy',(.14,.17,.19)),('Frost',(.73,.83,.94)),('Concrete',(.32,.35,.37)),('Oxide',(.49,.16,.036)),('Sodium',(1,.34,.06),6),('Brake',(1,.012,.003),9),('Arc',(.09,.62,1),6),('Core',(.65,.97,1),12)]]
+dark,steel,ice,grey,rust,amber,red,blue,white=[mat(*a) for a in [('Graphite',(.034,.045,.06)),('Alloy',(.14,.17,.19)),('Frost',(.73,.83,.94)),('Concrete',(.32,.35,.37)),('Oxide',(.49,.16,.036)),('Sodium',(1,.34,.06),6),('Brake',(1,.012,.003),9),('Arc',(.09,.62,1),4),('Core',(.65,.97,1),10)]]
 v=[];f=[];ids=[];a=0
 def pt(x,y,z):return (x*cos(a)+y*sin(a),x*sin(a)-y*cos(a),z)
 def add(V,F,m):
@@ -100,15 +100,15 @@ flush('05 | Ceramic vanes • piston packs • grilles')
 for i in range(8):
  a=(i+.5)*pi/4
  for j in [-1,1]:
-  for k in range(48):
+  for k in range(0):
    y=15+k*.67;z=7.95-(y-31)*.32
    box(j*(3.25+k*.052),y,z,1.8,.58,.13,C([grey,steel,ice]))
    box(j*(1.55+k*.01),y,z-1.05,.12,.64,.14,C([dark,grey,amber]))
    if k%4==0:box(j*(3+k*.054),y,z+.18,.4,.45,.32,steel)
-  rod((j*2,15,12),(j*3.1,47,1.76),.2,rust)
+
  a=i*pi/4
  for k in range(140):
-  y=U(19,46);x=C([-1,1])*U(2.4,y*.18);h=U(5,10)
+  y=U(19,46);x=C([-1,1])*U(3.12,y*.184);h=U(5,10)
   box(x,y,-6+h/2,1.1,1.3,h,steel)
   box(x,y,h-6,.62,.56,.67,grey)
   box(x,y+.67,h-6.3,.55,.04,.063,C([amber,blue,dark]))
@@ -122,8 +122,8 @@ for i in range(360):
  a=i*tau/360
  box(0,49.6,-1,.76,1,2.7,C([grey,steel]))
  if i%3==0:box(0,49,.36,.19,.3,.2,amber)
- for j in range(3):
-  y=U(52,105)
+ for j in range(1):
+  y=U(57,109)
   if min(a,tau-a)<.05:continue
   h=U(.16,1.46)
   box(0,y,h*.5,1.1,1.5,h,steel);box(0,y,h,1.15,1.6,.13,ice)
@@ -170,7 +170,7 @@ for k in range(8):box(0,.74-k*.13,1.94,.66,.08,.08,grey)
 truck=flush('04 | Crawler')
 key(truck,'location',1,(0,-91,0));key(truck,'location',120,(0,-58,0))
 b.ops.object.light_add(type='SUN',rotation=(.95,-.6,-.3));sun=b.context.object;sun.data.energy=4;sun.data.color=(1,.68,.44)
-for start,end,lens,A,B in [(1,120,24,((-.65,-97,2.18),(0,-79,3.3)),((.45,-65,2.55),(0,-46,3.54))),(121,240,23,((-12,-33,14),(0,-14,16)),((6,-35,23),(0,-8,19.3))),(241,432,65,((-45,-171,43),(-16,0,15)),((-65,-234,52),(-24,0,16)))]:
+for start,end,lens,A,B in [(1,120,24,((-.65,-97,2.18),(0,-79,3.3)),((.45,-65,2.55),(0,-46,3.54))),(121,240,23,((-12,-33,14),(0,-14,16)),((6,-35,23),(0,-8,19.3))),(241,432,55,((45,-177,84),(-1,0,8)),((64,-231,105),(-8,0,10)))]:
  b.ops.object.camera_add();cam=b.context.object;cam.data.lens=lens;cam.data.clip_end=1600
  for t,(pos,target) in [(start,A),(end,B)]:
   key(cam,'location',t,pos);key(cam,'rotation_euler',t,(Vector(target)-Vector(pos)).to_track_quat('-Z','Y').to_euler())
@@ -192,10 +192,10 @@ for m in materials[:5]:
  tex=node('TexCoord');noise=node('TexNoise');noise.inputs['Scale'].default_value=3.4;noise.inputs['Detail'].default_value=5
  link(tex.outputs['Object'],noise.inputs[0])
  ramp=node('ValToRGB')
- for el,u,z in zip(ramp.color_ramp.elements,[.31,.68],[.21,1.35]):
+ for el,u,z in zip(ramp.color_ramp.elements,[.31,.68],[.54,1.19]):
   el.position=u;el.color=(*[x*z for x in m.diffuse_color[:3]],1)
  link(noise.outputs[0],ramp.inputs[0]);link(ramp.outputs[0],P.inputs[0])
- bump=node('Bump');bump.inputs['Strength'].default_value=.26;bump.inputs['Distance'].default_value=.025
+ bump=node('Bump');bump.inputs['Strength'].default_value= .18;bump.inputs['Distance'].default_value=.025
  link(noise.outputs[0],bump.inputs['Height']);link(bump.outputs[0],P.inputs['Normal'])
  P.inputs['Metallic'].default_value=.36 if m!=materials[ice] else 0
 for i in range(3):
@@ -243,7 +243,7 @@ flush('09 | Permafrost')
 
 # add industrial rooftops and transfer conduits
 random.seed(778)
-for i in range(520):
+for i in range(96):
  a=U(.057,tau-.057)
  y=U(51,103);h=U(.6,2.2);w=U(.45,1.3)
  box(0,y,h/2,w,2.4,h,steel)
@@ -254,8 +254,8 @@ for i in range(520):
  if i%3==0:
   rod((0,y,h),(0,y,h+1.47),.087,dark,6)
   box(0,y,h+1.5,.075,.075,.075,red)
-for i in range(32):
- a=(i+.5)*tau/32
+for i in range(8):
+ a=(i+.5)*tau/8
  for j in [-1,1]:
   rod((j*.26,49,2.5),(j*.26,110,2.5),.16,steel)
  for k in range(16):
@@ -265,11 +265,10 @@ for i in range(32):
   box(.52,y,2.65,.12,.19,.096,amber)
 flush('10 | District heating • stacks • roof plant')
 s.frame_set(1)
-for marker in s.timeline_markers:
- if marker.camera:s.camera=marker.camera;s.frame_set(marker.frame);break
+s.camera=s.timeline_markers.get("1").camera
 # Give each system a clear editing collection for review and downstream work.
 groups={}
-for title in ['00 | Snowfield','01 | Armoured saucer rim and crown','11 | Eight tapered load arms • anchor shoes • arched bays','02 | Locking arms','05 | Ceramic vanes • piston packs • grilles','12 | Circular matrix • perimeter armour','06 | Refinery • intake galleries','07 | Runway luminaires','03 | Viaduct','04 | Crawler','08 | Plasma','09 | Permafrost','10 | District heating • stacks • roof plant','CAM |']: 
+for title in ['13 | Socket locks','00 | Snowfield','01 | Armoured saucer rim and crown','11 | Eight tapered load arms • anchor shoes • arched bays','02 | Locking arms','05 | Ceramic vanes • piston packs • grilles','12 | Circular matrix • perimeter armour','06 | Refinery • intake galleries','07 | Runway luminaires','03 | Viaduct','04 | Crawler','08 | Plasma','09 | Permafrost','10 | District heating • stacks • roof plant','CAM |']: 
  groups[title]=b.data.collections.new(title);s.collection.children.link(groups[title])
 for ob in list(s.objects):
  name=ob.name
@@ -280,6 +279,7 @@ for ob in list(s.objects):
  elif name.startswith('11'):group=groups['11 | Eight tapered load arms • anchor shoes • arched bays']
  elif name.startswith('02'):group=groups['02 | Locking arms']
  elif name.startswith('05'):group=groups['05 | Ceramic vanes • piston packs • grilles']
+ elif name.startswith('13'):group=groups['13 | Socket locks']
  elif name.startswith('12'):group=groups['12 | Circular matrix • perimeter armour']
  elif name.startswith('06'):group=groups['06 | Refinery • intake galleries']
  elif name.startswith('07'):group=groups['07 | Runway luminaires']
@@ -292,7 +292,7 @@ for ob in list(s.objects):
  group.objects.link(ob)
 if 'review' in sys.argv:
  for ob in s.objects:
-  if ob.type=='MESH' and (ob.name[:2] not in ('01','02','05','11','12','00') and not ob.get('distant')):ob.hide_render=True
+  if ob.type=='MESH' and (ob.name[:2] not in ('01','02','05','11','12','13','00') or ob.get('distant')):ob.hide_render=True
  for m in materials:
   n=m.node_tree.nodes.get('Principled BSDF')
   if n:
@@ -305,7 +305,7 @@ if 'review' in sys.argv:
  if 'top' in sys.argv:pos,target,lens=(0,0,204),(0,0,0),25
  elif 'side' in sys.argv:pos,target,lens=(0,-178,12),(0,0,12),45
  elif 'crown' in sys.argv:pos,target,lens=(27,-51,39),(0,0,17),52
- else:pos,target,lens=(34,-147,91),(0,0,6),32
+ else:pos,target,lens=(42,-147,68),(0,0,4),34
  b.ops.object.camera_add(location=pos);cam=b.context.object
  cam.rotation_euler=(Vector(target)-Vector(pos)).to_track_quat('-Z','Y').to_euler()
  cam.data.lens=lens;s.camera=cam
@@ -326,4 +326,4 @@ for area in b.context.screen.areas:
   area.spaces.active.overlay.show_overlays=False
   area.spaces.active.shading.color_type='MATERIAL'
 
-b.ops.wm.save_as_mainfile(filepath=os.path.abspath(os.environ.get('ENGINE_BLEND','Ignition.blend')))
+b.ops.wm.save_as_mainfile(filepath=os.path.abspath(os.environ.get('ENGINE_BLEND','Engine07.blend')))
