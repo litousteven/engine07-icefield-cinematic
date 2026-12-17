@@ -3,7 +3,7 @@
 > 检查日期：2026-12-16  
 > 结论：**P0 就绪。方向、参考、技术路线和验收标准已锁定，可以进入 P1。**
 >
-> 更新：已按 02_engine_exterior_secondary 侧向剪影修正（宽底裙→收颈→外挑伞冠 R92→上鼓座 R48→光柱）并交付 **v1.4**；侧向审阅视图见 `preview_wee_side_profile.png` / `preview_wee_side_ground.png` / `preview_wee_three_quarter.png`。
+> 更新：v1.5 压扁裙面至约 28°、缩短伞冠外径至 R68、上鼓座 R39.5–43.5、整机顶部约 141 m，并重新渲染静帧/侧向审阅图/动画视频。
 
 ## 1. 已锁定决策
 
