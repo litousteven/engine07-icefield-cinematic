@@ -1,6 +1,6 @@
 # START HERE — WEE-07 执行交接
 
-> **当前状态（以用户最新指令为准）：之前的错误建模、预览与动画已全部删除；尚未重建模型。** 先阅读 `docs/REFERENCE_CLASSIFICATION.md` 与本地 `references/classified/final_target_effect.jpg`。外观整机只以用户确认的 `01_planet_engine_poster_gaobei.jpg` + `12_engine_design_wenhui_a.jpg` 为准；`11` 是内部点火系统，`14` 是内部核心竖井，`13` 仅冠部细节，`04/06` 仅环境。确认目标效果后再从零建模。
+> **交付状态：v1.2 已按用户确认的外观参考（01 + 12 为整机，13 仅冠部细节，11/14 为内部点火系统）从零重建并交付。** 旧高瘦塔方案已删除；最终场景、8 张静帧与 2 支动态 MP4 见根目录 README 与 `preview_wee_*` 文件。参考分类见 `docs/REFERENCE_CLASSIFICATION.md`。
 
 你接手的是一个**全新的 Blender 项目**，不是上一张卫星站地图的续作。  
 目标：在用户已有方向和参考素材的基础上，做出《流浪地球》风格的**动态**行星发动机战术地图。
