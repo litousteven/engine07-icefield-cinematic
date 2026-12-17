@@ -32,7 +32,7 @@ def process(t,file):
  first=t<=120;last=t>240
  mist=clouds(h//3,w//3,t)
  m=resize(mist[:,:,None],h,w)[:,:,0]
- hot=np.exp(-((t-291)/7)**2);fire=clip((t-285)/4)
+ hot=np.exp(-((t-291)/7)**2);fire=clip((t-285)/3)
  heat=clip((t-154)/74)*(1-fire)
  # depth falloff and low drifting fog
  if last:
@@ -60,13 +60,15 @@ def process(t,file):
  glow=clip((im[:,:,2]-1)*.34)
  im=mix(im,fog,haze)
  im=mix(im,sky,(z>5000).astype('f'))
- im+=((far*glow*clip((.25-y)*9) if last else far*glow)[:,:,None]*color(.18,.88,1.34))
+ im+=((far*glow*clip((.25-y)*9) if last else far*glow)[:,:,None]*color(.09,.48,.75))
  if last:
   d=(x-center)**2+(.42*(y-top))**2
-  beam=np.exp(-((x-center)/.081)**2)*clip((top+.042-y)*15)
+  zblend=clip((z-105)/96)
+  beam=np.exp(-((x-center)/.081)**2)*clip((top+.042-y)*15)*zblend
   im+=(fire*beam*(1+.22*m))[:,:,None]*color(.03,.54,1.1)
-  im+=(fire*np.exp(-d/.009)*(1.2+.22*m))[:,:,None]*color(.012,.18,.39)
-  im+=color(.37,.65,.85)*hot*.87
+  im+=(fire*np.exp(-d/.009)*(1.2+.22*m)*zblend)[:,:,None]*color(.012,.18,.39)
+  coreflash=clip((z-31)/143)
+  im+=coreflash[:,:,None]*color(.24,.4,.62)*hot*.31
  if not first:
   thermal=heat*np.exp(-((x-center)/(.086 if last else .29))**2-((y-top)/.106)**2)
   im+=thermal[:,:,None]*color(.91,.213,.025)
@@ -75,7 +77,7 @@ def process(t,file):
  bright=np.maximum(sm-1.75,0)
  bloom=blur(blur(bright,2),2)*.49+blur(blur(bright,11),15)*.29+blur(blur(bright,32),28)*.14
  im+=resize(bloom,h,w)
- im=np.maximum(im-.017,0);im=im/(im+.49)
+ im=np.maximum(im-.017,0);im=im/(im+.56)
  im=clip(im)**.535
  im*=color(.969,1,1.028)
  im*=clip(1.09-.76*(x-.5)**2-.48*(y-.5)**2)[:,:,None]
