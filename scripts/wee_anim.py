@@ -62,6 +62,17 @@ def build_cameras(M, C):
                       lens=50.0, collection=cams, ortho=True, ortho_scale=1040.0, clip_end=6000.0)
     top.rotation_euler = (0.0, 0.0, 0.0)
     cams_objs['WEE_Camera_LayoutTop'] = top
+    # side silhouette / street-level side cameras (explicit review angles)
+    side_ortho = make_camera('WEE_Camera_SideProfile', (0.0, -520.0, 82.0), (0.0, 0.0, 82.0),
+                             lens=50.0, collection=cams, ortho=True, ortho_scale=360.0,
+                             clip_end=5000.0)
+    side_ortho.rotation_euler = (math.pi / 2.0, 0.0, 0.0)
+    cams_objs['WEE_Camera_SideProfile'] = side_ortho
+    cams_objs['WEE_Camera_SideGround'] = make_camera(
+        'WEE_Camera_SideGround', (0.0, -238.0, 1.8), (0.0, 0.0, 76.0), lens=22.0, collection=cams)
+    cams_objs['WEE_Camera_ThreeQuarter'] = make_camera(
+        'WEE_Camera_ThreeQuarter', (185.0, -250.0, 26.0), (0.0, -10.0, 72.0), lens=26.0,
+        collection=cams)
 
     # animated sequence cameras
     seq_specs = {

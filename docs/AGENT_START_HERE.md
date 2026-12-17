@@ -1,6 +1,6 @@
 # START HERE — WEE-07 执行交接
 
-> **交付状态：v1.3 已按最终目标效果板从零重建并交付。** 旧高瘦塔/旧低模方案均已删除；本轮实现以 01/12 为整机外观、13 仅冠部细节、11/14 仅内部点火系统。最终场景、8 张静帧与 2 支动态 MP4 见根目录 README 与 `preview_wee_*` 文件。参考分类见 `docs/REFERENCE_CLASSIFICATION.md`。
+> **交付状态：v1.4 已按最终目标效果板与 02_engine_exterior_secondary 侧向剪影修正并交付。** 本轮新增巨大外挑伞冠/法兰盘 + 较窄上鼓座的二三段式侧影，并提供 `preview_wee_side_profile.png` / `preview_wee_side_ground.png` / `preview_wee_three_quarter.png` 侧向审阅视图；场景、8 张静帧与 2 支动态 MP4 已更新。
 
 你接手的是一个**全新的 Blender 项目**，不是上一张卫星站地图的续作。  
 目标：在用户已有方向和参考素材的基础上，做出《流浪地球》风格的**动态**行星发动机战术地图。

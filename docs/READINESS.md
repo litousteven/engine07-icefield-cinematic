@@ -3,7 +3,7 @@
 > 检查日期：2026-12-16  
 > 结论：**P0 就绪。方向、参考、技术路线和验收标准已锁定，可以进入 P1。**
 >
-> 更新：已按最终目标效果板从零重建并交付 **v1.3**（01/12 为整机外观，13 仅冠部细节，11/14 仅内部点火系统）；最终场景、8 张静帧与 2 支动态 MP4 见根目录 README 与 `preview_wee_*` 文件。
+> 更新：已按 02_engine_exterior_secondary 侧向剪影修正（宽底裙→收颈→外挑伞冠 R92→上鼓座 R48→光柱）并交付 **v1.4**；侧向审阅视图见 `preview_wee_side_profile.png` / `preview_wee_side_ground.png` / `preview_wee_three_quarter.png`。
 
 ## 1. 已锁定决策
 
