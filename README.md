@@ -50,7 +50,7 @@
 ### Blender 场景
 
 - `blender/wandering_earth_planetary_engine.blend`
-  - 193 个对象 / 113 个网格 / 49 个程序化材质 / 64 盏灯 / 约 26.7 万三角面（全场景预算 < 80 万）
+  - 193 个对象 / 113 个网格 / 46 个程序化材质 / 64 盏灯 / 约 26.7 万三角面（全场景预算 < 80 万）
   - 全部对象/材质/世界/合成器 `WEE_` 前缀，位于 `WEE_PlanetaryEngine07` 下的分类集合
   - `wee_level`：屋顶/夹层为 1，其余为 0
   - `WEE_90_Layout` 已清空隐藏；俯视战术叠加层 `WEE_95_LayoutOverlay` 默认隐藏，仅布局渲染启用
