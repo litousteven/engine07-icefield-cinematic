@@ -72,6 +72,21 @@ class Builder:
         y = np.cross(axis,x)
         self.loft(name, [[tuple(v+i*x+j*y) for i,j in ((-1,-1),(1,-1),(1,1),(-1,1))] for v in (p,q)], material)
 
+    def cylinder(self, name, p, q, radius, material="alloy", segments=12):
+        """A capped round member, used for real hinge pins and actuators."""
+        p,q = np.asarray(p,float),np.asarray(q,float)
+        axis = q-p
+        axis = axis/np.linalg.norm(axis)
+        normal = np.array([0.,0.,1.]) if abs(axis[2]) < .9 else np.array([0.,1.,0.])
+        u = np.cross(axis,normal)
+        u = u/np.linalg.norm(u)
+        v = np.cross(axis,u)
+        loops = []
+        for origin in (p,q):
+            loops.append([tuple(origin+radius*(math.cos(TAU*i/segments)*u+math.sin(TAU*i/segments)*v))
+                          for i in range(segments)])
+        self.loft(name, loops, material)
+
     def triangles(self, groups):
         vertices, triangles = [], []
         for part in self.parts:

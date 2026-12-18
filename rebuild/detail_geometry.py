@@ -2,6 +2,8 @@
 
 from math import cos, pi, sin
 
+import numpy as np
+
 from geometry import deck_height, arm_angle_at, arm_floor, arm_height, arm_stations
 
 
@@ -200,15 +202,44 @@ def add_shoulder_clamps(builder, shape):
                     (1.18, saddle_width * 0.93, 0.54), angle, "alloy")
         builder.box(f"{label} head cover", pt(outer - 0.32, 0, center_z + 0.83),
                     (1.74, saddle_width * 0.93, 0.38), angle, "alloy")
+        # Through-pins with separate bearing collars, rather than flat decals.
+        hinge_radial, hinge_z = inside + 0.56, center_z + 2.03
+        builder.cylinder(f"{label} hinge through-pin",
+                         pt(hinge_radial, -saddle_width * 0.49, hinge_z),
+                         pt(hinge_radial, saddle_width * 0.49, hinge_z), 0.235, "steel", 16)
+        for side in (-1, 1):
+            for offset, length, radius, material in ((.46,.20,.335,"alloy"),(.395,.13,.385,"graphite")):
+                tangent = side * saddle_width * offset
+                builder.cylinder(f"{label} hinge collar",
+                                 pt(hinge_radial, tangent-length/2, hinge_z),
+                                 pt(hinge_radial, tangent+length/2, hinge_z), radius, material, 16)
+        head_radial, head_z = outer - 0.32, center_z + 0.83
+        builder.cylinder(f"{label} load-head pivot",
+                         pt(head_radial, -saddle_width * 0.46, head_z),
+                         pt(head_radial, saddle_width * 0.46, head_z), 0.205, "steel", 14)
+        for side in (-1, 1):
+            tangent = side * saddle_width * 0.435
+            builder.cylinder(f"{label} load-head pivot cap",
+                             pt(head_radial, tangent-.07, head_z),
+                             pt(head_radial, tangent+.07, head_z), 0.285, "alloy", 14)
         for side in (-1, 1):
             tangent = side * saddle_width * 0.50
             builder.beam(f"{label} tension plate", pt(inside + 0.68, tangent * 0.81, center_z + 1.8),
-                         pt(outer - 0.25, tangent, center_z + 0.41), 0.22, "alloy")
+                         pt(outer - 0.25, tangent, center_z + 0.41), 0.255, "alloy")
             builder.beam(f"{label} compression plate", pt(inside + 0.68, tangent * 0.81, center_z - 0.43),
-                         pt(outer - 0.20, tangent, center_z + 0.35), 0.19, "steel")
-            builder.beam(f"{label} hydraulic cylinder", pt(outer - 1.55, tangent * 0.9, center_z - 0.67),
-                         pt(inside + 0.2, tangent * 0.79, deck_height(inside, shape) + 0.46),
-                         0.28, "alloy")
+                         pt(outer - 0.20, tangent, center_z + 0.35), 0.215, "steel")
+            # Barrel -> gland -> exposed polished rod -> rod eye.  Keep the
+            # old beam's two end points, but give the actuator real volume.
+            p_out = pt(outer - 1.55, tangent * 0.9, center_z - 0.67)
+            p_in = pt(inside + 0.2, tangent * 0.79, deck_height(inside, shape) + 0.46)
+            p_out, p_in = np.asarray(p_out), np.asarray(p_in)
+            axis = (p_in - p_out) / np.linalg.norm(p_in - p_out)
+            barrel_end = p_out + axis * 0.67 * np.linalg.norm(p_in - p_out)
+            builder.cylinder(f"{label} actuator barrel", p_out, barrel_end, 0.285, "graphite", 14)
+            builder.cylinder(f"{label} actuator rear trunnion", p_out - axis*.10, p_out + axis*.19, 0.335, "steel", 14)
+            builder.cylinder(f"{label} actuator gland", barrel_end - axis*.16, barrel_end + axis*.08, 0.325, "alloy", 14)
+            builder.cylinder(f"{label} actuator piston rod", barrel_end, p_in, 0.145, "alloy", 12)
+            builder.cylinder(f"{label} actuator rod eye", p_in - axis*.10, p_in + axis*.08, 0.235, "steel", 12)
         builder.box(f"{label} clevis slot", pt(outer + 0.41, 0, center_z + 0.05),
                     (0.17, saddle_width * 0.49, 0.47), angle, "recess")
 
