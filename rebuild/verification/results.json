@@ -1,5 +1,5 @@
 {
-  "metric": "Intersection over union",
+  "metric": "binary silhouette IoU at alpha > 127",
   "alpha_threshold": 127,
   "threshold": 0.9,
   "passed": true,
@@ -13,25 +13,10 @@
         1080
       ],
       "reference_pixels": 490190,
-      "rendered_pixels": 466062,
-      "intersection": 454982,
-      "union": 501270,
-      "iou": 0.9076585472898837,
-      "passed": true
-    },
-    "top-outline": {
-      "references": [
-        1
-      ],
-      "dimensions": [
-        1085,
-        1080
-      ],
-      "reference_pixels": 804290,
-      "rendered_pixels": 802862,
-      "intersection": 800885,
-      "union": 806267,
-      "iou": 0.9933247919113644,
+      "rendered_pixels": 466806,
+      "intersection": 457683,
+      "union": 499313,
+      "iou": 0.9166254433591755,
       "passed": true
     },
     "oblique-machine": {
@@ -44,10 +29,40 @@
         416
       ],
       "reference_pixels": 129230,
-      "rendered_pixels": 137118,
-      "intersection": 126538,
-      "union": 139810,
-      "iou": 0.9050711680137329,
+      "rendered_pixels": 137094,
+      "intersection": 126505,
+      "union": 139819,
+      "iou": 0.9047768901222295,
+      "passed": true
+    },
+    "front-machine": {
+      "references": [
+        3
+      ],
+      "dimensions": [
+        1833,
+        1146
+      ],
+      "reference_pixels": 1123711,
+      "rendered_pixels": 1104389,
+      "intersection": 1085545,
+      "union": 1142555,
+      "iou": 0.9501030584960899,
+      "passed": true
+    },
+    "top-outline": {
+      "references": [
+        1
+      ],
+      "dimensions": [
+        1085,
+        1080
+      ],
+      "reference_pixels": 804290,
+      "rendered_pixels": 802466,
+      "intersection": 800638,
+      "union": 806118,
+      "iou": 0.9932019877983124,
       "passed": true
     },
     "oblique-outline": {
@@ -60,25 +75,10 @@
         416
       ],
       "reference_pixels": 191225,
-      "rendered_pixels": 193731,
-      "intersection": 190305,
-      "union": 194651,
-      "iou": 0.9776728606583064,
-      "passed": true
-    },
-    "front-machine": {
-      "references": [
-        3
-      ],
-      "dimensions": [
-        1833,
-        1146
-      ],
-      "reference_pixels": 1123711,
-      "rendered_pixels": 1103136,
-      "intersection": 1083812,
-      "union": 1143035,
-      "iou": 0.9481879382521096,
+      "rendered_pixels": 193458,
+      "intersection": 190169,
+      "union": 194514,
+      "iou": 0.977662276237186,
       "passed": true
     }
   }

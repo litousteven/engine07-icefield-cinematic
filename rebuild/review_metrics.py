@@ -30,6 +30,13 @@ CASES = {
     "top-outline": ("top-full-mask.png", "top-outline.png", False),
     "oblique-outline": ("oblique-outline.png", "oblique-outline.png", False),
 }
+REFERENCES = {
+    "top-machine": [1],
+    "oblique-machine": [2, 4],
+    "front-machine": [3],
+    "top-outline": [1],
+    "oblique-outline": [2, 4],
+}
 
 # Frozen Blender 5.3.1 re-render of upstream d8ed5b7 (see baseline-review.json).
 BASELINE = {
@@ -146,6 +153,7 @@ def main():
         if actual.shape != reference.shape:
             raise ValueError(f"{key}: {actual.shape} != {reference.shape}")
         row = mask_score(reference, actual)
+        row["dimensions"] = [int(actual.shape[1]), int(actual.shape[0])]
         row["delta_vs_upstream"] = row["iou"] - BASELINE[key]
         report["views"][key] = row
         overlay(reference, actual).save(args.report_dir / f"{key}.png")
@@ -164,6 +172,27 @@ def main():
     report["front_reference_diagnostic"] = front_diagnostics(args.render_dir, args.front_original)
     report_path = args.report_dir / "refinement-results.json"
     report_path.write_text(json.dumps(report, indent=2) + "\n")
+    # Keep the original results.json entry point in sync with this final report.
+    legacy = {
+        "metric": report["metric"],
+        "alpha_threshold": 127,
+        "threshold": 0.9,
+        "passed": all(report["views"][key]["passed_iou_90"] for key in CASES),
+        "views": {
+            key: {
+                "references": REFERENCES[key],
+                "dimensions": report["views"][key]["dimensions"],
+                "reference_pixels": report["views"][key]["reference_pixels"],
+                "rendered_pixels": report["views"][key]["rendered_pixels"],
+                "intersection": report["views"][key]["intersection"],
+                "union": report["views"][key]["union"],
+                "iou": report["views"][key]["iou"],
+                "passed": report["views"][key]["passed_iou_90"],
+            }
+            for key in CASES
+        },
+    }
+    (args.report_dir / "results.json").write_text(json.dumps(legacy, indent=2) + "\n")
     archive = args.report_dir / "iterations"
     archive.mkdir(exist_ok=True)
     (archive / f"{args.label}.json").write_text(json.dumps(report, indent=2) + "\n")
