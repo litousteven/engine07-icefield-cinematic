@@ -586,3 +586,189 @@ def arm_bay_kit(builder, shape):
         fitment_batch.flush(builder, "alloy")
         pipe_batch.flush(builder, "steel")
         clamp_batch.flush(builder, "alloy")
+
+
+# ---------------------------------------------------------------------------
+# M03: shoulder root transition webs/hardlines and ventral underside
+# ---------------------------------------------------------------------------
+
+def arm_root_kit(builder, shape):
+    """Triangular load-path webs and clipped pressure lines at each shoulder."""
+    crown = shape["crown_r"]
+    extent = shape["clamp_extent"]
+    center_z = shape["deck_z"] + shape["clamp_z_offset"]
+    outer = crown + extent
+    inside = crown * 1.13
+    saddle_width = shape["arm_width"] * .51
+    for arm in range(7):
+        title = f"Arm {arm+1:02d}"
+        angle = 2 * pi * arm / 7
+        tangent = saddle_width * .50
+        batch = _Batch(f"{title} • root hardline collars")
+        for side in (-1, 1):
+            side_name = "L" if side < 0 else "R"
+            # Web plate tucked between the existing tension and compression
+            # plates.  Their old beam centrelines become the four edges of a
+            # substantial forged cheek; all points stay within the old
+            # beam envelope and fitted shoulder footprint.
+            corners = [
+                (inside + .68, tangent * .81, center_z + 1.80),
+                (outer - .25, tangent, center_z + .41),
+                (outer - .20, tangent, center_z + .35),
+                (inside + .68, tangent * .81, center_z - .43),
+            ]
+            # The web is thin tangentially (about 9.4 cm).  Account for the
+            # sign of the arm's side so it always sits inside the old beams.
+            loops = []
+            for delta in (-.047, .047):
+                loop = []
+                for radius, t, height in corners:
+                    fraction = (radius - (inside + .68)) / ((outer - .25) - (inside + .68))
+                    fraction = min(max(fraction, 0.0), 1.0)
+                    # interpolate tangent between inside and outside values
+                    tt = (tangent * .81) * (1 - fraction) + tangent * fraction
+                    loop.append(_at(angle, radius, side * tt + delta, height))
+                loops.append(loop)
+            builder.loft(f"{title} • {side_name} shoulder A-frame web", loops, "steel")
+
+            # Parallel pressure hardline clipped along the inboard face of
+            # the upper tension plate, with a batched set of collars/ends.
+            p_inner = np.array(_at(angle, inside + .93, side * tangent * .785,
+                                   center_z + 1.57))
+            p_outer = np.array(_at(angle, outer - .58, side * tangent * .925,
+                                   center_z + .55))
+            axis = p_outer - p_inner
+            builder.cylinder(
+                f"{title} • {side_name} shoulder pressure hardline",
+                tuple(p_inner), tuple(p_outer), .052, "steel", 10
+            )
+            for fraction, radius, half_length in ((.08, .086, .085), (.34, .082, .040),
+                                                   (.66, .082, .040), (.92, .090, .080)):
+                center = p_inner + axis * fraction
+                direction = axis / np.linalg.norm(axis)
+                batch.cylinder(tuple(center - direction * half_length),
+                               tuple(center + direction * half_length), radius, 8)
+            # A short branch down the inner slope terminates in a small
+            # flanged boss, anchored into the fitted yoke surface.
+            branch_start = p_inner + axis * .16
+            branch_end = np.array(_at(angle, inside + 1.04,
+                                      side * tangent * .72, center_z + 2.04))
+            builder.cylinder(f"{title} • {side_name} shoulder branch hose",
+                             tuple(branch_start), tuple(branch_end), .036, "alloy", 8)
+            batch.cylinder(tuple(branch_end - np.array([0., 0., .045])),
+                           tuple(branch_end + np.array([0., 0., .045])), .076, 8)
+        batch.flush(builder, "alloy")
+
+
+def _ventral_floor(shape, arm, radius):
+    top = arm_height(radius, shape, arm)
+    return min(top - .94, arm_floor(radius, top, shape))
+
+
+def _ventral_point(shape, arm, radius, tangent, z_offset=0.0):
+    heading = arm_angle_at(shape, arm, radius)
+    return _at(heading, radius, tangent, _ventral_floor(shape, arm, radius) + z_offset)
+
+
+def _ventral_panel_box(builder, shape, arm, name, radial_center, tangent_center,
+                       radial_half, tangent_half, relief, thickness, material):
+    loops = []
+    for offset in (relief, relief + thickness):
+        loop = []
+        for dr, dt in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+            loop.append(_ventral_point(shape, arm, radial_center + dr * radial_half,
+                                       tangent_center + dt * tangent_half, offset))
+        loops.append(loop)
+    builder.loft(name, loops, material)
+
+
+def arm_ventral_kit(builder, shape):
+    """Two curved keel rails, transverse ribs, hardlines and a ventral grille."""
+    start = shape["inner_r"]
+    for arm in range(7):
+        title = f"Arm {arm+1:02d}"
+        stations, _widths = arm_stations(shape, arm)
+        tip = float(stations[-1])
+        span = tip - start
+        # Two continuous keel rails, one to each side of the centreline,
+        # following the curved underside with a rectangular structural section.
+        for side in (-1, 1):
+            side_name = "L" if side < 0 else "R"
+            loops = []
+            node_radii = np.linspace(start + .075 * span, tip - .040 * span, 12)
+            for radius in node_radii:
+                half = _halfwidth(shape, arm, radius)
+                heading = arm_angle_at(shape, arm, radius)
+                center = _ventral_floor(shape, arm, radius)
+                tangent_center = side * .360 * half
+                loops.append([
+                    _at(heading, radius, tangent_center - .085, center - .060),
+                    _at(heading, radius, tangent_center + .085, center - .060),
+                    _at(heading, radius, tangent_center + .085, center + .092),
+                    _at(heading, radius, tangent_center - .085, center + .092),
+                ])
+            builder.loft(f"{title} • ventral keel rail {side_name}", loops, "steel")
+
+        # Six transverse ribs at bounded stations.  Their top halves bury
+        # into the existing sole; only the shallow relief is visible below.
+        for rib_index, fraction in enumerate((.165, .285, .405, .525, .645, .765)):
+            radius = start + span * fraction
+            half = _halfwidth(shape, arm, radius)
+            z = _ventral_floor(shape, arm, radius) + .017
+            heading = arm_angle_at(shape, arm, radius)
+            p = _at(heading, radius, -.800 * half, z)
+            q = _at(heading, radius, .800 * half, z)
+            builder.beam(f"{title} • ventral transverse rib {rib_index+1}", p, q,
+                         .155, "graphite" if rib_index % 2 else "steel", depth=.155)
+
+        # One main pressure line plus a shorter outboard branch; all segments
+        # and saddle collars are accumulated into one mesh per arm.
+        line_batch = _Batch(f"{title} • ventral hardlines and collars")
+        main_nodes = [start + span * (.135 + k * .074) for k in range(10)]
+        main_points = []
+        for radius in main_nodes:
+            half = _halfwidth(shape, arm, radius)
+            z = _ventral_floor(shape, arm, radius) + .020
+            heading = arm_angle_at(shape, arm, radius)
+            main_points.append(np.array(_at(heading, radius, -.565 * half, z)))
+        for k, (a, b) in enumerate(zip(main_points, main_points[1:])):
+            line_batch.cylinder(tuple(a), tuple(b), .056, 10)
+            if k % 2 == 0:
+                axis = (b - a) / np.linalg.norm(b - a)
+                line_batch.cylinder(tuple(a - axis * .065), tuple(a + axis * .065), .086, 10)
+        branch_nodes = [start + span * (.30 + k * .066) for k in range(8)]
+        branch_points = []
+        for radius in branch_nodes:
+            half = _halfwidth(shape, arm, radius)
+            z = _ventral_floor(shape, arm, radius) + .010
+            heading = arm_angle_at(shape, arm, radius)
+            branch_points.append(np.array(_at(heading, radius, .585 * half, z)))
+        for k, (a, b) in enumerate(zip(branch_points, branch_points[1:])):
+            line_batch.cylinder(tuple(a), tuple(b), .043, 8)
+            if k % 2 == 0:
+                axis = (b - a) / np.linalg.norm(b - a)
+                line_batch.cylinder(tuple(a - axis * .055), tuple(a + axis * .055), .069, 8)
+        line_batch.flush(builder, "alloy")
+
+        # Recessed underside maintenance grille near the outboard end.
+        center = tip - 6.25
+        radial_half = .714
+        half_width = _halfwidth(shape, arm, center)
+        tangent_half = .250 * half_width
+        label = f"{title} • ventral maintenance grille"
+        _ventral_panel_box(builder, shape, arm, f"{label} recessed backing",
+                           center, 0, radial_half, tangent_half, -.027, .030, "graphite")
+        for sign in (-1, 1):
+            _ventral_panel_box(builder, shape, arm,
+                               f"{label} {'long' if sign < 0 else 'opposite'} curb",
+                               center, sign * (tangent_half + .040), radial_half + .085,
+                               .045, -.074, .094, "alloy")
+            _ventral_panel_box(builder, shape, arm,
+                               f"{label} {'inner' if sign < 0 else 'outer'} end curb",
+                               center + sign * (radial_half + .040), 0,
+                               .045, tangent_half + .080, -.074, .094, "alloy")
+        for fin in range(4):
+            tt = (fin - 1.5) * .46 * tangent_half
+            _ventral_panel_box(builder, shape, arm, f"{label} louver {fin+1}",
+                               center, tt, radial_half * .84, .042,
+                               -.061, .035, "steel" if fin % 2 else "alloy")

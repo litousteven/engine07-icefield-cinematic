@@ -1,6 +1,6 @@
 {
   "metric": "binary silhouette IoU at alpha > 127",
-  "label": "detail-M02-service-bays",
+  "label": "detail-M03-root-ventral",
   "views": {
     "top-machine": {
       "reference_pixels": 490190,
@@ -38,20 +38,20 @@
     },
     "front-machine": {
       "reference_pixels": 1123711,
-      "rendered_pixels": 1104962,
-      "intersection": 1085979,
-      "union": 1142694,
-      "iou": 0.9503672899306376,
-      "dice": 0.9745521213744681,
-      "precision": 0.9828202236819004,
-      "recall": 0.966421971485551,
-      "area_error": -0.016684894959647097,
+      "rendered_pixels": 1105317,
+      "intersection": 1086267,
+      "union": 1142761,
+      "iou": 0.9505635911621065,
+      "dice": 0.9746553206150842,
+      "precision": 0.9827651252988961,
+      "recall": 0.9666782651411261,
+      "area_error": -0.01636897743280968,
       "passed_iou_90": true,
       "dimensions": [
         1833,
         1146
       ],
-      "delta_vs_upstream": 0.002180289930637569
+      "delta_vs_upstream": 0.002376591162106534
     },
     "top-outline": {
       "reference_pixels": 804290,
@@ -89,23 +89,23 @@
     }
   },
   "aggregate": {
-    "mean_machine_iou": 0.9239232078040143,
+    "mean_machine_iou": 0.9239886415478372,
     "min_machine_iou": 0.9047768901222295,
     "mean_outline_iou": 0.9854321320177493,
     "all_machine_at_least_90": true,
     "upstream_mean_machine_iou": 0.9203049999999999,
-    "mean_machine_delta_vs_upstream": 0.0036182078040143395
+    "mean_machine_delta_vs_upstream": 0.003683641547837291
   },
   "front_reference_diagnostic": {
     "available": true,
     "source_sha256": "94e3a51eba1d1b2e38c97b45ec17001060b34e205ac1aa2feb8c6d8102690232",
-    "overlap_pixels": 1083131,
-    "luminance_pearson_raw": 0.3030339085437349,
-    "luminance_pearson_blur2": 0.35074593777582114,
-    "luminance_pearson_blur8": 0.45824959542434807,
-    "gradient_cosine_sigma1": 0.3198184072971344,
-    "mean_luminance_reference": 104.03993225097656,
-    "mean_luminance_model": 166.19395446777344,
+    "overlap_pixels": 1083424,
+    "luminance_pearson_raw": 0.30189653181637566,
+    "luminance_pearson_blur2": 0.3490655815701914,
+    "luminance_pearson_blur8": 0.45560121819815697,
+    "gradient_cosine_sigma1": 0.3200247585773468,
+    "mean_luminance_reference": 104.015380859375,
+    "mean_luminance_model": 166.41114807128906,
     "note": "diagnostic only; lighting/material make this non-equivalent to geometry accuracy"
   }
 }
