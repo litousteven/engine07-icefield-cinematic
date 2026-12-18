@@ -772,3 +772,153 @@ def arm_ventral_kit(builder, shape):
             _ventral_panel_box(builder, shape, arm, f"{label} louver {fin+1}",
                                center, tt, radial_half * .84, .042,
                                -.061, .035, "steel" if fin % 2 else "alloy")
+
+
+# ---------------------------------------------------------------------------
+# M04: layered pale end boots, flank lugs, side cheek plates and lock bosses
+# ---------------------------------------------------------------------------
+
+def _boot_plate(builder, shape, arm, label, heading, radial_center,
+                tangent_center, radial_half, tangent_half, corner_r, corner_t,
+                taper, base_z, thickness, material):
+    """Heavy horizontal chamfered block sitting on the fitted boot top."""
+    outline = [(-1 + corner_r, -1), (1 - corner_r, -1), (1, -1 + corner_t),
+               (1, 1 - corner_t), (1 - corner_r, 1), (-1 + corner_r, 1),
+               (-1, 1 - corner_t), (-1, -1 + corner_t)]
+    loops = []
+    for height in (base_z, base_z + thickness):
+        loops.append([
+            _at(heading, radial_center + nu * radial_half,
+                tangent_center + nv * tangent_half * (1 + taper * nu), height)
+            for nu, nv in outline
+        ])
+    builder.loft(label, loops, material)
+
+
+def arm_boot_kit(builder, shape):
+    """M04: boot armour stacks, flank lugs, cheek shields and locking bosses."""
+    start = shape["inner_r"]
+    reference_width = shape["arm_width"]
+    shoe_edge = reference_width * .32 + reference_width * .265
+    for arm in range(7):
+        title = f"Arm {arm+1:02d}"
+        stations, _widths = arm_stations(shape, arm)
+        tip = float(stations[-1])
+        span = tip - start
+        rc_shoe = tip - 1.95
+        heading = arm_angle_at(shape, arm, rc_shoe)
+        z_top = arm_height(rc_shoe, shape, arm) + .555
+        bolt_batch = _Batch(f"{title} • boot flange fastener batch")
+        for side in (-1, 1):
+            side_name = "L" if side < 0 else "R"
+            tc = side * reference_width * .32
+            # Dark gasket bed replacing the previously blank alloy shoe top.
+            _boot_plate(
+                builder, shape, arm, f"{title} • boot {side_name} graphite gasket bed",
+                heading, rc_shoe, tc, 1.18, 1.18, .21, .24, -.02,
+                z_top + .004, .035, "graphite"
+            )
+            # Three staggered pale armour blocks leave real dark gasket lanes
+            # between the heel, crown and toe steps.
+            _boot_plate(
+                builder, shape, arm, f"{title} • boot {side_name} heel wedge",
+                heading, tip - 2.90, tc + side * .015, .235, .88, .24, .27, -.04,
+                z_top + .038, .13, "steel"
+            )
+            crown_center = tip - 2.12
+            crown_half = .475
+            _boot_plate(
+                builder, shape, arm, f"{title} • boot {side_name} crown armour",
+                heading, crown_center, tc - side * .025, crown_half, .98, .27, .30, -.05,
+                z_top + .038, .190, "alloy"
+            )
+            _boot_plate(
+                builder, shape, arm, f"{title} • boot {side_name} crown top hatch",
+                heading, crown_center + .04, tc - side * .015, .300, .56, .28, .25, -.06,
+                z_top + .226, .060, "alloy"
+            )
+            toe_thickness = .080
+            _boot_plate(
+                builder, shape, arm, f"{title} • boot {side_name} ceramic toe cap",
+                heading, tip - 1.18, tc + side * .045, .405, 1.045, .24, .29, -.07,
+                z_top + .038, toe_thickness, "ceramic"
+            )
+            # Hex fasteners on the crown and toe cap, merged per arm.
+            crown_top = z_top + .038 + .190
+            for nu, nv in ((-.58, -.60), (.58, -.60), (-.58, .60), (.58, .60)):
+                xx = crown_center + nu * (crown_half * .95)
+                yy = tc - side * .025 + nv * .98
+                p = _at(heading, xx, yy, crown_top - .013)
+                q = _at(heading, xx, yy, crown_top + .045)
+                bolt_batch.cylinder(p, q, .075, 6)
+            toe_top = z_top + .038 + toe_thickness
+            for nv in (-.54, .54):
+                xx = tip - 1.18
+                yy = tc + side * .045 + nv * 1.045 * .82
+                bolt_batch.cylinder(_at(heading, xx, yy, toe_top - .013),
+                                    _at(heading, xx, yy, toe_top + .045), .070, 6)
+
+            # Wide pale flank lug outside each existing shoe: graphite bedding,
+            # raised ceramic/alloy tile and a stacked inner hat.  Its tangent
+            # span is fitted dynamically inside the already-fitted top deck.
+            rc_flank = tip - 2.08
+            flank_half_width = _halfwidth(shape, arm, rc_flank)
+            flat_limit = .82 * flank_half_width
+            lug_half_t = max(.32, min(.52, (flat_limit - shoe_edge - .22) / 2.12))
+            taper = -.03
+            center_t = shoe_edge + .08 + lug_half_t * 1.03
+            _chamfer_plate(
+                builder, shape, arm, f"{title} • boot {side_name} flank lug gasket",
+                rc_flank, side * center_t, .875, lug_half_t + .045,
+                .19, .22, taper, .006, .042, "graphite"
+            )
+            _chamfer_plate(
+                builder, shape, arm, f"{title} • boot {side_name} flank pale lug",
+                rc_flank, side * center_t, .820, lug_half_t,
+                .28, .32, taper, .032, .140,
+                "ceramic" if (arm + (side > 0)) % 2 == 0 else "alloy"
+            )
+            _chamfer_plate(
+                builder, shape, arm, f"{title} • boot {side_name} flank hatch plate",
+                rc_flank + .06, side * center_t, .300, lug_half_t * .48,
+                .29, .32, taper, .170, .050, "alloy"
+            )
+            for nu in (-.58, .58):
+                rr = rc_flank + .06 + nu * .300
+                tt = side * center_t + nu * .11
+                zz = .170 + .003
+                # bolts follow the slope via _deck_point
+                bolt_batch.cylinder(
+                    _deck_point(shape, arm, rr, tt, zz + .050 - .012),
+                    _deck_point(shape, arm, rr, tt, zz + .050 + .045), .066, 6
+                )
+
+            # Armoured cheek cladding on the actual side of the fitted boot.
+            cheek_t = .130
+            aft_center = tip - 3.55
+            aft_fraction = .54
+            _side_vertical_plate(
+                builder, shape, arm, f"{title} • boot {side_name} aft cheek armour", side,
+                .868, aft_center, .76, aft_fraction, .264, cheek_t,
+                "alloy", .21, .23, -.05
+            )
+            _side_vertical_plate(
+                builder, shape, arm, f"{title} • boot {side_name} toe cheek shield", side,
+                .852, tip - 1.34, .57, .535, .243, .118,
+                "ceramic", .23, .22, -.08
+            )
+            # Two heavy tread-lock bosses per side, protruding only within the
+            # fitted hull half-width and visibly seated on the aft cheek.
+            for boss_index, radial_offset in enumerate((-.33, .30)):
+                rr = aft_center + radial_offset
+                p = np.asarray(_side_point(shape, arm, rr, side, .868, aft_fraction,
+                                           -side * cheek_t * .30))
+                q = np.asarray(_side_point(shape, arm, rr, side, .868, aft_fraction,
+                                           side * (cheek_t * .50 + .155)))
+                builder.cylinder(f"{title} • boot {side_name} tread-lock boss {boss_index+1}",
+                                 tuple(p), tuple(q), .112, "steel" if boss_index else "alloy", 14)
+                builder.cylinder(f"{title} • boot {side_name} tread-lock cap {boss_index+1}",
+                                 tuple(q - np.array([q[0]-p[0], q[1]-p[1], 0]) * .01),
+                                 tuple(q + np.array([q[0]-p[0], q[1]-p[1], 0]) * .22), .150,
+                                 "graphite", 14)
+        bolt_batch.flush(builder, "alloy")

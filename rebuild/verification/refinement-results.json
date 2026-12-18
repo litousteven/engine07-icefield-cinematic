@@ -1,6 +1,6 @@
 {
   "metric": "binary silhouette IoU at alpha > 127",
-  "label": "detail-M03-root-ventral",
+  "label": "detail-M04-boot-anchor",
   "views": {
     "top-machine": {
       "reference_pixels": 490190,
@@ -21,37 +21,37 @@
     },
     "oblique-machine": {
       "reference_pixels": 129230,
-      "rendered_pixels": 137094,
-      "intersection": 126505,
-      "union": 139819,
-      "iou": 0.9047768901222295,
-      "dice": 0.9500082606148902,
-      "precision": 0.9227610252819234,
-      "recall": 0.9789135649616962,
-      "area_error": 0.0608527431710903,
+      "rendered_pixels": 137152,
+      "intersection": 126538,
+      "union": 139844,
+      "iou": 0.9048511198192272,
+      "dice": 0.950049177496978,
+      "precision": 0.922611409239384,
+      "recall": 0.9791689236245453,
+      "area_error": 0.061301555366400994,
       "passed_iou_90": true,
       "dimensions": [
         720,
         416
       ],
-      "delta_vs_upstream": -0.0002941098777704543
+      "delta_vs_upstream": -0.00021988018077279126
     },
     "front-machine": {
       "reference_pixels": 1123711,
-      "rendered_pixels": 1105317,
-      "intersection": 1086267,
-      "union": 1142761,
-      "iou": 0.9505635911621065,
-      "dice": 0.9746553206150842,
-      "precision": 0.9827651252988961,
-      "recall": 0.9666782651411261,
-      "area_error": -0.01636897743280968,
+      "rendered_pixels": 1105521,
+      "intersection": 1086465,
+      "union": 1142767,
+      "iou": 0.9507318639757711,
+      "dice": 0.9747437682574088,
+      "precision": 0.9827628783171012,
+      "recall": 0.9668544670293341,
+      "area_error": -0.016187436093443953,
       "passed_iou_90": true,
       "dimensions": [
         1833,
         1146
       ],
-      "delta_vs_upstream": 0.002376591162106534
+      "delta_vs_upstream": 0.002544863975771139
     },
     "top-outline": {
       "reference_pixels": 804290,
@@ -72,40 +72,40 @@
     },
     "oblique-outline": {
       "reference_pixels": 191225,
-      "rendered_pixels": 193458,
-      "intersection": 190169,
-      "union": 194514,
-      "iou": 0.977662276237186,
-      "dice": 0.9887049856635204,
-      "precision": 0.9829988938167458,
-      "recall": 0.9944777095045104,
-      "area_error": 0.011677343443587397,
+      "rendered_pixels": 193476,
+      "intersection": 190175,
+      "union": 194526,
+      "iou": 0.9776328100099729,
+      "dice": 0.9886899176243368,
+      "precision": 0.982938452314499,
+      "recall": 0.994509086155053,
+      "area_error": 0.011771473395215061,
       "passed_iou_90": true,
       "dimensions": [
         720,
         416
       ],
-      "delta_vs_upstream": -1.0723762813968918e-05
+      "delta_vs_upstream": -4.018999002708412e-05
     }
   },
   "aggregate": {
-    "mean_machine_iou": 0.9239886415478372,
-    "min_machine_iou": 0.9047768901222295,
-    "mean_outline_iou": 0.9854321320177493,
+    "mean_machine_iou": 0.924069475718058,
+    "min_machine_iou": 0.9048511198192272,
+    "mean_outline_iou": 0.9854173989041426,
     "all_machine_at_least_90": true,
     "upstream_mean_machine_iou": 0.9203049999999999,
-    "mean_machine_delta_vs_upstream": 0.003683641547837291
+    "mean_machine_delta_vs_upstream": 0.003764475718058047
   },
   "front_reference_diagnostic": {
     "available": true,
     "source_sha256": "94e3a51eba1d1b2e38c97b45ec17001060b34e205ac1aa2feb8c6d8102690232",
-    "overlap_pixels": 1083424,
-    "luminance_pearson_raw": 0.30189653181637566,
-    "luminance_pearson_blur2": 0.3490655815701914,
-    "luminance_pearson_blur8": 0.45560121819815697,
-    "gradient_cosine_sigma1": 0.3200247585773468,
-    "mean_luminance_reference": 104.015380859375,
-    "mean_luminance_model": 166.41114807128906,
+    "overlap_pixels": 1083625,
+    "luminance_pearson_raw": 0.3018916657195429,
+    "luminance_pearson_blur2": 0.3490616218783966,
+    "luminance_pearson_blur8": 0.455628768776982,
+    "gradient_cosine_sigma1": 0.32011494040489197,
+    "mean_luminance_reference": 104.01642608642578,
+    "mean_luminance_model": 166.41497802734375,
     "note": "diagnostic only; lighting/material make this non-equivalent to geometry accuracy"
   }
 }

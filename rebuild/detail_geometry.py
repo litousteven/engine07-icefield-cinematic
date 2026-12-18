@@ -4,8 +4,8 @@ from math import cos, pi, sin
 
 import numpy as np
 
-from arm_detail import (arm_bay_kit, arm_deck_kit, arm_root_kit,
-                        arm_ventral_kit)
+from arm_detail import (arm_bay_kit, arm_boot_kit, arm_deck_kit,
+                        arm_root_kit, arm_ventral_kit)
 from geometry import deck_height, arm_angle_at, arm_floor, arm_height, arm_stations
 
 
@@ -412,6 +412,7 @@ def add_details(builder, shape):
     arm_bay_kit(builder, shape)
     arm_root_kit(builder, shape)
     arm_ventral_kit(builder, shape)
+    arm_boot_kit(builder, shape)
     _deck_panels(builder, shape)
     _side_braces(builder, shape)
     add_shoulder_clamps(builder, shape)
