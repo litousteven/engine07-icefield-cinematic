@@ -1,6 +1,6 @@
 # START HERE — WEE-07 执行交接
 
-> **交付状态：v2.1 已完成原始参考图像素测量并按数值校准（静帧/侧视图已重渲染；动画待确认后重渲染）。** 详见 `docs/reference_measurements/REPORT.md`。
+> **当前版本：v3 蓝图三视图重建（2026-12-18）。** 主参考为 `references/classified/05_blueprint/planetary_engine_blueprint.png`。旧版全部产物归档在 `legacy_v2/`；当前四视角剪影 IoU：Front 0.9487 / Side 0.9406 / Top 0.9773 / Main 0.9171，详见 `docs/BLUEPRINT_MATCH.md`。
 
 你接手的是一个**全新的 Blender 项目**，不是上一张卫星站地图的续作。  
 目标：在用户已有方向和参考素材的基础上，做出《流浪地球》风格的**动态**行星发动机战术地图。
