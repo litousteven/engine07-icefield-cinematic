@@ -1,0 +1,85 @@
+{
+  "metric": "Intersection over union",
+  "alpha_threshold": 127,
+  "threshold": 0.9,
+  "passed": true,
+  "views": {
+    "top-machine": {
+      "references": [
+        1
+      ],
+      "dimensions": [
+        1085,
+        1080
+      ],
+      "reference_pixels": 490190,
+      "rendered_pixels": 466062,
+      "intersection": 454982,
+      "union": 501270,
+      "iou": 0.9076585472898837,
+      "passed": true
+    },
+    "top-outline": {
+      "references": [
+        1
+      ],
+      "dimensions": [
+        1085,
+        1080
+      ],
+      "reference_pixels": 804290,
+      "rendered_pixels": 802862,
+      "intersection": 800885,
+      "union": 806267,
+      "iou": 0.9933247919113644,
+      "passed": true
+    },
+    "oblique-machine": {
+      "references": [
+        2,
+        4
+      ],
+      "dimensions": [
+        720,
+        416
+      ],
+      "reference_pixels": 129230,
+      "rendered_pixels": 137118,
+      "intersection": 126538,
+      "union": 139810,
+      "iou": 0.9050711680137329,
+      "passed": true
+    },
+    "oblique-outline": {
+      "references": [
+        2,
+        4
+      ],
+      "dimensions": [
+        720,
+        416
+      ],
+      "reference_pixels": 191225,
+      "rendered_pixels": 193731,
+      "intersection": 190305,
+      "union": 194651,
+      "iou": 0.9776728606583064,
+      "passed": true
+    },
+    "front-machine": {
+      "references": [
+        3
+      ],
+      "dimensions": [
+        1833,
+        1146
+      ],
+      "reference_pixels": 1123711,
+      "rendered_pixels": 1103136,
+      "intersection": 1083812,
+      "union": 1143035,
+      "iou": 0.9481879382521096,
+      "passed": true
+    }
+  }
+}
