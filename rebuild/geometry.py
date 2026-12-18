@@ -17,6 +17,8 @@ DEFAULT_SHAPE = dict(arm_tip=48.4, arm_width=4.9, waist=22.9, crown_r=11.9,
                      crown_neck=1., crown_open=1., crown_wall=1.,
                      **{f"arm_width_{j}":1. for j in range(7)},
                      **{f"arm_phase_{j}":0. for j in range(7)},
+                     **{f"arm_bow_{j}":0. for j in range(7)},
+                     **{f"arm_w{i}_{j}":1. for j in range(7) for i in range(8)},
                      **{f"bay_radius_{j}":0. for j in range(7)})
 
 
@@ -97,12 +99,20 @@ def arm_stations(shape, arm):
     width = shape["arm_width"] * shape[f"arm_width_{arm}"]
     radii = [shape["inner_r"],19.,25.,32.,39.,tip-4.6,tip-1.1,tip]
     middle, end = shape["mid_width"], shape["tip_width"]
-    widths = [width*factor for factor in [1.13,1.08,1.01*middle,.95*middle,.89*middle,.95*end,end,.78*end]]
+    widths = [width*factor*shape[f"arm_w{i}_{arm}"]
+              for i,factor in enumerate([1.13,1.08,1.01*middle,.95*middle,.89*middle,.95*end,end,.78*end])]
     return radii, widths
 
 
 def arm_angle(shape, arm):
     return TAU*arm/SPOKES+math.radians(shape[f"arm_phase_{arm}"])
+
+
+def arm_angle_at(shape, arm, radius):
+    """Arm centreline with an optional smooth bow peaking at mid-span."""
+    span = arm_stations(shape, arm)[0]
+    t = float(np.clip((radius-span[0])/(span[-1]-span[0]),0.,1.))
+    return arm_angle(shape,arm) + math.radians(shape[f"arm_bow_{arm}"])*math.sin(math.pi*t)
 
 
 def arm_height(radius, shape, arm):
@@ -137,20 +147,44 @@ def build(shape=None, details=False):
     b.lathe("Recessed emitter",[(.002,top-4.2),(d*.75,top-4.2),(d*.75,top-4.05),(.002,top-4.05)],"recess")
     tip,w = s["arm_tip"],s["arm_width"]
     for arm in range(SPOKES):
-        direction = arm_angle(s,arm)
         title = f"{arm+1:02}"
         # Both widths and heights change along the span. The two chamfered
         # edges remain continuous and arrive on the anchor block at the rim.
         stations,widths=arm_stations(s,arm)
         end=stations[-1]
-        sections = []
+        deck_sections = []
+        sole_sections = []
+        spine_sections = []
+        # From the reference close view the arm sides are open service bays,
+        # not solid graphite walls with cosmetic rods laid over them.  Build
+        # the arm as a thin armoured deck shell, a ventral sole and a recessed
+        # load spine.  The outer cage in detail_geometry closes the envelope;
+        # light now passes through the bays and the spine stays in shadow.
+        deck_drop = 0.66
+        sole_height = 0.38
+        spine_ratio = 0.56
         for x,half in zip(stations,widths):
             z=arm_height(x,s,arm)
             floor=min(z-.94,arm_floor(x,z,s))
-            section = [(-half*.91,floor),(half*.91,floor),(half,floor+.35),(half,z-.59),
-                       (half*.82,z),(-half*.82,z),(-half,z-.59),(-half,floor+.35)]
-            sections.append([world(x,y,zp,direction) for y,zp in section])
-        b.loft(f"Arm {title} | structural span",sections,"graphite")
+            deck = [(-half,z-deck_drop),(-half*.82,z),(half*.82,z),
+                    (half,z-deck_drop),(half*.76,z-deck_drop),
+                    (-half*.76,z-deck_drop)]
+            direction=arm_angle_at(s,arm,x)
+            deck_sections.append([world(x,y,zp,direction) for y,zp in deck])
+            sole = [(-half*.91,floor),(half*.91,floor),(half,floor+.17),
+                    (half,floor+sole_height),(half*.79,floor+sole_height),
+                    (-half*.79,floor+sole_height),(-half,floor+sole_height),
+                    (-half,floor+.17)]
+            sole_sections.append([world(x,y,zp,direction) for y,zp in sole])
+            core=half*spine_ratio
+            spine = [(-core*.84,floor+.25),(core*.84,floor+.25),
+                     (core,floor+.46),(core,z-deck_drop-.16),
+                     (core*.82,z-deck_drop+.02),(-core*.82,z-deck_drop+.02),
+                     (-core,z-deck_drop-.16),(-core,floor+.46)]
+            spine_sections.append([world(x,y,zp,direction) for y,zp in spine])
+        b.loft(f"Arm {title} | armoured deck shell",deck_sections,"graphite")
+        b.loft(f"Arm {title} | ventral sole",sole_sections,"graphite")
+        b.loft(f"Arm {title} | recessed load spine",spine_sections,"steel")
         # The connector occupies only the inner bay, leaving an open U below
         # the arms. The shell spans continuously between neighboring arms.
         bay = TAU*arm/SPOKES + math.pi/SPOKES
@@ -170,6 +204,7 @@ def build(shape=None, details=False):
                 (s["inner_r"]-2,iz)]])
         b.loft(f"Bay {title} | inner horseshoe",loops,"steel")
         for sign in [-1,1]:
+            direction=arm_angle_at(s,arm,end-1.95)
             b.box(f"Arm {title} | shoe plate",world(end-1.95,sign*w*.32,arm_height(end-1.95,s,arm)+.26,direction),
                   (2.6,w*.53,.59),direction,"alloy")
     if details:

@@ -2,7 +2,7 @@
 
 from math import cos, pi, sin
 
-from geometry import deck_height, arm_angle, arm_floor, arm_height, arm_stations
+from geometry import deck_height, arm_angle_at, arm_floor, arm_height, arm_stations
 
 
 def _at(angle, radial, tangent, height):
@@ -106,7 +106,6 @@ def _deck_panels(builder, shape):
     plate = shape.get("detail_plate", "alloy")
     dark = shape.get("detail_dark", "recess")
     for index in range(7):
-        angle = arm_angle(shape,index)
         stations,widths=arm_stations(shape,index)
         end=stations[-1]
         span=end-start
@@ -114,8 +113,11 @@ def _deck_panels(builder, shape):
         rail_thickness=width*.041
         prefix = f"Arm {index + 1:02d}"
 
+        def heading(radius):
+            return arm_angle_at(shape,index,radius)
+
         def point(radius, tangent, relief=0):
-            return _at(angle, radius, tangent, arm_height(radius,shape,index) + relief)
+            return _at(heading(radius), radius, tangent, arm_height(radius,shape,index) + relief)
 
         def member(label, start, end, diameter, material):
             builder.beam(f"{prefix} • {label}", point(*start), point(*end),
@@ -151,12 +153,12 @@ def _deck_panels(builder, shape):
                 builder.box(
                     f"{prefix} • valve housing", point(radius, tangent, rail_thickness * 0.9),
                     (span * 0.037, width * 0.11, rail_thickness * 1.7),
-                    angle=angle, material=plate
+                    angle=heading(radius), material=plate
                 )
                 builder.box(
                     f"{prefix} • cap", point(radius, tangent, rail_thickness * 1.9),
                     (span * 0.028, width * 0.075, rail_thickness * 0.57),
-                    angle=angle, material=dark
+                    angle=heading(radius), material=dark
                 )
 
 
@@ -215,7 +217,6 @@ def _side_braces(builder, shape):
     """Panelize each spar's sidewall with longitudinal chords and diagonals."""
     start = shape["inner_r"]
     for index in range(7):
-        angle=arm_angle(shape,index)
         stations,widths=arm_stations(shape,index)
         span=stations[-1]-start
 
@@ -226,10 +227,13 @@ def _side_braces(builder, shape):
             return widths[-1]
 
         for side in (-1, 1):
+            def heading(radius):
+                return arm_angle_at(shape,index,radius)
+
             def point(radius, fraction, outward=0):
                 top=arm_height(radius,shape,index)
                 bottom=min(top-.94,arm_floor(radius,top,shape))
-                return _at(angle,radius,side*(halfwidth(radius)+outward),
+                return _at(heading(radius),radius,side*(halfwidth(radius)+outward),
                            bottom+.36+(top-.60-bottom-.36)*fraction)
             def bar(label, radius_a, height_a, radius_b, height_b, width, material):
                 builder.beam(f"Arm {index + 1:02d} • side {label}",
@@ -246,7 +250,7 @@ def _side_braces(builder, shape):
                 bar("diagonal",left,.87,right,.54,.112,"steel")
                 rad = (right+left)/2
                 builder.box(f"Arm {index + 1:02d} • side inspection port",
-                            point(rad,.49,-.012),(.22,.096,.23),angle,"recess")
+                            point(rad,.49,-.012),(.22,.096,.23),heading(rad),"recess")
 
 
 def add_details(builder, shape):
