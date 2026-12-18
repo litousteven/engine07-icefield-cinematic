@@ -3,21 +3,21 @@
     "arm_tip": 47.013729,
     "arm_width": 5.146608,
     "waist": 22.241753,
-    "crown_r": 10.152016,
-    "crown_top": 22.292631,
+    "crown_r": 10.186116,
+    "crown_top": 22.191687,
     "deck_z": 11.386466,
     "tip_z": 3.275665,
     "inner_r": 15.219354,
     "thickness": 3.516839,
     "curvature": 0.619979,
-    "rim_inner": 45.363382,
-    "rim_top": 1.402812,
+    "rim_inner": 45.339742,
+    "rim_top": 1.331728,
     "rim_bottom": -3.463578,
     "root_gap": 1.264256,
     "rim_foot": 49.975689,
     "rim_chamfer": 47.360927,
-    "crown_taper": 0.990148,
-    "waist_shoulder": 2.767196,
+    "crown_taper": 0.988497,
+    "waist_shoulder": 2.717179,
     "arch_rise": 2.338752,
     "tip_thickness": 1.058723,
     "arch_width": 0.668628,
@@ -27,7 +27,7 @@
     "tip_width": 1.043446,
     "mid_width": 0.947026,
     "rear_pad": 1.0,
-    "crown_neck": 0.991025,
+    "crown_neck": 1.005157,
     "crown_open": 1.0,
     "crown_wall": 1.0,
     "arm_width_0": 0.999659,
@@ -128,8 +128,8 @@
     "arm_lift_5": 0.0,
     "tip_offset_6": -0.17325,
     "arm_lift_6": -0.33,
-    "clamp_extent": 5.24875,
-    "clamp_z_offset": 4.133
+    "clamp_extent": 5.196075,
+    "clamp_z_offset": 4.173957
   },
   "cameras": {
     "top": {
@@ -179,5 +179,5 @@
       0.9481416218779501
     ]
   },
-  "stage": "reference-driven iterative rebuild: open arm cage + graded arm widths and bow (fast fit, pending native verification)"
+  "stage": "reference-driven iterative rebuild: open arm cage, articulated shoulders, fluted cup + crown reinforcement with retuned envelope"
 }

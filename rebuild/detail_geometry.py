@@ -87,12 +87,27 @@ def _crown_panels(builder, shape):
         for side in (-1, 1):
             upright = side * width * 0.48
             strut("pilaster", (upright, bottom), (upright, cap_top), width * 0.085, plate)
-            strut("diagonal", (0, middle), (upright, brace_top), width * 0.045, plate)
-            strut("diagonal", (upright, middle), (0, brace_top), width * 0.036, steel)
-            for fin_index in range(3):
-                tangent = side * width * (0.10 + fin_index * 0.13)
+            strut("diagonal", (0, middle), (upright, brace_top), width * 0.061, plate)
+            strut("diagonal", (upright, middle), (0, brace_top), width * 0.049, steel)
+            for fin_index in range(5):
+                tangent = side * width * (0.075 + fin_index * 0.083)
                 strut("parapet rib", (tangent, brace_top), (tangent, cap_top),
-                      width * 0.035, plate)
+                      width * 0.032, plate)
+            # Small gusset shoes at the foot of the upright triangulate the
+            # bay instead of leaving a flat painted X.
+            builder.box(
+                f"{prefix} • upright shoe",
+                _at(angle, radius_at(bottom) + depth * .36, upright, bottom + .16),
+                (depth * .82, width * .17, .34), angle=angle, material="steel"
+            )
+
+        # A slim centre king-post and its cap finish the open crown truss.
+        strut("king post", (0, middle), (0, brace_top), width * 0.052, steel)
+        builder.box(
+            f"{prefix} • upper centre gusset",
+            _at(angle, radius_at(brace_top) + depth * .31, 0, brace_top),
+            (depth * .78, width * .15, .32), angle=angle, material=plate
+        )
 
 
 def _deck_panels(builder, shape):
@@ -284,9 +299,76 @@ def _side_braces(builder, shape):
                             point(rad,.49,-.012),(.22,.096,.23),heading(rad),"recess")
 
 
+def _cup_vanes(builder, shape):
+    """Build the real stepped cup interior: fluted wall, guide rings, vanes."""
+    top = shape["crown_top"]
+    radius = shape["crown_r"]
+    floor = top - 4.2
+    wall_radius = radius * 0.765
+    wall_top = top - 0.52
+    wall_bottom = top - 3.34
+    wall_height = wall_top - wall_bottom
+    wall_center = (wall_top + wall_bottom) / 2
+
+    # Alternating deep heat-shield ribs and narrow channels.  Every rib is a
+    # radial wall anchored into the cup, visible from above when unlit.
+    for index in range(56):
+        theta = 2 * pi * index / 56
+        primary = index % 2 == 0
+        depth = 0.31 if primary else 0.175
+        span = 0.245 if primary else 0.115
+        centered_radius = wall_radius - depth / 2 + 0.022
+        builder.box(
+            f"Cup fluting {index + 1:02d} • {'primary' if primary else 'channel'}",
+            _at(theta, centered_radius, 0, wall_center),
+            (depth, span, wall_height),
+            angle=theta, material="alloy" if primary else "steel"
+        )
+
+    # The stepped floor carries recessed guide rings and radial stiffening
+    # vanes, meeting at a raised ignition hub.
+    for ring_index, fraction in enumerate((0.272, 0.438, 0.592)):
+        ring_radius = radius * fraction
+        half_width = radius * (0.015 if ring_index == 1 else 0.011)
+        z_low = floor + 0.015
+        builder.lathe(
+            f"Cup floor guide ring {ring_index + 1}",
+            [(ring_radius-half_width, z_low), (ring_radius+half_width, z_low),
+             (ring_radius+half_width, z_low + 0.105), (ring_radius-half_width, z_low + 0.105)],
+            "graphite", segments=112
+        )
+
+    for index in range(14):
+        theta = 2 * pi * index / 14
+        primary = index % 2 == 0
+        inner = radius * 0.115
+        outer = radius * 0.705
+        z = floor + 0.20
+        builder.beam(
+            f"Cup radial vane {index + 1:02d}",
+            (inner * cos(theta), inner * sin(theta), z),
+            (outer * cos(theta), outer * sin(theta), z),
+            0.245 if primary else 0.145, "alloy" if primary else "steel"
+        )
+
+    builder.lathe(
+        "Cup centre ignition hub",
+        [(.001, floor+.035), (radius*.098, floor+.035), (radius*.11, floor+.075),
+         (radius*.11, floor+.215), (radius*.083, floor+.305), (radius*.035, floor+.35), (.001, floor+.35)],
+        "alloy", segments=64
+    )
+    builder.lathe(
+        "Cup hub lock collar",
+        [(radius*.043, floor+.351), (radius*.068, floor+.351),
+         (radius*.068, floor+.395), (radius*.043, floor+.395)],
+        "graphite", segments=48
+    )
+
+
 def add_details(builder, shape):
     """Add crown intakes, armature panels and surface services to the model."""
     _crown_panels(builder, shape)
+    _cup_vanes(builder, shape)
     _deck_panels(builder, shape)
     _side_braces(builder, shape)
     add_shoulder_clamps(builder, shape)
