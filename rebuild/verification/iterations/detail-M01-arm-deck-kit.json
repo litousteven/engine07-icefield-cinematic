@@ -1,0 +1,82 @@
+{
+  "label": "detail-M01-arm-deck-kit",
+  "front_reference_diagnostic": {
+    "available": true,
+    "reference_sha256": "94e3a51eba1d1b2e38c97b45ec17001060b34e205ac1aa2feb8c6d8102690232",
+    "note": "auxiliary grey-model diagnostic; lighting/material confluence, not geometry truth",
+    "regions": {
+      "all_masked": {
+        "box_native_xyxy": [
+          0,
+          0,
+          1833,
+          1146
+        ],
+        "overlap_pixels": 1083131,
+        "luminance_pearson_raw": 0.30934941107451625,
+        "luminance_pearson_blur2": 0.3568084655209994,
+        "luminance_pearson_blur8": 0.461323712066474,
+        "gradient_cosine_sigma1": 0.3219531774520874,
+        "reference_gradient_mean_sigma1": 14.374706268310547,
+        "model_gradient_mean_sigma1": 7.666429042816162,
+        "gradient_energy_ratio_sigma1": 0.5333277007347987,
+        "reference_luminance_mean": 104.03993225097656,
+        "model_luminance_mean": 166.10806274414062
+      },
+      "left_arm_truss": {
+        "box_native_xyxy": [
+          0,
+          500,
+          1000,
+          1146
+        ],
+        "overlap_pixels": 286329,
+        "luminance_pearson_raw": 0.45508584789763995,
+        "luminance_pearson_blur2": 0.5340355030543912,
+        "luminance_pearson_blur8": 0.7053703896834264,
+        "gradient_cosine_sigma1": 0.2998684048652649,
+        "reference_gradient_mean_sigma1": 13.61064338684082,
+        "model_gradient_mean_sigma1": 10.878775596618652,
+        "gradient_energy_ratio_sigma1": 0.7992844487525534,
+        "reference_luminance_mean": 87.01185607910156,
+        "model_luminance_mean": 136.14651489257812
+      },
+      "near_arm_deck": {
+        "box_native_xyxy": [
+          1050,
+          400,
+          1833,
+          1146
+        ],
+        "overlap_pixels": 452251,
+        "luminance_pearson_raw": 0.13665733555395962,
+        "luminance_pearson_blur2": 0.16044207488855214,
+        "luminance_pearson_blur8": 0.23292214600135117,
+        "gradient_cosine_sigma1": 0.3435358703136444,
+        "reference_gradient_mean_sigma1": 15.657716751098633,
+        "model_gradient_mean_sigma1": 6.0528340339660645,
+        "gradient_energy_ratio_sigma1": 0.38657194597298894,
+        "reference_luminance_mean": 127.45706176757812,
+        "model_luminance_mean": 182.13131713867188
+      },
+      "crown_and_shoulder": {
+        "box_native_xyxy": [
+          700,
+          0,
+          1750,
+          400
+        ],
+        "overlap_pixels": 301698,
+        "luminance_pearson_raw": 0.10616952068312942,
+        "luminance_pearson_blur2": 0.13155789281570426,
+        "luminance_pearson_blur8": 0.17541458383482472,
+        "gradient_cosine_sigma1": 0.36515799164772034,
+        "reference_gradient_mean_sigma1": 12.974013328552246,
+        "model_gradient_mean_sigma1": 7.3880934715271,
+        "gradient_energy_ratio_sigma1": 0.5694532049900035,
+        "reference_luminance_mean": 86.90825653076172,
+        "model_luminance_mean": 171.0404510498047
+      }
+    }
+  }
+}

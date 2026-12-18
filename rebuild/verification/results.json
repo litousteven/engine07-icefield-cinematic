@@ -44,10 +44,10 @@
         1146
       ],
       "reference_pixels": 1123711,
-      "rendered_pixels": 1104389,
-      "intersection": 1085545,
-      "union": 1142555,
-      "iou": 0.9501030584960899,
+      "rendered_pixels": 1104962,
+      "intersection": 1085979,
+      "union": 1142694,
+      "iou": 0.9503672899306376,
       "passed": true
     },
     "top-outline": {
