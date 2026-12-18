@@ -1,0 +1,91 @@
+{
+  "metric": "binary silhouette IoU at alpha > 127",
+  "label": "trial-rim-slats-only",
+  "views": {
+    "top-machine": {
+      "reference_pixels": 490190,
+      "rendered_pixels": 466821,
+      "intersection": 457692,
+      "union": 499319,
+      "iou": 0.9166324534015329,
+      "dice": 0.9565031122944251,
+      "precision": 0.980444324484117,
+      "recall": 0.9337032579203982,
+      "area_error": -0.047673351149554254,
+      "passed_iou_90": true,
+      "delta_vs_upstream": 0.008975453401532829
+    },
+    "oblique-machine": {
+      "reference_pixels": 129230,
+      "rendered_pixels": 137142,
+      "intersection": 126508,
+      "union": 139864,
+      "iou": 0.9045072356002974,
+      "dice": 0.9498595948523118,
+      "precision": 0.9224599320412419,
+      "recall": 0.9789367793855915,
+      "area_error": 0.06122417395341639,
+      "passed_iou_90": true,
+      "delta_vs_upstream": -0.0005637643997025155
+    },
+    "front-machine": {
+      "reference_pixels": 1123711,
+      "rendered_pixels": 1104389,
+      "intersection": 1085545,
+      "union": 1142555,
+      "iou": 0.9501030584960899,
+      "dice": 0.9744131771464476,
+      "precision": 0.9829371715944292,
+      "recall": 0.9660357511851356,
+      "area_error": -0.01719481254521848,
+      "passed_iou_90": true,
+      "delta_vs_upstream": 0.0019160584960898897
+    },
+    "top-outline": {
+      "reference_pixels": 804290,
+      "rendered_pixels": 802481,
+      "intersection": 800647,
+      "union": 806124,
+      "iou": 0.9932057599079049,
+      "dice": 0.9965913001915021,
+      "precision": 0.9977145876350967,
+      "recall": 0.9954705392333612,
+      "area_error": -0.0022491887254597223,
+      "passed_iou_90": true,
+      "delta_vs_upstream": -0.00011924009209507425
+    },
+    "oblique-outline": {
+      "reference_pixels": 191225,
+      "rendered_pixels": 193506,
+      "intersection": 190172,
+      "union": 194559,
+      "iou": 0.9774515699607831,
+      "dice": 0.9885972276733613,
+      "precision": 0.9827705600859922,
+      "recall": 0.9944933978297816,
+      "area_error": 0.011928356647927834,
+      "passed_iou_90": true,
+      "delta_vs_upstream": -0.00022143003921692994
+    }
+  },
+  "aggregate": {
+    "mean_machine_iou": 0.9237475824993068,
+    "min_machine_iou": 0.9045072356002974,
+    "mean_outline_iou": 0.985328664934344,
+    "all_machine_at_least_90": true,
+    "upstream_mean_machine_iou": 0.9203049999999999,
+    "mean_machine_delta_vs_upstream": 0.0034425824993068455
+  },
+  "front_reference_diagnostic": {
+    "available": true,
+    "source_sha256": "94e3a51eba1d1b2e38c97b45ec17001060b34e205ac1aa2feb8c6d8102690232",
+    "overlap_pixels": 1082909,
+    "luminance_pearson_raw": 0.29215051891112664,
+    "luminance_pearson_blur2": 0.338158686540448,
+    "luminance_pearson_blur8": 0.4394524809414485,
+    "gradient_cosine_sigma1": 0.31328085064888,
+    "mean_luminance_reference": 104.0297622680664,
+    "mean_luminance_model": 164.11605834960938,
+    "note": "diagnostic only; lighting/material make this non-equivalent to geometry accuracy"
+  }
+}

@@ -63,13 +63,19 @@ class Builder:
         self.loft(name, [[(x0+c*i-s*j,y0+s*i+c*j,z0+k)
                           for i,j in [(-x,-y),(x,-y),(x,y),(-x,y)]] for k in (-z,z)], material)
 
-    def beam(self, name, p, q, width, material="steel"):
+    def beam(self, name, p, q, width, material="steel", normal=None, depth=None):
         p,q = np.asarray(p),np.asarray(q)
         axis = (q-p)/np.linalg.norm(q-p)
-        normal = np.array([0.,0.,1.]) if abs(axis[2])<.8 else np.array([0.,1.,0.])
-        x = np.cross(axis,normal)
-        x *= width/(2*np.linalg.norm(x))
-        y = np.cross(axis,x)
+        if normal is None:
+            normal = np.array([0.,0.,1.]) if abs(axis[2])<.8 else np.array([0.,1.,0.])
+        else:
+            normal = np.asarray(normal,float)
+            normal = normal/np.linalg.norm(normal)
+        base_x = np.cross(axis,normal)
+        base_x /= np.linalg.norm(base_x)
+        base_y = np.cross(axis,base_x)
+        x = base_x*width/2
+        y = base_y*(width if depth is None else depth)/2
         self.loft(name, [[tuple(v+i*x+j*y) for i,j in ((-1,-1),(1,-1),(1,1),(-1,1))] for v in (p,q)], material)
 
     def cylinder(self, name, p, q, radius, material="alloy", segments=12):

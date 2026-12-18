@@ -1,6 +1,6 @@
 {
   "metric": "binary silhouette IoU at alpha > 127",
-  "label": "step03-crown-cup-detail",
+  "label": "step04-rim-flutes",
   "views": {
     "top-machine": {
       "reference_pixels": 490190,
@@ -17,16 +17,16 @@
     },
     "oblique-machine": {
       "reference_pixels": 129230,
-      "rendered_pixels": 137091,
+      "rendered_pixels": 137094,
       "intersection": 126505,
-      "union": 139816,
-      "iou": 0.904796303713452,
-      "dice": 0.9500189620795957,
-      "precision": 0.9227812183148419,
+      "union": 139819,
+      "iou": 0.9047768901222295,
+      "dice": 0.9500082606148902,
+      "precision": 0.9227610252819234,
       "recall": 0.9789135649616962,
-      "area_error": 0.060829528747194925,
+      "area_error": 0.0608527431710903,
       "passed_iou_90": true,
-      "delta_vs_upstream": -0.00027469628654797074
+      "delta_vs_upstream": -0.0002941098777704543
     },
     "front-machine": {
       "reference_pixels": 1123711,
@@ -56,25 +56,25 @@
     },
     "oblique-outline": {
       "reference_pixels": 191225,
-      "rendered_pixels": 193455,
+      "rendered_pixels": 193458,
       "intersection": 190169,
-      "union": 194511,
-      "iou": 0.9776773550082001,
-      "dice": 0.9887126962670272,
-      "precision": 0.9830141376547518,
+      "union": 194514,
+      "iou": 0.977662276237186,
+      "dice": 0.9887049856635204,
+      "precision": 0.9829988938167458,
       "recall": 0.9944777095045104,
-      "area_error": 0.011661655118316119,
+      "area_error": 0.011677343443587397,
       "passed_iou_90": true,
-      "delta_vs_upstream": 4.355008200063182e-06
+      "delta_vs_upstream": -1.0723762813968918e-05
     }
   },
   "aggregate": {
-    "mean_machine_iou": 0.9238416018562391,
-    "min_machine_iou": 0.904796303713452,
-    "mean_outline_iou": 0.9854396714032563,
+    "mean_machine_iou": 0.9238351306591651,
+    "min_machine_iou": 0.9047768901222295,
+    "mean_outline_iou": 0.9854321320177493,
     "all_machine_at_least_90": true,
     "upstream_mean_machine_iou": 0.9203049999999999,
-    "mean_machine_delta_vs_upstream": 0.0035366018562391632
+    "mean_machine_delta_vs_upstream": 0.003530130659165187
   },
   "front_reference_diagnostic": {
     "available": true,

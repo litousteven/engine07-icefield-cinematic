@@ -365,10 +365,47 @@ def _cup_vanes(builder, shape):
     )
 
 
+def _rim_slats(builder, shape):
+    """Radial flutes on the sloping outer face of the retaining ring."""
+    previous_group = builder.group
+    builder.group = "rim"
+    r_low, z_low = shape["rim_lower_radius"], shape["rim_top"] + shape["rim_lower_z"]
+    r_high, z_high = shape["rim_chamfer"], shape["rim_top"]
+    dr, dz = r_high-r_low, z_high-z_low
+    length = (dr*dr + dz*dz) ** .5
+    count = 168
+    for index in range(count):
+        theta = 2*pi*index/count
+        c, s = cos(theta), sin(theta)
+        radial = np.array([c,s,0.])
+        up = np.array([0.,0.,1.])
+        along = (dr*radial + dz*up)/length
+        outward = (dz*radial - dr*up)/length
+        if index % 7 == 0:
+            first, last, width, material = .045, .955, .20, "alloy"
+            label = "keystone flute"
+        elif index % 2 == 0:
+            first, last, width, material = .085, .915, .125, "steel"
+            label = "flute"
+        else:
+            first, last, width, material = .10, .90, .085, "graphite"
+            label = "recess flute"
+        # Thin raised flutes: the beam is embedded in the ring except for
+        # about a centimetre of relief, so it cannot inflate the silhouette.
+        lower = radial*r_low + up*z_low + along*length*first + outward*.0005
+        upper = radial*r_low + up*z_low + along*length*last + outward*.0005
+        builder.beam(
+            f"Rim radial slat {index+1:03d} • {label}",
+            lower, upper, width, material=material, normal=outward, depth=.018
+        )
+    builder.group = previous_group
+
+
 def add_details(builder, shape):
     """Add crown intakes, armature panels and surface services to the model."""
     _crown_panels(builder, shape)
     _cup_vanes(builder, shape)
+    _rim_slats(builder, shape)
     _deck_panels(builder, shape)
     _side_braces(builder, shape)
     add_shoulder_clamps(builder, shape)
