@@ -1,6 +1,6 @@
 {
   "metric": "binary silhouette IoU at alpha > 127",
-  "label": "detail-M01-arm-deck-kit",
+  "label": "detail-M02-service-bays",
   "views": {
     "top-machine": {
       "reference_pixels": 490190,
@@ -100,12 +100,12 @@
     "available": true,
     "source_sha256": "94e3a51eba1d1b2e38c97b45ec17001060b34e205ac1aa2feb8c6d8102690232",
     "overlap_pixels": 1083131,
-    "luminance_pearson_raw": 0.30934941107451625,
-    "luminance_pearson_blur2": 0.3568084655209994,
-    "luminance_pearson_blur8": 0.461323712066474,
-    "gradient_cosine_sigma1": 0.3219531774520874,
+    "luminance_pearson_raw": 0.3030339085437349,
+    "luminance_pearson_blur2": 0.35074593777582114,
+    "luminance_pearson_blur8": 0.45824959542434807,
+    "gradient_cosine_sigma1": 0.3198184072971344,
     "mean_luminance_reference": 104.03993225097656,
-    "mean_luminance_model": 166.10806274414062,
+    "mean_luminance_model": 166.19395446777344,
     "note": "diagnostic only; lighting/material make this non-equivalent to geometry accuracy"
   }
 }
