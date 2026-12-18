@@ -2,7 +2,7 @@
 
 [Icefield.blend](Icefield.blend) 是八臂雪原电影场景；本目录的 `Engine07-Rebuild.blend` 是**七腿实体参考**的相机拟合重建。当前工作分支为 `refine/reference-driven`，从上游 `d8ed5b7` 开始留痕。
 
-[Blender 工程](rebuild/Engine07-Rebuild.blend) · [最终机器可读验收](rebuild/verification/refinement-results.json) · [上游格式验收](rebuild/verification/results.json) · [逐次历史](rebuild/refinement-history.jsonl) · [迭代记录 JSON](rebuild/verification/iterations/)
+[Blender 工程](rebuild/Engine07-Rebuild.blend) · [细节补充计划](DETAIL_PLAN.md) · [最终机器可读验收](rebuild/verification/refinement-results.json) · [上游格式验收](rebuild/verification/results.json) · [逐次历史](rebuild/refinement-history.jsonl) · [迭代记录 JSON](rebuild/verification/iterations/)
 
 ![最终俯视灰模](rebuild/renders/top-preview.png)
 
