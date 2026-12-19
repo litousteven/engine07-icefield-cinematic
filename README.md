@@ -3,6 +3,8 @@
 本目录的 `Engine07-Rebuild.blend` 是按冻结参考剪影拟合的**七腿行星发动机**。上游 `Icefield.blend` 的八臂雪原电影场景未改；当前执行分支为 `refine/reference-driven`。从 Blender 5.2.0 更新到官方 **5.3.1** 后，先完成外形/主结构四轮迭代，再按 [DETAIL_PLAN.md](DETAIL_PLAN.md) 提交了 M00–M09 细节与材质阶段产物；这些产物是当前中间稿，不等同整机验收完成。
 
 > **2026-12-19 复核更正：撤回“整项完成”结论。** 对照低机位参考，塔冠下方至臂根之间的**中层机械平台**在现稿中仍是薄壳/光滑大面，而不是参考中的多层环台、机械舱、通风总成、支架与管线。此前 M00–M09 的剪影与细节成果保留为中间稿证据，但验收没有覆盖这块内部大结构，不能据此宣布整体完成。当前首要目标是 [M10 复盘、补救方案与防漏验收流程](M10_PLATFORM_REMEDIATION.md)，逐区责任与状态见 [SURFACE_INVENTORY.md](SURFACE_INVENTORY.md)。只有 M10 的现状必败门槛、分区覆盖、几何审计、ID 可见性、负对照和人工签收全部通过后才允许重新写“完成”。
+>
+> M10.0 首段诊断门已运行：见 [平台门基线报告、热图与复现命令](rebuild/verification/platform/README.md)。M09 中间稿四个平台子区均 FAIL，NC-01..04 整门拒收；几何尚未改动，目标仍 active。
 
 [当前中间稿 Blender 工程](rebuild/Engine07-Rebuild.blend) · [M10 补救流程与验收门](M10_PLATFORM_REMEDIATION.md) · [参考可见面清单](SURFACE_INVENTORY.md) · [细节计划及历史结果](DETAIL_PLAN.md) · [剪影验收](rebuild/verification/refinement-results.json) · [灰色几何细节诊断](rebuild/verification/grey/detail-results.json) · [M09 彩色外观诊断](rebuild/verification/detail-results.json) · [剪影历史](rebuild/refinement-history.jsonl) · [细节历史](rebuild/detail-history.jsonl)
 

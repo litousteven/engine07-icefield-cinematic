@@ -1,0 +1,53 @@
+# M10 platform gate · M10.0 first recorded baseline
+
+Date: 2026-12-19. **Status: optical gate is operational and rejects the frozen M09 intermediate draft. Platform geometry has NOT yet been changed; the goal remains active.**
+
+## What is frozen
+
+- `platform-gates.json` (one directory up): v1 optical thresholds plus mandatory grey-input guard and independent evidence requirements.
+- `roi.json` and `roi/*-mask.png`: mutually exclusive responsibility masks in native 1833×1146 low-camera pixels.
+- `baseline-front-grey.png`: frozen copy of the M09 `--grey` front preview, sha256 `38fd4023…ef217b`. Future candidate renders cannot overwrite this baseline.
+- `front_mask.png` reference silhouette and local same-source grey reference JPEG are read-only.
+
+PLAT-A/B/C/D cover the lower tiered drum collar, middle annular deck, inter-arm root platforms and near-tower front lip/underside. A/B are the `Stepped nozzle and drum` footprint (rows ≥250); C/D are the `inner horseshoe` footprint outside the drum and within a 160 px screen neighbourhood of it, restricted to rows above/below 600. Existing 21 small cooling grilles remain inside B, are visible in the baseline, and do not stand in for the rest of the deck. `roi-overlay.png` shows the annotation on the reference; the same masks tinted onto the M09 grey render expose the smooth thin surfaces.
+
+## M09 baseline result: FAIL
+
+Run: `python rebuild/platform_metrics.py --label M10.0-baseline-M09-grey --expect FAIL`
+
+Gate requires grey luminance only: aggregate σ=1 gradient-energy ratio ≥ **0.60**, σ=2 ratio ≥ **0.60**, high-structure tile coverage ≥ **55%**. A tile is 32 px, has ≥45% ROI visible pixels, and counts as reference high-structure when reference σ=1 gradient mean ≥8. A high tile is covered when model/reference energy ≥0.50. An incremental flood guard rejects new high gradients on reference-quiet tiles where the baseline was also quiet.
+
+| ROI | visible px | high-ref tiles | covered | coverage | σ1 model/ref | σ2 model/ref | σ4 model/ref | flood | optical |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| PLAT-A crown-seat tiers | 91228 | 60 | 18 | 30.0% | .465 | .567 | .685 | 0% | **FAIL** |
+| PLAT-B middle annular deck | 191516 | 155 | 42 | 27.1% | .381 | .430 | .495 | 0% | **FAIL** |
+| PLAT-C inter-arm root shoulders | 31598 | 26 | 6 | 23.1% | .365 | .441 | .599 | 0% | **FAIL** |
+| PLAT-D front lip / underside | 63550 | 58 | 12 | 20.7% | .348 | .404 | .456 | 0% | **FAIL** |
+
+`platform-heatmap.png` overlays the 32 px audit grid on the actual grey reference: green = covered high-structure tile, orange/yellow = weak, red = missing structure. Most of B and D is red; C is almost all red/orange; A has patchy coverage concentrated around already modelled zones. The baseline grey input passes the neutral-palette guard (mean pixel chroma 4.448 < 5.5). Whole gate is **FAIL** for all four regions plus missing G1/G4/G5/G6 candidate evidence. Geometry audit, object-ID visibility, physical positive control and human sign-off are still to be added before M10.0 is complete.
+
+## Controls already run
+
+Run: `python rebuild/platform_controls.py` → `controls-results.json` (synthetic control PNGs are regenerated, not committed).
+
+| Control | Kind | Optical | Whole gate | Meaning |
+|---|---|---|---|---|
+| NC-01 baseline | frozen M09 grey | FAIL | FAIL | mandatory initial failure confirmed |
+| NC-02 planar decals | synthetic flat gray pixels: bright rim/dark bed/slat lines | **PASS** (ratios 1.23–1.50) | **FAIL** | gradient metric alone can be gamed; geometry/ID/human evidence guard rejects it |
+| NC-03 colour/noise only | M09 coloured PBR preview through grey gate | FAIL | FAIL | chroma guard rejects (mean chroma 7.2 >5.5); appearance not accepted as grey structure |
+| NC-04 single-ROI trick | flat decals only on PLAT-B | FAIL | FAIL | other required regions expose partial cosmetic cheating |
+| POS oracle luminance | reference grayscale itself | PASS (~1.0) | FAIL as candidate | shows optical ceiling attainable, but oracle is not authored geometry and has no evidence package |
+
+Controls valid = **true**. NC-02 is a synthetic raster proof of the optical limitation, not a proposed fix. The physically authored positive control and single-view 3D cheat check remain for the M10.1 one-sector pilot.
+
+## Reproduce / next gate use
+
+```powershell
+$env:PYTHONPATH = 'D:\litou\project\blender\engine\analysis\engine07-review\py_deps;D:\litou\project\blender\engine\analysis\engine07-review\full\rebuild'
+python rebuild/platform_metrics.py --label M10.0-baseline-M09-grey --expect FAIL
+python rebuild/platform_controls.py
+# after rendering a candidate with blender_export.py --grey:
+python rebuild/platform_metrics.py --label M10.1-sector-draft
+```
+
+M10.1 must replace the smooth responsibility surfaces with real thickness, ribs, cavities and mechanical assemblies, then supply independent geometry/ID/silhouette/human evidence. Optical improvement alone does not open the gate.

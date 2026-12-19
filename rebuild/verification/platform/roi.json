@@ -1,0 +1,81 @@
+{
+  "version": "m10-platform-roi-v1",
+  "date": "2026-12-19",
+  "native_resolution": [
+    1833,
+    1146
+  ],
+  "coordinate_system": "native pixels origin top-left, x right y down",
+  "image_sources": {
+    "front_mask_sha256": "cbd93a8585d983a6d2599b7c645313a6f5a6c22296249cc190a8d86fce1547c4",
+    "reference_sha256": "94e3a51eba1d1b2e38c97b45ec17001060b34e205ac1aa2feb8c6d8102690232"
+  },
+  "responsibility_geometry": {
+    "drum": "Stepped nozzle and drum (1 mesh)",
+    "horseshoe": "Bay 01..07 | inner horseshoe (7 meshes)",
+    "near_tower_radius_px": 160
+  },
+  "partition": "mutually exclusive PLAT-A/B/C/D; lower dome rows <250 excluded as crown; shoulder yokes and arm armor excluded; horseshoe ring restricted to 160px neighbourhood of drum projection",
+  "regions": {
+    "PLAT-A": {
+      "name": "Crown-seat lower tiered collar",
+      "mask": "verification/platform/roi/PLAT-A-mask.png",
+      "rule": "drum footprint, native rows [250,370)",
+      "mask_pixels": 91271,
+      "mask_bbox_xyxy": [
+        938,
+        250,
+        1722,
+        370
+      ],
+      "reference_foreground_pixels": 91271,
+      "baseline_grey_visible_pixels": 91228,
+      "mask_sha256": "53d2ecf5d1874c30cd028d50cba42d9bf7a92c28d45aec102d17b7cc6b9c4931"
+    },
+    "PLAT-B": {
+      "name": "Middle annular mechanical deck",
+      "mask": "verification/platform/roi/PLAT-B-mask.png",
+      "rule": "drum footprint, native rows >=370",
+      "mask_pixels": 191558,
+      "mask_bbox_xyxy": [
+        891,
+        370,
+        1767,
+        611
+      ],
+      "reference_foreground_pixels": 191558,
+      "baseline_grey_visible_pixels": 191516,
+      "mask_sha256": "7d013023b4485047370a2b8e26d7b5a17310d5c0b7e2a937636344161495653f"
+    },
+    "PLAT-C": {
+      "name": "Inter-arm root shoulder platforms",
+      "mask": "verification/platform/roi/PLAT-C-mask.png",
+      "rule": "inner-horseshoe footprint minus drum, within 160 px of drum footprint, rows [450,600)",
+      "mask_pixels": 31605,
+      "mask_bbox_xyxy": [
+        752,
+        464,
+        1833,
+        600
+      ],
+      "reference_foreground_pixels": 31605,
+      "baseline_grey_visible_pixels": 31598,
+      "mask_sha256": "eef71f7679ae9d426b9e76824c948ce0c288d27d55c2ffba0395cfe233b3746a"
+    },
+    "PLAT-D": {
+      "name": "Platform front lip and underside",
+      "mask": "verification/platform/roi/PLAT-D-mask.png",
+      "rule": "inner-horseshoe footprint minus drum, within 160 px of drum footprint, rows >=600",
+      "mask_pixels": 63550,
+      "mask_bbox_xyxy": [
+        820,
+        600,
+        1833,
+        771
+      ],
+      "reference_foreground_pixels": 63550,
+      "baseline_grey_visible_pixels": 63550,
+      "mask_sha256": "2a42d796ae7b6cef9a35e49582a7e3f88b88573862db264142aa752f9653a883"
+    }
+  }
+}

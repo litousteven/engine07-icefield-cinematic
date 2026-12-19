@@ -1,0 +1,45 @@
+{
+  "schema": "m10-platform-gate-v1",
+  "status": "FROZEN_FOR_M10",
+  "frozen_date": "2026-12-19",
+  "description": "M10 tower-root platform gate. Optical structure proxies are necessary but not sufficient: a PASS also requires independent geometry, object-ID visibility, silhouette-preservation and human-signoff evidence. The M09 intermediate draft is the mandatory initial FAIL baseline.",
+  "inputs": {
+    "reference": "local original front JPEG ref/4f589... (source hash recorded in report)",
+    "frozen_reference_mask": "front_mask.png",
+    "roi_metadata": "verification/platform/roi.json",
+    "baseline_model_image": "verification/platform/baseline-front-grey.png",
+    "baseline_model_sha256": "38fd40237c3763816c923c99a8ccf7a077ea8b4a1eae013905a30e8728ef217b",
+    "candidate_expected": "neutral --grey Blender front preview at native 1833x1146"
+  },
+  "optical_gate": {
+    "tile_size_px": 32,
+    "min_tile_roi_fraction": 0.45,
+    "reference_structure_threshold_sigma1": 8.0,
+    "coverage_tile_ratio_floor": 0.5,
+    "aggregate_energy_ratio_sigma1_min": 0.6,
+    "aggregate_energy_ratio_sigma2_min": 0.6,
+    "high_structure_tile_coverage_min": 0.55
+  },
+  "grey_input_guard": {
+    "max_mean_pixel_chroma_8bit": 5.5,
+    "max_mean_chroma_over_luma": 0.05
+  },
+  "incremental_flood_guard": {
+    "description": "In reference-quiet tiles where the frozen baseline model was also quiet (<8), do not manufacture new high-frequency energy >=8. Fraction of such tiles may not exceed the limit.",
+    "baseline_quiet_energy_below": 8.0,
+    "candidate_high_energy_at_least": 8.0,
+    "max_fraction": 0.2
+  },
+  "calibration_evidence": {
+    "baseline_NC01_expected": "FAIL all four optical regions",
+    "dense_existing_detail_benchmark": "grey left foreground truss: sigma1 energy ratio .962, sigma2 1.159, high-structure tile coverage .585 (profile only, not a platform pass)",
+    "positive_oracle": "reference itself yields 1.0 but is not a valid candidate render; a real M10 geometrically-authored positive control is required before final closure",
+    "threshold_policy": "Frozen for M10.0. Do not relax during construction; changes require a new version, documented negative-control failure, and never retro-fit to a rejected candidate."
+  },
+  "required_non_optical_evidence": [
+    "geometry_audit",
+    "id_visibility",
+    "silhouette_preservation",
+    "human_signoff"
+  ]
+}

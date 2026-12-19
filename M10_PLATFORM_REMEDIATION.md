@@ -2,6 +2,10 @@
 
 日期：2026-12-19　｜　状态：**流程生效；M10 几何尚未实施；当前中间稿阻断**
 
+## 执行进展（2026-12-19）
+
+M10.0 的**第一段诊断门已建成并冻结**：`rebuild/platform_metrics.py`、`rebuild/platform_controls.py`、`verification/platform-gates.json`、固定 `verification/platform/roi/` 掩膜及 `verification/platform/README.md`。对 M09 冻结灰模正式输出整体和四区全部 **FAIL**：PLAT-A/B/C/D 的 σ1 能量比 .465/.381/.365/.348，高结构格覆盖 30.0%/27.1%/23.1%/20.7%（门槛 .60/.60/.60/.55）。NC-01..04 均被整门拒收，灰阶参考 oracle 仅通过光学层且不作为候选。完整基线表、缺陷格热图和命令见 [平台门基线报告](rebuild/verification/platform/README.md)。**尚未实施平台几何，也尚未完成 G4 几何审计、G5 ID 覆盖、物理正对照与人工签收；M10.0 仍为进行中，M10.1–10.5 未开始。**
+
 ## 0. 更正与当前目标
 
 **撤回此前“M00–M09 已全部完成、目标完成”的结论。** `3f570c2` 保留 M00–M09 的代码、材质、渲染与报告作为历史成果，但不再称为整机细节验收通过稿。当前工程是待修中间稿。

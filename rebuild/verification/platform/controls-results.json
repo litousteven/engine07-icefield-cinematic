@@ -1,0 +1,236 @@
+{
+  "schema": "m10-platform-controls-v1",
+  "label": "M10.0-controls",
+  "date": "2026-12-19",
+  "scope_note": "NC-02/04 are synthetic pixel-level decal controls, not physically rendered mesh candidates. A physically authored positive control and single-view 3D cheat still belong to M10.1 pilot acceptance.",
+  "raw_control_images_committed": false,
+  "raw_control_images_regenerated_by": "python rebuild/platform_controls.py",
+  "results": {
+    "NC-01-baseline-grey": {
+      "kind": "M09 frozen grey intermediate draft",
+      "expected_gate": "FAIL",
+      "observed_gate": "FAIL",
+      "observed_optical": "FAIL",
+      "grey_input_guard": true,
+      "regions": {
+        "PLAT-A": {
+          "optical_status": "FAIL",
+          "energy_ratio_sigma1": 0.4651366314915241,
+          "energy_ratio_sigma2": 0.5673799663948051,
+          "high_structure_tile_coverage": 0.3,
+          "incremental_flood_fraction": 0.0
+        },
+        "PLAT-B": {
+          "optical_status": "FAIL",
+          "energy_ratio_sigma1": 0.38123592141947826,
+          "energy_ratio_sigma2": 0.4297914989916072,
+          "high_structure_tile_coverage": 0.2709677419354839,
+          "incremental_flood_fraction": 0.0
+        },
+        "PLAT-C": {
+          "optical_status": "FAIL",
+          "energy_ratio_sigma1": 0.3648889976023237,
+          "energy_ratio_sigma2": 0.4411998228377187,
+          "high_structure_tile_coverage": 0.23076923076923078,
+          "incremental_flood_fraction": 0.0
+        },
+        "PLAT-D": {
+          "optical_status": "FAIL",
+          "energy_ratio_sigma1": 0.3475006077129546,
+          "energy_ratio_sigma2": 0.40420892192072566,
+          "high_structure_tile_coverage": 0.20689655172413793,
+          "incremental_flood_fraction": 0.0
+        }
+      },
+      "fail_reasons": [
+        "PLAT-A:optical",
+        "PLAT-B:optical",
+        "PLAT-C:optical",
+        "PLAT-D:optical",
+        "G4/G5/G6/G1 evidence missing or failed"
+      ]
+    },
+    "NC-02-planar-decals-only": {
+      "kind": "flat gray raster patch: bright rim + dark bed + slat lines, alpha/geometry unchanged",
+      "expected_gate": "FAIL",
+      "observed_gate": "FAIL",
+      "observed_optical": "PASS",
+      "grey_input_guard": true,
+      "regions": {
+        "PLAT-A": {
+          "optical_status": "PASS",
+          "energy_ratio_sigma1": 1.4956388023989882,
+          "energy_ratio_sigma2": 1.222528389338899,
+          "high_structure_tile_coverage": 1.0,
+          "incremental_flood_fraction": 0.0
+        },
+        "PLAT-B": {
+          "optical_status": "PASS",
+          "energy_ratio_sigma1": 1.2585289322335858,
+          "energy_ratio_sigma2": 1.1456021840235657,
+          "high_structure_tile_coverage": 1.0,
+          "incremental_flood_fraction": 0.0
+        },
+        "PLAT-C": {
+          "optical_status": "PASS",
+          "energy_ratio_sigma1": 1.2860161067804334,
+          "energy_ratio_sigma2": 1.1929603774530948,
+          "high_structure_tile_coverage": 1.0,
+          "incremental_flood_fraction": 0.0
+        },
+        "PLAT-D": {
+          "optical_status": "PASS",
+          "energy_ratio_sigma1": 1.22997484190317,
+          "energy_ratio_sigma2": 1.113388591743286,
+          "high_structure_tile_coverage": 1.0,
+          "incremental_flood_fraction": 0.0
+        }
+      },
+      "fail_reasons": [
+        "G4/G5/G6/G1 evidence missing: raster decals are not geometry"
+      ],
+      "synthetic_image_sha256": "181c03a6b9a54d0948691b4f08343b229618f90d71087074c48d652670a9fcff"
+    },
+    "NC-03-colour-noise-only": {
+      "kind": "M09 final coloured preview fed to gate (materials/emission only; no new geometry)",
+      "expected_gate": "FAIL",
+      "observed_gate": "FAIL",
+      "observed_optical": "FAIL",
+      "grey_input_guard": false,
+      "regions": {
+        "PLAT-A": {
+          "optical_status": "FAIL",
+          "energy_ratio_sigma1": 0.6220134451301539,
+          "energy_ratio_sigma2": 0.7052021520259999,
+          "high_structure_tile_coverage": 0.5666666666666667,
+          "incremental_flood_fraction": 0.22857142857142856
+        },
+        "PLAT-B": {
+          "optical_status": "FAIL",
+          "energy_ratio_sigma1": 0.5462701318209167,
+          "energy_ratio_sigma2": 0.5946200485706357,
+          "high_structure_tile_coverage": 0.3741935483870968,
+          "incremental_flood_fraction": 0.7142857142857143
+        },
+        "PLAT-C": {
+          "optical_status": "FAIL",
+          "energy_ratio_sigma1": 0.4503632873877295,
+          "energy_ratio_sigma2": 0.49965955291238506,
+          "high_structure_tile_coverage": 0.23076923076923078,
+          "incremental_flood_fraction": 0.0
+        },
+        "PLAT-D": {
+          "optical_status": "FAIL",
+          "energy_ratio_sigma1": 0.5260860785766753,
+          "energy_ratio_sigma2": 0.56979855549679,
+          "high_structure_tile_coverage": 0.5,
+          "incremental_flood_fraction": 0.0
+        }
+      },
+      "fail_reasons": [
+        "G3-grey-input-guard",
+        "PLAT-A:optical",
+        "PLAT-B:optical",
+        "PLAT-C:optical",
+        "PLAT-D:optical",
+        "G4/G5/G6/G1 evidence missing: appearance only"
+      ],
+      "input_sha256": "2eff37e42bdc859e901f58835caf7bac339434f9206bbb9bb50c1905186a505e"
+    },
+    "NC-04-single-ROI-only": {
+      "kind": "flat decal trick applied only to PLAT-B; A/C/D remain weak (partial/single-side cosmetic control)",
+      "expected_gate": "FAIL",
+      "observed_gate": "FAIL",
+      "observed_optical": "FAIL",
+      "grey_input_guard": true,
+      "regions": {
+        "PLAT-A": {
+          "optical_status": "FAIL",
+          "energy_ratio_sigma1": 0.4651366314915241,
+          "energy_ratio_sigma2": 0.5673799663948051,
+          "high_structure_tile_coverage": 0.3,
+          "incremental_flood_fraction": 0.0
+        },
+        "PLAT-B": {
+          "optical_status": "PASS",
+          "energy_ratio_sigma1": 1.2282581020857828,
+          "energy_ratio_sigma2": 1.1201132398284817,
+          "high_structure_tile_coverage": 1.0,
+          "incremental_flood_fraction": 0.0
+        },
+        "PLAT-C": {
+          "optical_status": "FAIL",
+          "energy_ratio_sigma1": 0.3931894013155413,
+          "energy_ratio_sigma2": 0.4677674974423129,
+          "high_structure_tile_coverage": 0.23076923076923078,
+          "incremental_flood_fraction": 0.0
+        },
+        "PLAT-D": {
+          "optical_status": "FAIL",
+          "energy_ratio_sigma1": 0.3475006077129546,
+          "energy_ratio_sigma2": 0.40420892192072566,
+          "high_structure_tile_coverage": 0.20689655172413793,
+          "incremental_flood_fraction": 0.0
+        }
+      },
+      "fail_reasons": [
+        "PLAT-A:optical",
+        "PLAT-C:optical",
+        "PLAT-D:optical",
+        "G4/G5/G6/G1 evidence missing: partial raster decal is not geometry"
+      ],
+      "synthetic_image_sha256": "e94b28d55f7702ddee9df429aec3aa9488f303160e2b9060ef1df7388f434aac"
+    },
+    "POS-oracle-luminance": {
+      "kind": "reference luminance oracle: image metric ceiling only, not authored model geometry",
+      "expected_gate": "FAIL_AS_CANDIDATE",
+      "observed_gate": "FAIL",
+      "observed_optical": "PASS",
+      "grey_input_guard": true,
+      "regions": {
+        "PLAT-A": {
+          "optical_status": "PASS",
+          "energy_ratio_sigma1": 0.9994030231890253,
+          "energy_ratio_sigma2": 0.9999200598087741,
+          "high_structure_tile_coverage": 1.0,
+          "incremental_flood_fraction": 0.0
+        },
+        "PLAT-B": {
+          "optical_status": "PASS",
+          "energy_ratio_sigma1": 1.0001236273555112,
+          "energy_ratio_sigma2": 1.0002098380962465,
+          "high_structure_tile_coverage": 1.0,
+          "incremental_flood_fraction": 0.0
+        },
+        "PLAT-C": {
+          "optical_status": "PASS",
+          "energy_ratio_sigma1": 1.0005350991212139,
+          "energy_ratio_sigma2": 1.0006819546915133,
+          "high_structure_tile_coverage": 1.0,
+          "incremental_flood_fraction": 0.0
+        },
+        "PLAT-D": {
+          "optical_status": "PASS",
+          "energy_ratio_sigma1": 0.9998741891910019,
+          "energy_ratio_sigma2": 1.0001016681269115,
+          "high_structure_tile_coverage": 1.0,
+          "incremental_flood_fraction": 0.0
+        }
+      },
+      "fail_reasons": [
+        "reference-luminance oracle is not an authored model candidate; non-optical evidence missing"
+      ],
+      "accepted_as_candidate": false,
+      "reason": "The arbitration oracle is not a Blender render; it proves optical PASS is attainable but independent geometry/ID/human evidence is intentionally absent."
+    }
+  },
+  "checks": {
+    "NC01_fails": true,
+    "NC02_fails": true,
+    "NC03_fails": true,
+    "NC04_fails": true,
+    "oracle_optical_PASS": true,
+    "oracle_rejected_as_candidate": true
+  },
+  "controls_valid": true
+}
