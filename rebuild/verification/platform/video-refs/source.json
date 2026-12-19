@@ -1,0 +1,32 @@
+{
+  "url": "https://www.bilibili.com/video/BV1Tz4y1S7Ft",
+  "bvid": "BV1Tz4y1S7Ft",
+  "title": "【流浪地球】苏拉威西三号转向发动机DLC —— 行星发动机转向展示&部分录像",
+  "pages": [
+    {
+      "page": 1,
+      "cid": 282488868,
+      "role": "showcase"
+    },
+    {
+      "page": 2,
+      "cid": 282972549,
+      "role": "build recording A"
+    },
+    {
+      "page": 3,
+      "cid": 313148098,
+      "role": "build recording B"
+    },
+    {
+      "page": 4,
+      "cid": 282975561,
+      "role": "trailer"
+    }
+  ],
+  "downloaded": [
+    "P1 360p",
+    "P4 360p"
+  ],
+  "note": "Public metadata via Bilibili APIs; not redistributed in git."
+}

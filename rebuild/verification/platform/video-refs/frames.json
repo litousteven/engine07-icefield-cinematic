@@ -1,0 +1,65 @@
+{
+  "source_url": "https://www.bilibili.com/video/BV1Tz4y1S7Ft",
+  "creator": "M4_SOPMOD_2",
+  "title": "【流浪地球】苏拉威西三号转向发动机DLC —— 行星发动机转向展示&部分录像",
+  "download": "P1 public 360p MP4 (640x360, 24fps, 164.8s) via Bilibili player API; frames decoded with Blender 5.3.1 VSE, sampled every120 frames (5s); P4 checked and discarded as unrelated anime trailer.",
+  "local_video_not_committed": true,
+  "files": {
+    "P1-f00361.jpg": {
+      "size": [
+        640,
+        360
+      ],
+      "sha256": "a08f6d19ec1f303c842c8087744eb4385a4454a35ebe6497a564bc3807a24219"
+    },
+    "P1-f00481.jpg": {
+      "size": [
+        640,
+        360
+      ],
+      "sha256": "5700053c4e59bf5164754620b3f722745ff543e56fca3f2cf994700f18f7ca4f"
+    },
+    "P1-f00601.jpg": {
+      "size": [
+        640,
+        360
+      ],
+      "sha256": "0c805cb78d3c5fe8d7b531a43c2a02f7dcc045ee9266948522cc4b7a72f35efe"
+    },
+    "P1-f00721.jpg": {
+      "size": [
+        640,
+        360
+      ],
+      "sha256": "3b660c46b17e791618a2cc353e1df502d6b227b733da97bbb00b4cd83bc1477b"
+    },
+    "P1-sheet-1.jpg": {
+      "size": [
+        1920,
+        810
+      ],
+      "sha256": "6a43efe9e0d6e48780605adc5b6a5935449aa66a72852688b0f3c74616ca76f0"
+    },
+    "P1-sheet-2.jpg": {
+      "size": [
+        1920,
+        810
+      ],
+      "sha256": "6c2705538ce27a5956f398e851596e8beb189af41e8e2c27553f6f9e05a6af2d"
+    },
+    "P1-sheet-3.jpg": {
+      "size": [
+        1920,
+        810
+      ],
+      "sha256": "3486c439f390cb5ef1b551e085d927bee62425b6c9f5bb9cf4e81ff71c38e5cd"
+    },
+    "P4-sheet-1.jpg": {
+      "size": [
+        1920,
+        810
+      ],
+      "sha256": "48d9c846ee74fe85b482861d855f934237a356af19da259db2aa7cb8c5cdac03"
+    }
+  }
+}
