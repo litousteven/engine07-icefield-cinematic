@@ -177,7 +177,10 @@ def add_platform_details(builder, shape):
     for k in range(28):
         theta = TAU * (k + .5) / 28.0
         heavy = k % 4 == 0
-        if heavy:
+        plain = k == 5
+        if plain:
+            material, top, hr, ht = "graphite", 13.64, .51, 1.16
+        elif heavy:
             material, top, hr, ht = "steel", 13.79, .62, 1.34
         elif k % 4 == 1:
             material, top, hr, ht = "alloy", 13.69, .54, 1.16
@@ -188,6 +191,10 @@ def add_platform_details(builder, shape):
         pool = p("upper_ring", material)
         _block(pool, f"upper ring drive shoe {k+1:02d}", theta, 12.63, 0,
                hr, ht, 13.49, top, hr * .25, ht * .20, material)
+        if plain:
+            # Trial08: k=5 alone covers all six quiet-tile flood coordinates
+            # seen in v2 attribution; omit only its high-contrast add-ons.
+            continue
         if heavy or k % 4 == 2:
             # Vertical cooling/bolt cassettes seated on each heavy shoe.
             for dr in (-.26, 0.0, .26):
