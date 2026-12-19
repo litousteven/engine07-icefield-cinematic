@@ -73,3 +73,5 @@ Upper drive ring raises PLAT-A almost to coverage target; PLAT-B improves but fl
 
 ## Trial05 v2 object-ID attribution (round 5)
 Added `trials/M10.1-trial-grey-05/id-attribution/` with first-hit emission masks for upper_ring / lower_ring / roof / underside and attribution.json. A: all 11 flood tiles overlap only upper_ring (6344 px); 21 weak high-ref tiles also on upper_ring. B: flood overlaps lower_ring3431 + roof1194 + upper267; all weak high-ref tiles are lower_ring7030 (roof86): same ring causes both, so changes must be angularly selective. C: two flood tiles at far right are roof only2048px; roof also covers most weak high-ref area. No candidate changed or accepted this round; no numerical threshold changed.
+
+**Trial07 selective experiment:** Omitting add-ons on upper-ring blocks k={0,1,2,4,5} lowered PLAT-A flood .355->.16 (now under .20) while sigma1 .670/sigma2 .760 still pass; but coverage fell 51.2->41.9% (18/43). B/C unchanged (.75/.50 flood). Rejected; code restored to trial05. This proves selective attribution can fix flood but coverage must be recovered by adding on other weak tiles. Trial07 previews/JSON archived.
