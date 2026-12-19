@@ -362,6 +362,64 @@ def add_platform_details(builder, shape):
                          shape, bay, g, theta, 19.05, 0, 1.13, 2.04, .83,
                          midmat, .31, .43)
         meta["mid_top"] = zm
+        # Trial30 (ray-guided, corrected camera parametrisation): the large
+        # PLAT-C weak wedge first-hits the OUTER radial face of this main
+        # exchanger housing. Dress that real visible face with a deep vent
+        # cassette, bright vertical heat-sink fins, cross ties, gothic A-brace,
+        # copper downcomers and radial bolt heads. All are raised prisms
+        # mounted just outside r20.18 bottom / r20.10 top face.
+        grille_lo = zm - 2.025
+        grille_hi = zm - .18
+        _block(p("roof_side_dark", "graphite"),
+               f"bay {bay+1} outer face vent cassette graphite backing",
+               theta, 20.205, 0, .105, 1.66, grille_lo, grille_hi,
+               .048, .16, "graphite", .985)
+        for j in range(13):
+            tc = -1.44 + j * .24
+            # Alternating-height bright alloy and steel fins with dark gaps.
+            fm = "alloy" if j % 3 else "steel"
+            _block(p("roof_side_fins", fm),
+                   f"bay {bay+1} outer face vertical heat-sink fin {j+1:02d}",
+                   theta, 20.316, tc, .072, .050, grille_lo + .075,
+                   grille_hi - (.12 if j in (2, 9) else .03),
+                   .018, .017, fm, .985)
+        for j, zz in enumerate((zm - 1.76, zm - .99, zm - .39)):
+            tm = "steel" if j != 1 else "alloy"
+            _block(p("roof_side_ties", tm),
+                   f"bay {bay+1} outer face cross tie {j+1}",
+                   theta, 20.345, 0, .066, 1.51, zz - .085, zz + .085,
+                   .026, .095, tm, .99)
+        # Open triangular load frame above the comb. Two real beams meet at
+        # a bolted apex boss, matching the gothic support language of video.
+        apex = _at(theta, 20.392, 0.0, zm - .45)
+        for sign in (-1, 1):
+            foot = _at(theta, 20.392, sign * 1.25, zm - 1.74)
+            p("roof_side_brace", "steel").beam(
+                f"bay {bay+1} outer face gothic brace {sign:+d}", foot, apex,
+                .115, "steel", normal=_radial(theta), depth=.115)
+        p("roof_side_bolts", "alloy").cylinder(
+            f"bay {bay+1} gothic brace apex pin", _at(theta, 20.39, 0, zm - .45),
+            _at(theta, 20.49, 0, zm - .45), .125, "alloy", 10)
+        for tc in (-1.46, 1.46):
+            for zz in (zm - 1.86, zm - 1.08, zm - .30):
+                p("roof_side_bolts", "alloy").cylinder(
+                    f"bay {bay+1} vent cassette clamp nut",
+                    _at(theta, 20.36, tc, zz), _at(theta, 20.48, tc, zz),
+                    .060, "alloy", 6)
+        # Twin copper downcomers follow the outer face in front of the fins.
+        for sign in (-1, 1):
+            tc = sign * 1.23
+            zpts = [zm - 1.77, zm - 1.44, zm - .92, zm - .56, zm - .29]
+            pts = [_at(theta, 20.405, tc, zz) for zz in zpts]
+            for j in range(len(pts) - 1):
+                p("roof_side_copper", "warm").cylinder(
+                    f"bay {bay+1} outer face copper downcomer {sign:+d} {j}",
+                    pts[j], pts[j + 1], .042, "warm", 8)
+            for zz in (zpts[0], zpts[-1]):
+                p("roof_side_bolts", "alloy").cylinder(
+                    f"bay {bay+1} downcomer union {sign:+d}",
+                    _at(theta, 20.39, tc, zz), _at(theta, 20.49, tc, zz),
+                    .065, "alloy", 8)
         zc = _roof_block(p("roof_recess", "recess"), f"bay {bay+1} exchanger vent bed",
                          shape, bay, g, theta, 19.06, 0, .70, 1.42, zm + .11,
                          "recess", .19, .30)
@@ -415,6 +473,46 @@ def add_platform_details(builder, shape):
                          shape, bay, g, theta, 21.02, 0, .78, 1.61, .62,
                          "recess", .24, .33)
         meta["outer_top"] = zo
+        # Trial31: corrected first-hit rays show the lower PLAT-C wedge is
+        # the outer radial face of this rim compressor at r~21.8. Add a
+        # second, smaller high-density intake grille across its full width.
+        _block(p("rim_face_dark", "graphite"),
+               f"bay {bay+1} rim compressor outer-face intake graphite bed",
+               theta, 21.795, 0, .098, 1.38, zo - .745, zo - .055,
+               .045, .135, "graphite", .985)
+        for j in range(17):
+            tc = -1.28 + j * .16
+            fm = "alloy" if j % 3 else "steel"
+            _block(p("rim_face_fins", fm),
+                   f"bay {bay+1} rim compressor outer-face intake fin {j+1:02d}",
+                   theta, 21.868, tc, .068, .040, zo - .70,
+                   zo - (.13 if j in (4, 11) else .095), .018, .014,
+                   fm, .985)
+        for j, zz in enumerate((zo - .57, zo - .22)):
+            tm = "steel" if j == 0 else "alloy"
+            _block(p("rim_face_ties", tm),
+                   f"bay {bay+1} rim compressor outer-face intake cross bar {j+1}",
+                   theta, 21.905, 0, .059, 1.29, zz - .060, zz + .060,
+                   .022, .07, tm, .992)
+        for tc in (-1.29, 1.29):
+            for zz in (zo - .69, zo - .12):
+                p("rim_face_bolts", "alloy").cylinder(
+                    f"bay {bay+1} rim intake grille clamp",
+                    _at(theta, 21.835, tc, zz), _at(theta, 21.968, tc, zz),
+                    .055, "alloy", 6)
+        # One copper feed hose loops over the upper fins into a small union.
+        rp = [_at(theta, 21.94, -.99, zo - .12),
+              _at(theta, 21.965, -.69, zo - .21),
+              _at(theta, 21.965, -.44, zo - .34),
+              _at(theta, 21.955, -.47, zo - .50)]
+        for j in range(len(rp) - 1):
+            p("rim_face_copper", "warm").cylinder(
+                f"bay {bay+1} rim compressor face copper feed {j+1}",
+                rp[j], rp[j + 1], .037, "warm", 8)
+        p("rim_face_bolts", "alloy").cylinder(
+            f"bay {bay+1} rim compressor face copper union",
+            _at(theta, 21.92, -.47, zo - .51), _at(theta, 22.02, -.47, zo - .51),
+            .065, "alloy", 8)
         zcap = _roof_block(p("roof_armour", "alloy"), f"bay {bay+1} compressor alloy cap",
                            shape, bay, g, theta, 21.03, .03, .50, 1.13, zo + .11,
                            "alloy", .15, .24)
@@ -591,6 +689,17 @@ def add_platform_details(builder, shape):
         "roof_glands": ("Platform • bay roof glands and unions", "alloy"),
         "roof_copper": ("Platform • bay roof copper bypass runs", "warm"),
         "roof_light": ("Platform • bay roof trunnion pin fins", "alloy"),
+        "roof_side_dark": ("Platform • bay housing outer-face vent cassette backing", "graphite"),
+        "roof_side_fins": ("Platform • bay housing outer-face vertical heat-sink fins", "tooling"),
+        "roof_side_ties": ("Platform • bay housing outer-face vent cassette cross ties", "tooling"),
+        "roof_side_brace": ("Platform • bay housing outer-face gothic load braces", "steel"),
+        "roof_side_bolts": ("Platform • bay housing outer-face clamps and apex pins", "alloy"),
+        "roof_side_copper": ("Platform • bay housing outer-face copper downcomers", "warm"),
+        "rim_face_dark": ("Platform • rim compressor outer-face intake graphite bed", "graphite"),
+        "rim_face_fins": ("Platform • rim compressor outer-face intake heat fins", "tooling"),
+        "rim_face_ties": ("Platform • rim compressor outer-face intake cross bars", "tooling"),
+        "rim_face_bolts": ("Platform • rim compressor outer-face intake clamps", "alloy"),
+        "rim_face_copper": ("Platform • rim compressor outer-face copper feed lines", "warm"),
         "under_girders": ("Platform • underside sloped keel girders", "steel"),
         "under_ribs": ("Platform • underside transverse ribs", "steel"),
         "under_rib_bolts": ("Platform • underside cross-rib bosses", "alloy"),
