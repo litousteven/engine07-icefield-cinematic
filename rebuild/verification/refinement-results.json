@@ -1,6 +1,6 @@
 {
   "metric": "binary silhouette IoU at alpha > 127",
-  "label": "detail-M06-cooling-hoods",
+  "label": "detail-M07-emitter-crown",
   "views": {
     "top-machine": {
       "reference_pixels": 490190,
@@ -38,20 +38,20 @@
     },
     "front-machine": {
       "reference_pixels": 1123711,
-      "rendered_pixels": 1106258,
+      "rendered_pixels": 1106299,
       "intersection": 1087202,
-      "union": 1142767,
-      "iou": 0.951376789844299,
-      "dice": 0.9750826132560587,
-      "precision": 0.9827743618577222,
+      "union": 1142808,
+      "iou": 0.9513426577342826,
+      "dice": 0.9750646858085839,
+      "precision": 0.982737939743234,
       "recall": 0.967510329613219,
-      "area_error": -0.015531573509558952,
+      "area_error": -0.015495087259980547,
       "passed_iou_90": true,
       "dimensions": [
         1833,
         1146
       ],
-      "delta_vs_upstream": 0.0031897898442989625
+      "delta_vs_upstream": 0.003155657734282613
     },
     "top-outline": {
       "reference_pixels": 804290,
@@ -89,23 +89,23 @@
     }
   },
   "aggregate": {
-    "mean_machine_iou": 0.9247055979968161,
+    "mean_machine_iou": 0.9246942206268106,
     "min_machine_iou": 0.9048868739452532,
     "mean_outline_iou": 0.9854173989041426,
     "all_machine_at_least_90": true,
     "upstream_mean_machine_iou": 0.9203049999999999,
-    "mean_machine_delta_vs_upstream": 0.004400597996816136
+    "mean_machine_delta_vs_upstream": 0.004389220626810686
   },
   "front_reference_diagnostic": {
     "available": true,
     "source_sha256": "94e3a51eba1d1b2e38c97b45ec17001060b34e205ac1aa2feb8c6d8102690232",
     "overlap_pixels": 1084301,
-    "luminance_pearson_raw": 0.3019319281476712,
-    "luminance_pearson_blur2": 0.3500330036386048,
-    "luminance_pearson_blur8": 0.4596078597597852,
-    "gradient_cosine_sigma1": 0.3217843174934387,
+    "luminance_pearson_raw": 0.3024335662602728,
+    "luminance_pearson_blur2": 0.3507157395863531,
+    "luminance_pearson_blur8": 0.46040005664352757,
+    "gradient_cosine_sigma1": 0.32238736748695374,
     "mean_luminance_reference": 103.99655151367188,
-    "mean_luminance_model": 166.2154541015625,
+    "mean_luminance_model": 166.1812744140625,
     "note": "diagnostic only; lighting/material make this non-equivalent to geometry accuracy"
   }
 }

@@ -6,6 +6,7 @@ import numpy as np
 
 from arm_detail import (arm_bay_kit, arm_boot_kit, arm_deck_kit,
                         arm_root_kit, arm_ventral_kit)
+from crown_detail import add_crown_hierarchy, add_cup_emitter_hardware
 from geometry import deck_height, arm_angle_at, arm_floor, arm_height, arm_stations
 from tower_detail import add_tower_base_details
 
@@ -341,18 +342,8 @@ def _cup_vanes(builder, shape):
             "graphite", segments=112
         )
 
-    for index in range(14):
-        theta = 2 * pi * index / 14
-        primary = index % 2 == 0
-        inner = radius * 0.115
-        outer = radius * 0.705
-        z = floor + 0.20
-        builder.beam(
-            f"Cup radial vane {index + 1:02d}",
-            (inner * cos(theta), inner * sin(theta), z),
-            (outer * cos(theta), outer * sin(theta), z),
-            0.245 if primary else 0.145, "alloy" if primary else "steel"
-        )
+    # M07 replaces the original 14 floor beams by real wedge-shaped primary
+    # and secondary blades in crown_detail.add_cup_emitter_hardware().
 
     builder.lathe(
         "Cup centre ignition hub",
@@ -407,7 +398,9 @@ def _rim_slats(builder, shape):
 def add_details(builder, shape):
     """Add crown intakes, armature panels and surface services to the model."""
     _crown_panels(builder, shape)
+    add_crown_hierarchy(builder, shape)
     _cup_vanes(builder, shape)
+    add_cup_emitter_hardware(builder, shape)
     _rim_slats(builder, shape)
     add_tower_base_details(builder, shape)
     arm_deck_kit(builder, shape)

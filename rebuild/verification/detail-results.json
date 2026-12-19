@@ -1,5 +1,5 @@
 {
-  "label": "detail-M06-cooling-hoods",
+  "label": "detail-M07-emitter-crown",
   "front_reference_diagnostic": {
     "available": true,
     "reference_sha256": "94e3a51eba1d1b2e38c97b45ec17001060b34e205ac1aa2feb8c6d8102690232",
@@ -13,15 +13,15 @@
           1146
         ],
         "overlap_pixels": 1084301,
-        "luminance_pearson_raw": 0.3019319281476712,
-        "luminance_pearson_blur2": 0.3500330036386048,
-        "luminance_pearson_blur8": 0.4596078597597852,
-        "gradient_cosine_sigma1": 0.3217843174934387,
+        "luminance_pearson_raw": 0.3024335662602728,
+        "luminance_pearson_blur2": 0.3507157395863531,
+        "luminance_pearson_blur8": 0.46040005664352757,
+        "gradient_cosine_sigma1": 0.32238736748695374,
         "reference_gradient_mean_sigma1": 14.371378898620605,
-        "model_gradient_mean_sigma1": 8.53249740600586,
-        "gradient_energy_ratio_sigma1": 0.5937145952518743,
+        "model_gradient_mean_sigma1": 8.570172309875488,
+        "gradient_energy_ratio_sigma1": 0.5963361184985576,
         "reference_luminance_mean": 103.99655151367188,
-        "model_luminance_mean": 166.2154541015625
+        "model_luminance_mean": 166.1812744140625
       },
       "left_arm_truss": {
         "box_native_xyxy": [
@@ -31,15 +31,15 @@
           1146
         ],
         "overlap_pixels": 286823,
-        "luminance_pearson_raw": 0.4282011576011941,
-        "luminance_pearson_blur2": 0.50579133195525,
-        "luminance_pearson_blur8": 0.6842440134553109,
-        "gradient_cosine_sigma1": 0.31341975927352905,
+        "luminance_pearson_raw": 0.4282008056462203,
+        "luminance_pearson_blur2": 0.5057945017625702,
+        "luminance_pearson_blur8": 0.6842445988075815,
+        "gradient_cosine_sigma1": 0.3134133815765381,
         "reference_gradient_mean_sigma1": 13.597269058227539,
-        "model_gradient_mean_sigma1": 13.080042839050293,
-        "gradient_energy_ratio_sigma1": 0.9619610219550463,
+        "model_gradient_mean_sigma1": 13.08009147644043,
+        "gradient_energy_ratio_sigma1": 0.96196459895201,
         "reference_luminance_mean": 86.95238494873047,
-        "model_luminance_mean": 135.25387573242188
+        "model_luminance_mean": 135.25372314453125
       },
       "near_arm_deck": {
         "box_native_xyxy": [
@@ -49,15 +49,15 @@
           1146
         ],
         "overlap_pixels": 452710,
-        "luminance_pearson_raw": 0.13707157470591666,
-        "luminance_pearson_blur2": 0.16266781041548653,
-        "luminance_pearson_blur8": 0.24281625778171445,
-        "gradient_cosine_sigma1": 0.3440890610218048,
+        "luminance_pearson_raw": 0.1370635392215109,
+        "luminance_pearson_blur2": 0.16266525852982205,
+        "luminance_pearson_blur8": 0.2428030811048024,
+        "gradient_cosine_sigma1": 0.34410274028778076,
         "reference_gradient_mean_sigma1": 15.65732192993164,
-        "model_gradient_mean_sigma1": 6.496789455413818,
-        "gradient_energy_ratio_sigma1": 0.4149361866919334,
+        "model_gradient_mean_sigma1": 6.496965408325195,
+        "gradient_energy_ratio_sigma1": 0.41494742443183324,
         "reference_luminance_mean": 127.41363525390625,
-        "model_luminance_mean": 182.63865661621094
+        "model_luminance_mean": 182.638671875
       },
       "crown_and_shoulder": {
         "box_native_xyxy": [
@@ -67,15 +67,15 @@
           400
         ],
         "overlap_pixels": 301698,
-        "luminance_pearson_raw": 0.10209431924820013,
-        "luminance_pearson_blur2": 0.12708590549789642,
-        "luminance_pearson_blur8": 0.172207230906502,
-        "gradient_cosine_sigma1": 0.3621227443218231,
+        "luminance_pearson_raw": 0.10374704417601883,
+        "luminance_pearson_blur2": 0.12907362573177594,
+        "luminance_pearson_blur8": 0.17438435009457479,
+        "gradient_cosine_sigma1": 0.3639998137950897,
         "reference_gradient_mean_sigma1": 12.974013328552246,
-        "model_gradient_mean_sigma1": 7.727898597717285,
-        "gradient_energy_ratio_sigma1": 0.5956444164204995,
+        "model_gradient_mean_sigma1": 7.862912654876709,
+        "gradient_energy_ratio_sigma1": 0.6060509154536318,
         "reference_luminance_mean": 86.90825653076172,
-        "model_luminance_mean": 171.3394317626953
+        "model_luminance_mean": 171.2167510986328
       }
     }
   }
