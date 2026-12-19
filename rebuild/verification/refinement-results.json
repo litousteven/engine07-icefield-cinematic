@@ -1,6 +1,6 @@
 {
   "metric": "binary silhouette IoU at alpha > 127",
-  "label": "detail-M07-emitter-crown",
+  "label": "detail-M08-rim-armor",
   "views": {
     "top-machine": {
       "reference_pixels": 490190,
@@ -21,20 +21,20 @@
     },
     "oblique-machine": {
       "reference_pixels": 129230,
-      "rendered_pixels": 137157,
-      "intersection": 126543,
-      "union": 139844,
-      "iou": 0.9048868739452532,
-      "dice": 0.9500688847428741,
-      "precision": 0.9226142304074892,
-      "recall": 0.9792076143310376,
-      "area_error": 0.06134024607289329,
+      "rendered_pixels": 137164,
+      "intersection": 126547,
+      "union": 139847,
+      "iou": 0.9048960649853054,
+      "dice": 0.9500739506145033,
+      "precision": 0.9225963080691727,
+      "recall": 0.9792385668962316,
+      "area_error": 0.06139441306198251,
       "passed_iou_90": true,
       "dimensions": [
         720,
         416
       ],
-      "delta_vs_upstream": -0.00018412605474671384
+      "delta_vs_upstream": -0.00017493501469456607
     },
     "front-machine": {
       "reference_pixels": 1123711,
@@ -89,12 +89,12 @@
     }
   },
   "aggregate": {
-    "mean_machine_iou": 0.9246942206268106,
-    "min_machine_iou": 0.9048868739452532,
+    "mean_machine_iou": 0.924697284306828,
+    "min_machine_iou": 0.9048960649853054,
     "mean_outline_iou": 0.9854173989041426,
     "all_machine_at_least_90": true,
     "upstream_mean_machine_iou": 0.9203049999999999,
-    "mean_machine_delta_vs_upstream": 0.004389220626810686
+    "mean_machine_delta_vs_upstream": 0.0043922843068280315
   },
   "front_reference_diagnostic": {
     "available": true,

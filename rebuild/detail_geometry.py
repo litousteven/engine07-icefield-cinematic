@@ -8,6 +8,7 @@ from arm_detail import (arm_bay_kit, arm_boot_kit, arm_deck_kit,
                         arm_root_kit, arm_ventral_kit)
 from crown_detail import add_crown_hierarchy, add_cup_emitter_hardware
 from geometry import deck_height, arm_angle_at, arm_floor, arm_height, arm_stations
+from rim_detail import add_rim_hardware
 from tower_detail import add_tower_base_details
 
 
@@ -402,6 +403,7 @@ def add_details(builder, shape):
     _cup_vanes(builder, shape)
     add_cup_emitter_hardware(builder, shape)
     _rim_slats(builder, shape)
+    add_rim_hardware(builder, shape)
     add_tower_base_details(builder, shape)
     arm_deck_kit(builder, shape)
     arm_bay_kit(builder, shape)

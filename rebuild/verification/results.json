@@ -29,10 +29,10 @@
         416
       ],
       "reference_pixels": 129230,
-      "rendered_pixels": 137157,
-      "intersection": 126543,
-      "union": 139844,
-      "iou": 0.9048868739452532,
+      "rendered_pixels": 137164,
+      "intersection": 126547,
+      "union": 139847,
+      "iou": 0.9048960649853054,
       "passed": true
     },
     "front-machine": {
