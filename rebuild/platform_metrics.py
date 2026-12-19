@@ -67,6 +67,7 @@ def evaluate(model_path, reference_path, roi_dir, config, baseline_path):
     cfg = config["optical_gate"]
     flood_cfg = config["incremental_flood_guard"]
     T = int(cfg["tile_size_px"])
+    optical_regions = set(cfg.get("optical_regions", ["PLAT-A", "PLAT-B", "PLAT-C", "PLAT-D"]))
     regions = {}
     all_optical_pass = True
     for key in ("PLAT-A", "PLAT-B", "PLAT-C", "PLAT-D"):
@@ -131,8 +132,8 @@ def evaluate(model_path, reference_path, roi_dir, config, baseline_path):
             "no_incremental_flood": flood_fraction <= float(flood_cfg["max_fraction"]),
         }
         rows["criteria"] = criteria
-        rows["optical_status"] = "PASS" if all(criteria.values()) and chroma_stats["pass"] else "FAIL"
-        if rows["optical_status"] != "PASS":
+        rows["optical_status"] = ("PASS" if all(criteria.values()) and chroma_stats["pass"] else "FAIL") if key in optical_regions else "GEOMETRY_ONLY"
+        if key in optical_regions and rows["optical_status"] != "PASS":
             all_optical_pass = False
         regions[key] = rows
     return {
@@ -248,7 +249,7 @@ def main():
     if not report["grey_input_guard"]["pass"]:
         report["fail_reasons"].append("G3-grey-input-guard")
     for key, row in report["regions"].items():
-        if row["optical_status"] != "PASS":
+        if key in set(report["thresholds"].get("optical_regions", ("PLAT-A", "PLAT-B", "PLAT-C", "PLAT-D"))) and row["optical_status"] != "PASS":
             report["fail_reasons"].append(f"{key}:optical")
     if not evidence_pass:
         report["fail_reasons"].append("G4/G5/G6/G1 evidence missing or failed")

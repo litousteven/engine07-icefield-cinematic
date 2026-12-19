@@ -1,8 +1,9 @@
 {
-  "schema": "m10-platform-gate-v1",
-  "status": "FROZEN_FOR_M10",
+  "schema": "m10-platform-gate-v2-visible",
+  "status": "FROZEN_FOR_M10_AFTER_ROI_OCCLUSION_CORRECTION",
   "frozen_date": "2026-12-19",
   "description": "M10 tower-root platform gate. Optical structure proxies are necessary but not sufficient: a PASS also requires independent geometry, object-ID visibility, silhouette-preservation and human-signoff evidence. The M09 intermediate draft is the mandatory initial FAIL baseline.",
+  "revision_note": "v2 2026-12-19: v1 ROI masks used isolated object projections and therefore included thousands of pixels that were occluded by other geometry in the actual M09 render (notably most of PLAT-D). v2 masks are first-hit visible pixels rendered with all objects present (visibility ID render). PLAT-D has only ~3.8k at most visible pixels in the single front reference and already has ratio>1; it is now GEOMETRY_ONLY (actual underside judged by geometry audit/ID evidence), not a fake optical success or failure. Numeric thresholds are unchanged from v1; v1 reports remain archived and are not used for candidate acceptance.",
   "inputs": {
     "reference": "local original front JPEG ref/4f589... (source hash recorded in report)",
     "frozen_reference_mask": "front_mask.png",
@@ -18,7 +19,9 @@
     "coverage_tile_ratio_floor": 0.5,
     "aggregate_energy_ratio_sigma1_min": 0.6,
     "aggregate_energy_ratio_sigma2_min": 0.6,
-    "high_structure_tile_coverage_min": 0.55
+    "high_structure_tile_coverage_min": 0.55,
+    "optical_regions": ["PLAT-A", "PLAT-B", "PLAT-C"],
+    "geometry_only_regions": ["PLAT-D"]
   },
   "grey_input_guard": {
     "max_mean_pixel_chroma_8bit": 5.5,

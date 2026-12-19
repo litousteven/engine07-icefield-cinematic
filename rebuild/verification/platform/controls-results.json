@@ -15,30 +15,30 @@
       "regions": {
         "PLAT-A": {
           "optical_status": "FAIL",
-          "energy_ratio_sigma1": 0.4651366314915241,
-          "energy_ratio_sigma2": 0.5673799663948051,
-          "high_structure_tile_coverage": 0.3,
+          "energy_ratio_sigma1": 0.5029222176268836,
+          "energy_ratio_sigma2": 0.5956361786923963,
+          "high_structure_tile_coverage": 0.2558139534883721,
           "incremental_flood_fraction": 0.0
         },
         "PLAT-B": {
           "optical_status": "FAIL",
-          "energy_ratio_sigma1": 0.38123592141947826,
-          "energy_ratio_sigma2": 0.4297914989916072,
-          "high_structure_tile_coverage": 0.2709677419354839,
+          "energy_ratio_sigma1": 0.7288379788881986,
+          "energy_ratio_sigma2": 0.7764504906803766,
+          "high_structure_tile_coverage": 0.4782608695652174,
           "incremental_flood_fraction": 0.0
         },
         "PLAT-C": {
           "optical_status": "FAIL",
-          "energy_ratio_sigma1": 0.3648889976023237,
-          "energy_ratio_sigma2": 0.4411998228377187,
-          "high_structure_tile_coverage": 0.23076923076923078,
+          "energy_ratio_sigma1": 0.33561741616034196,
+          "energy_ratio_sigma2": 0.3856671342056267,
+          "high_structure_tile_coverage": 0.2,
           "incremental_flood_fraction": 0.0
         },
         "PLAT-D": {
-          "optical_status": "FAIL",
-          "energy_ratio_sigma1": 0.3475006077129546,
-          "energy_ratio_sigma2": 0.40420892192072566,
-          "high_structure_tile_coverage": 0.20689655172413793,
+          "optical_status": "GEOMETRY_ONLY",
+          "energy_ratio_sigma1": 1.9190835242735276,
+          "energy_ratio_sigma2": 2.097053178112282,
+          "high_structure_tile_coverage": 0.5,
           "incremental_flood_fraction": 0.0
         }
       },
@@ -54,42 +54,44 @@
       "kind": "flat gray raster patch: bright rim + dark bed + slat lines, alpha/geometry unchanged",
       "expected_gate": "FAIL",
       "observed_gate": "FAIL",
-      "observed_optical": "PASS",
+      "observed_optical": "FAIL",
       "grey_input_guard": true,
       "regions": {
         "PLAT-A": {
           "optical_status": "PASS",
-          "energy_ratio_sigma1": 1.4956388023989882,
-          "energy_ratio_sigma2": 1.222528389338899,
+          "energy_ratio_sigma1": 1.6595321493618294,
+          "energy_ratio_sigma2": 1.3428084382165257,
           "high_structure_tile_coverage": 1.0,
           "incremental_flood_fraction": 0.0
         },
         "PLAT-B": {
           "optical_status": "PASS",
-          "energy_ratio_sigma1": 1.2585289322335858,
-          "energy_ratio_sigma2": 1.1456021840235657,
+          "energy_ratio_sigma1": 1.436942641987497,
+          "energy_ratio_sigma2": 1.235884797537015,
           "high_structure_tile_coverage": 1.0,
           "incremental_flood_fraction": 0.0
         },
         "PLAT-C": {
-          "optical_status": "PASS",
-          "energy_ratio_sigma1": 1.2860161067804334,
-          "energy_ratio_sigma2": 1.1929603774530948,
+          "optical_status": "FAIL",
+          "energy_ratio_sigma1": 1.3297183871797753,
+          "energy_ratio_sigma2": 1.2177651423611975,
           "high_structure_tile_coverage": 1.0,
-          "incremental_flood_fraction": 0.0
+          "incremental_flood_fraction": 0.25
         },
         "PLAT-D": {
-          "optical_status": "PASS",
-          "energy_ratio_sigma1": 1.22997484190317,
-          "energy_ratio_sigma2": 1.113388591743286,
+          "optical_status": "GEOMETRY_ONLY",
+          "energy_ratio_sigma1": 2.2848805330163042,
+          "energy_ratio_sigma2": 2.3147067955746676,
           "high_structure_tile_coverage": 1.0,
           "incremental_flood_fraction": 0.0
         }
       },
       "fail_reasons": [
+        "PLAT-C:optical",
+        "PLAT-D:optical",
         "G4/G5/G6/G1 evidence missing: raster decals are not geometry"
       ],
-      "synthetic_image_sha256": "181c03a6b9a54d0948691b4f08343b229618f90d71087074c48d652670a9fcff"
+      "synthetic_image_sha256": "5dd215bf6fa6eb3c46bef68be5540ed06638e9a09a9089bf7c72b103179f4cf4"
     },
     "NC-03-colour-noise-only": {
       "kind": "M09 final coloured preview fed to gate (materials/emission only; no new geometry)",
@@ -100,29 +102,29 @@
       "regions": {
         "PLAT-A": {
           "optical_status": "FAIL",
-          "energy_ratio_sigma1": 0.6220134451301539,
-          "energy_ratio_sigma2": 0.7052021520259999,
-          "high_structure_tile_coverage": 0.5666666666666667,
-          "incremental_flood_fraction": 0.22857142857142856
+          "energy_ratio_sigma1": 0.7058446384874177,
+          "energy_ratio_sigma2": 0.7721540133391749,
+          "high_structure_tile_coverage": 0.5348837209302325,
+          "incremental_flood_fraction": 0.2903225806451613
         },
         "PLAT-B": {
           "optical_status": "FAIL",
-          "energy_ratio_sigma1": 0.5462701318209167,
-          "energy_ratio_sigma2": 0.5946200485706357,
-          "high_structure_tile_coverage": 0.3741935483870968,
-          "incremental_flood_fraction": 0.7142857142857143
+          "energy_ratio_sigma1": 1.0411598635271475,
+          "energy_ratio_sigma2": 1.0774300764582774,
+          "high_structure_tile_coverage": 0.6086956521739131,
+          "incremental_flood_fraction": 0.625
         },
         "PLAT-C": {
           "optical_status": "FAIL",
-          "energy_ratio_sigma1": 0.4503632873877295,
-          "energy_ratio_sigma2": 0.49965955291238506,
-          "high_structure_tile_coverage": 0.23076923076923078,
+          "energy_ratio_sigma1": 0.406654243095298,
+          "energy_ratio_sigma2": 0.439924080450957,
+          "high_structure_tile_coverage": 0.22,
           "incremental_flood_fraction": 0.0
         },
         "PLAT-D": {
-          "optical_status": "FAIL",
-          "energy_ratio_sigma1": 0.5260860785766753,
-          "energy_ratio_sigma2": 0.56979855549679,
+          "optical_status": "GEOMETRY_ONLY",
+          "energy_ratio_sigma1": 1.7851950885356356,
+          "energy_ratio_sigma2": 1.938552320036474,
           "high_structure_tile_coverage": 0.5,
           "incremental_flood_fraction": 0.0
         }
@@ -146,30 +148,30 @@
       "regions": {
         "PLAT-A": {
           "optical_status": "FAIL",
-          "energy_ratio_sigma1": 0.4651366314915241,
-          "energy_ratio_sigma2": 0.5673799663948051,
-          "high_structure_tile_coverage": 0.3,
+          "energy_ratio_sigma1": 0.5029222176268836,
+          "energy_ratio_sigma2": 0.5956361786923963,
+          "high_structure_tile_coverage": 0.2558139534883721,
           "incremental_flood_fraction": 0.0
         },
         "PLAT-B": {
           "optical_status": "PASS",
-          "energy_ratio_sigma1": 1.2282581020857828,
-          "energy_ratio_sigma2": 1.1201132398284817,
+          "energy_ratio_sigma1": 1.290295834788881,
+          "energy_ratio_sigma2": 1.1257331119152938,
           "high_structure_tile_coverage": 1.0,
           "incremental_flood_fraction": 0.0
         },
         "PLAT-C": {
           "optical_status": "FAIL",
-          "energy_ratio_sigma1": 0.3931894013155413,
-          "energy_ratio_sigma2": 0.4677674974423129,
-          "high_structure_tile_coverage": 0.23076923076923078,
-          "incremental_flood_fraction": 0.0
+          "energy_ratio_sigma1": 0.34350988087862233,
+          "energy_ratio_sigma2": 0.39102658388524075,
+          "high_structure_tile_coverage": 0.2,
+          "incremental_flood_fraction": 0.25
         },
         "PLAT-D": {
-          "optical_status": "FAIL",
-          "energy_ratio_sigma1": 0.3475006077129546,
-          "energy_ratio_sigma2": 0.40420892192072566,
-          "high_structure_tile_coverage": 0.20689655172413793,
+          "optical_status": "GEOMETRY_ONLY",
+          "energy_ratio_sigma1": 1.9190835242735276,
+          "energy_ratio_sigma2": 2.097053178112282,
+          "high_structure_tile_coverage": 0.5,
           "incremental_flood_fraction": 0.0
         }
       },
@@ -179,7 +181,7 @@
         "PLAT-D:optical",
         "G4/G5/G6/G1 evidence missing: partial raster decal is not geometry"
       ],
-      "synthetic_image_sha256": "e94b28d55f7702ddee9df429aec3aa9488f303160e2b9060ef1df7388f434aac"
+      "synthetic_image_sha256": "75e77b38f7078d577af7cf9aad3cd0ed3b45c3d86c0ed42d0f1bd0a2c53b7a3b"
     },
     "POS-oracle-luminance": {
       "kind": "reference luminance oracle: image metric ceiling only, not authored model geometry",
@@ -190,29 +192,29 @@
       "regions": {
         "PLAT-A": {
           "optical_status": "PASS",
-          "energy_ratio_sigma1": 0.9994030231890253,
-          "energy_ratio_sigma2": 0.9999200598087741,
+          "energy_ratio_sigma1": 0.999006505763011,
+          "energy_ratio_sigma2": 0.999819909993614,
           "high_structure_tile_coverage": 1.0,
           "incremental_flood_fraction": 0.0
         },
         "PLAT-B": {
           "optical_status": "PASS",
-          "energy_ratio_sigma1": 1.0001236273555112,
-          "energy_ratio_sigma2": 1.0002098380962465,
+          "energy_ratio_sigma1": 0.9995112724105444,
+          "energy_ratio_sigma2": 0.9995782746616725,
           "high_structure_tile_coverage": 1.0,
           "incremental_flood_fraction": 0.0
         },
         "PLAT-C": {
           "optical_status": "PASS",
-          "energy_ratio_sigma1": 1.0005350991212139,
-          "energy_ratio_sigma2": 1.0006819546915133,
+          "energy_ratio_sigma1": 1.000401115693724,
+          "energy_ratio_sigma2": 1.0004667793198219,
           "high_structure_tile_coverage": 1.0,
           "incremental_flood_fraction": 0.0
         },
         "PLAT-D": {
-          "optical_status": "PASS",
-          "energy_ratio_sigma1": 0.9998741891910019,
-          "energy_ratio_sigma2": 1.0001016681269115,
+          "optical_status": "GEOMETRY_ONLY",
+          "energy_ratio_sigma1": 1.0009734644564887,
+          "energy_ratio_sigma2": 1.0005097892923052,
           "high_structure_tile_coverage": 1.0,
           "incremental_flood_fraction": 0.0
         }

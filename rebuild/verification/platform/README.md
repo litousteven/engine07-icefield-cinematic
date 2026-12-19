@@ -2,6 +2,8 @@
 
 Date: 2026-12-19. **Status: optical gate is operational and rejects the frozen M09 intermediate draft. Platform geometry has NOT yet been changed; the goal remains active.**
 
+> **v2 visibility correction (2026-12-19).** The v1 ROIs were isolated-object projections: they included pixels hidden in the actual M09 render by arms/M06/etc. A full-scene emission ID pass with all occluders retained now defines first-hit visible masks in `roi/` and `visibility/`. PLAT-D has only 3,784 visible sliver pixels in this single front view and its baseline energy ratio is >1, so **PLAT-D is GEOMETRY_ONLY** (real underside judged by geometry audit/ID evidence), not pretence optical failure. Thresholds unchanged. v2 M09 baseline: A σ1 .503/σ2 .596/coverage 25.6%; B .729/.776/47.8%; C .336/.386/20.0%; D geometry-only. A/B/C still FAIL coverage/ratio; whole gate FAIL. v1 tables below and its controls report are kept only as archived history; `platform-results.json`/`controls-results.json` now hold v2. Under v2, NC-02 flat decals no longer even pass optics, NC-03 remains rejected, oracle remains only optical ceiling. Trial05 under v2 remains rejected: A .774/.881/51.2% with flood .355; B 1.033/1.202/65.2% but flood .75; C .437/.502/32.0% with flood .50; D geometry-only.
+
 ## What is frozen
 
 - `platform-gates.json` (one directory up): v1 optical thresholds plus mandatory grey-input guard and independent evidence requirements.
