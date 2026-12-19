@@ -219,6 +219,30 @@ def add_platform_details(builder, shape):
                f"upper carrier vertical cooling fin {k+1:02d}", theta, 13.39, 0,
                .14, .095, 13.04, 13.52 + (.055 if k % 4 == 0 else 0.0),
                .034, .030, "steel", .95)
+    # Trial26: second-video white clay turret carries broad overlapping
+    # armor petals beneath the dense tooth ring. Add 28 thick sloped
+    # overlapping cast plates from the crown carrier down/out over the
+    # turntable rim, with individual raised centre ribs and fasteners.
+    for k in range(28):
+        theta = TAU * (k + .5) / 28.0
+        pm = "alloy" if k % 4 in (0, 1) else "steel"
+        pin = _at(theta, 13.57, 0.0, 13.135)
+        pout = _at(theta, 14.88, 0.0, 12.555)
+        p("mid_petals", pm).beam(
+            f"mid crown armor petal {k+1:02d}", pin, pout, 2.04, pm,
+            normal=_radial(theta), depth=.155)
+        # Longitudinal centre rib follows the plate slope and stands proud.
+        p("mid_petals_bright", "alloy").beam(
+            f"mid petal center rib {k+1:02d}",
+            _at(theta, 13.58, 0.0, 13.19), _at(theta, 14.79, 0.0, 12.65),
+            .19, "alloy", normal=_radial(theta), depth=.12)
+        # Two rows of clamp studs near the inner third/outer fourth.
+        for rr, zz in ((13.96, 12.985), (14.52, 12.73)):
+            for dt in (-.68, .68):
+                x, y, z = _at(theta, rr, dt, zz)
+                p("mid_petal_bolts", "graphite").cylinder(
+                    f"mid petal clamp stud {k+1:02d}", (x, y, z),
+                    (x, y, z + .085), .076, "graphite", 6)
     for k in range(28):
         theta = TAU * (k + .5) / 28.0
         heavy = k % 4 == 0
@@ -517,6 +541,9 @@ def add_platform_details(builder, shape):
         "upper_ring_warm": ("Platform • crown-seat copper buses", "warm"),
         "upper_ring_bolts": ("Platform • crown-seat drive studs", "alloy"),
         "upper_radiator": ("Platform • crown-seat continuous cooling fin band", "steel"),
+        "mid_petals": ("Platform • overlapping crown armor petals", "tooling"),
+        "mid_petals_bright": ("Platform • crown armor petal raised ribs", "alloy"),
+        "mid_petal_bolts": ("Platform • crown armor petal clamp studs", "graphite"),
         "crown_buttress": ("Platform • gothic crown-seat lean braces", "steel"),
         "crown_buttress_foot": ("Platform • gothic brace foot gussets", "graphite"),
         "crown_buttress_cap": ("Platform • gothic brace apex alloy shoes", "alloy"),
