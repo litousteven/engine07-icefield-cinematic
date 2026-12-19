@@ -51,3 +51,18 @@ python rebuild/platform_metrics.py --label M10.1-sector-draft
 ```
 
 M10.1 must replace the smooth responsibility surfaces with real thickness, ribs, cavities and mechanical assemblies, then supply independent geometry/ID/silhouette/human evidence. Optical improvement alone does not open the gate.
+
+## M10.1 rejected grey trials (work in progress)
+
+`rebuild/platform_detail.py` is the first authored platform candidate. It adds graded cast shoes on two carrier rings, seven bay-roof kits (trunnion housings, dark exchanger beds with alloy fins, service piston saddles/glands, copper bypass lines), and underside keel/tie rods/coffers/hangers. It is wired into `detail_geometry.add_details` for experiment only; the formal Blend and frozen `renders-grey` remain M09 and the candidate has not passed any final gate.
+
+Trial history `iterations/M10.1-trial-grey-01..05.json` records successive material/geometry tuning; trials 01–04 are rejected. Trial 05 is the latest rejected candidate (24-sample grey), with previous rejected darkness/placement versions retained. Selected previews and heatmap: `trials/M10.1-trial-grey-05/`.
+
+| trial05 ROI | σ1 ratio | σ2 ratio | high-tile coverage | incremental flood | optical |
+|---|---:|---:|---:|---:|---|
+| PLAT-A | .677 | .798 | 53.3% | .34 | FAIL |
+| PLAT-B | .529 | .623 | 36.8% | .57 | FAIL |
+| PLAT-C | .405 | .485 | 34.6% | .33 | FAIL |
+| PLAT-D | .371 | .432 | 25.9% | 0% | FAIL |
+
+Upper drive ring raises PLAT-A almost to coverage target; PLAT-B improves but floods quiet reference tiles; C and D remain structurally under-covered (D geometry mostly not visible in its frozen blue ROI). Fast raster check (not native IoU acceptance): top .921936 (up from .920315), front .957125 (up from .951735), oblique .903603 (down .000089 vs .903692, outside the ±.00005 tolerance) — oblique must be corrected. No M10.1 acceptance is claimed; `platform-results.json` and `renders-grey` are restored to frozen M09 FAIL baseline.

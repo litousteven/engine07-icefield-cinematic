@@ -9,6 +9,7 @@ from arm_detail import (arm_bay_kit, arm_boot_kit, arm_deck_kit,
 from crown_detail import add_crown_hierarchy, add_cup_emitter_hardware
 from geometry import deck_height, arm_angle_at, arm_floor, arm_height, arm_stations
 from rim_detail import add_rim_hardware
+from platform_detail import add_platform_details
 from tower_detail import add_tower_base_details
 
 
@@ -413,3 +414,4 @@ def add_details(builder, shape):
     _deck_panels(builder, shape)
     _side_braces(builder, shape)
     add_shoulder_clamps(builder, shape)
+    add_platform_details(builder, shape)

@@ -1,0 +1,466 @@
+"""M10 tower-root platform reconstruction (first authored grey candidate).
+
+Geometry lives between the existing fitted drum and the two neighbouring arm
+roots.  The fitted lathe remains as the inner pressure hull; this module adds
+a real turntable carrier ring, raised machinery on all seven bay roofs and
+hanging service trusses below their near-tower underside.  Everything is
+procedural, triangulable by Builder, and merged by subsystem/material so the
+object budget stays below 5000.
+"""
+
+from math import atan2, cos, degrees, hypot, pi, radians, sin
+
+from geometry import Builder, SPOKES, TAU, deck_height
+from tower_detail import _merge_temporary
+
+
+def _at(angle, radius, tangent, z):
+    return (cos(angle) * radius - sin(angle) * tangent,
+            sin(angle) * radius + cos(angle) * tangent, z)
+
+
+def _radial(theta):
+    return (cos(theta), sin(theta), 0.0)
+
+
+def _outline(hr, ht, cr, ct):
+    return [(-hr + cr, -ht), (hr - cr, -ht), (hr, -ht + ct), (hr, ht - ct),
+            (hr - cr, ht), (-hr + cr, ht), (-hr, ht - ct), (-hr, -ht + ct)]
+
+
+def _block(temp, name, theta, rc, tc, hr, ht, zb, zt, cr, ct,
+           material, top_scale=.93):
+    """Chamfered cast block, flat bottom/top but real prismatic thickness."""
+    hrt, htt = hr * top_scale, ht * top_scale
+    crt, ctt = cr * top_scale, ct * top_scale
+    bottom = [_at(theta, rc + dr, tc + dt, zb)
+              for dr, dt in _outline(hr, ht, cr, ct)]
+    top = [_at(theta, rc + dr, tc + dt, zt)
+           for dr, dt in _outline(hrt, htt, crt, ctt)]
+    temp.loft(name, [bottom, top], material)
+
+
+def _bay_geometry(shape, bay):
+    theta = TAU * (bay + .5) / SPOKES
+    r_in = shape["inner_r"] - 2.0
+    z_in = deck_height(shape["inner_r"], shape) - .12
+    # The same outer-radius rule as geometry.py's "Bay .. inner horseshoe".
+    def outer_at(rel):
+        t = abs(rel) / (pi / SPOKES)
+        return max(shape["inner_r"] + 1.0,
+                   shape["waist"] + shape[f"bay_radius_{bay}"]
+                   + shape["waist_shoulder"] * t * t
+                   + (shape["arm_tip"] * shape["arch_width"] - shape["waist"]) * t ** 7)
+    return theta, r_in, z_in, outer_at
+
+
+def _surface_z(shape, bay, geometry, theta_abs, radius):
+    theta, r_in, z_in, outer_at = geometry
+    rel = atan2(sin(theta_abs - theta), cos(theta_abs - theta))
+    outer = outer_at(rel)
+    t = min(1.0, abs(rel) / (pi / SPOKES))
+    oz = deck_height(outer, shape) - .37 + .26 * (1 - t)
+    if radius >= outer * .981:
+        return oz - .48
+    return z_in + (oz - z_in) * (max(0.0, radius - r_in) / (outer * .981 - r_in))
+
+
+def _underside_z(shape, bay, geometry, theta_abs, radius):
+    theta, r_in, z_in, outer_at = geometry
+    rel = atan2(sin(theta_abs - theta), cos(theta_abs - theta))
+    outer = outer_at(rel)
+    t = min(1.0, abs(rel) / (pi / SPOKES))
+    oz = deck_height(outer, shape) - .37 + .26 * (1 - t)
+    low_inner = z_in - shape["thickness"] * .83
+    low_outer = min(oz - .68, oz - shape["thickness"] * .9
+                    + shape["root_gap"] + shape["arch_rise"] * (1 - t * t))
+    return low_inner + (low_outer - low_inner) * (radius - r_in) / (outer - r_in)
+
+
+def _roof_block(pool, name, shape, bay, geometry, theta, rc, tc, hr, ht, elev,
+                material, cr, ct, top_scale=.93):
+    """Cast housing on a bay roof; bottom is embedded in the fitted roof."""
+    levels = []
+    for dr, dt in _outline(hr, ht, cr, ct):
+        x, y, _ = _at(theta, rc + dr, tc + dt, 0.0)
+        levels.append(_surface_z(shape, bay, geometry, atan2(y, x), hypot(x, y)))
+    # A large value is an absolute cap floor returned by a previous housing;
+    # normal elevations (<= 1) are measured above the local roof maximum.
+    zb = min(levels) - .085
+    zt = elev if elev > 5.0 else max(levels) + elev
+    _block(pool, name, theta, rc, tc, hr, ht, zb, zt, cr, ct, material, top_scale)
+    return zt
+
+
+def _top_slab(pool, name, theta, rc, tc, hr, ht, base, thickness, material,
+              cr, ct, top_scale=.91):
+    _block(pool, name, theta, rc, tc, hr, ht, base - .025, base + thickness,
+           cr, ct, material, top_scale)
+
+
+def add_platform_details(builder, shape):
+    """Build all seven bay platforms in the engine group."""
+    previous_group = builder.group
+    builder.group = "engine"
+    pools = {}
+
+    def p(category, material):
+        key = (category, material)
+        if key not in pools:
+            pools[key] = Builder()
+        return pools[key]
+
+    # ------------------------------------------------------------------
+    # PLAT-A/B carrier: one continuous thick turntable bed, then cast shoes,
+    # wedges, gaskets, retainers and bolts.  It sits over the inner roof and
+    # around the fitted drum; it is a carrier, not another smooth cover.
+    # ------------------------------------------------------------------
+    builder.lathe("Platform • stepped turntable carrier bed", [
+        (13.08, 10.92), (15.36, 10.58), (15.58, 10.72), (15.58, 11.26),
+        (15.38, 11.48), (15.16, 11.67), (13.42, 11.90), (13.26, 12.06),
+        (13.02, 12.06), (12.86, 11.90), (12.86, 11.38)], "recess", segments=140)
+    for k in range(28):
+        theta = TAU * (k + .5) / 28.0
+        rc = 14.27
+        heavy = k % 4 == 0
+        slug = k % 4 == 1
+        dark = k % 4 == 3
+        if heavy:
+            material, hr, ht, top, thick = "recess", .715, 1.35, 12.24, .18
+        elif dark:
+            material, hr, ht, top, thick = "graphite", .655, 1.25, 12.07, .08
+        elif slug:
+            material, hr, ht, top, thick = "alloy", .69, 1.28, 12.15, .15
+        else:
+            material, hr, ht, top, thick = "steel", .675, 1.23, 12.11, .12
+        pool = p("turntable", material)
+        _block(pool, f"turntable shoe {k+1:02d}", theta, rc, 0, hr, ht,
+               11.62, top, hr * .27, ht * .20, material)
+        # Bolted top cap / replaceable hatch with dark gasket seat.
+        capmat = "steel" if material in ("ceramic", "alloy") else "alloy"
+        _top_slab(p(capmat, capmat), f"turntable shoe cap {k+1:02d}", theta,
+                  rc + .04, 0, hr * .66, ht * .61, top, thick, capmat,
+                  hr * .20, ht * .15)
+        capz = top + thick
+        if heavy or dark:
+            # Cel: dark gasket inset bounded by two bright slats.
+            _top_slab(p("graphite_ports", "graphite"), f"turntable dark port {k+1:02d}",
+                      theta, rc + .06, 0, hr * .36, ht * .39, capz, .022,
+                      "graphite", .12, .18)
+            for s in (-.30, 0.0, .30):
+                _top_slab(p("alloy_slats", "alloy"), f"turntable port louvre {k+1:02d}",
+                          theta, rc + .06 + s, 0, .034, ht * .34, capz + .020,
+                          .050, "alloy", .012, .05)
+        else:
+            # Alloy sliding lock / pull bar on service shoe.
+            _top_slab(p("alloy_bars", "alloy"), f"turntable lock bar {k+1:02d}",
+                      theta, rc + .05, 0, .11, ht * .38, capz, .070,
+                      "alloy", .035, .13)
+        for dr in (-.21, .21):
+            for dt in (-ht * .66, ht * .66):
+                x, y, z = _at(theta, rc + dr, dt, capz - .015)
+                q = (x, y, z + .095)
+                p("alloy_bolts", "alloy").cylinder(
+                    f"turntable shoe stud {k+1:02d}", (x, y, z), q, .075, "alloy", 6)
+    # Stepped retaining flange under the shoes, kept inside the fitted drum
+    # radius at its lower support.
+    p("turntable_underflange", "steel").lathe(
+        "turntable lower retaining flange",
+        [(13.46, 10.44), (15.14, 10.27), (15.24, 10.35), (15.14, 10.60),
+         (13.45, 10.78)], "steel", segments=140)
+    # Upper crown-seat drive/gimbal ring fills the previously smooth upper
+    # shoulder band visible in PLAT-A.  Dark carrier + 28 real toothed shoes.
+    builder.lathe("Platform • crown-seat upper drive carrier", [
+        (12.02, 12.84), (13.08, 12.73), (13.30, 12.88), (13.30, 13.30),
+        (13.12, 13.54), (12.12, 13.82), (11.88, 13.74), (11.85, 13.15),
+    ], "recess", segments=140)
+    for k in range(28):
+        theta = TAU * (k + .5) / 28.0
+        heavy = k % 4 == 0
+        if heavy:
+            material, top, hr, ht = "steel", 13.79, .62, 1.34
+        elif k % 4 == 1:
+            material, top, hr, ht = "alloy", 13.69, .54, 1.16
+        elif k % 4 == 2:
+            material, top, hr, ht = "graphite", 13.66, .51, 1.21
+        else:
+            material, top, hr, ht = "steel", 13.71, .53, 1.10
+        pool = p("upper_ring", material)
+        _block(pool, f"upper ring drive shoe {k+1:02d}", theta, 12.63, 0,
+               hr, ht, 13.49, top, hr * .25, ht * .20, material)
+        if heavy or k % 4 == 2:
+            # Vertical cooling/bolt cassettes seated on each heavy shoe.
+            for dr in (-.26, 0.0, .26):
+                _block(p("upper_ring_bright", "alloy"), f"upper ring bright key {k+1:02d}",
+                       theta, 12.63 + dr, 0, .055, ht * .56, top - .025, top + .09,
+                       .022, .16, "alloy")
+            _block(p("upper_ring_dark", "recess"), f"upper ring socket {k+1:02d}",
+                   theta, 12.63 + .03, 0, .31, ht * .41, top + .012, top + .065,
+                   .10, .20, "recess")
+        else:
+            _block(p("upper_ring_warm", "warm"), f"upper ring copper bus {k+1:02d}",
+                   theta, 12.63 + .02, 0, .11, ht * .44, top - .02, top + .07,
+                   .05, .20, "warm")
+        for dt in (-ht * .61, ht * .61):
+            x, y, z = _at(theta, 12.63, dt, top - .025)
+            p("upper_ring_bolts", "alloy").cylinder(
+                f"upper ring drive stud {k+1:02d}", (x, y, z), (x, y, z + .10),
+                .078, "alloy", 6)
+
+    # ------------------------------------------------------------------
+    # PLAT-C: all seven inter-arm roofs, each with seven real housings,
+    # layered caps, vent cassettes, actuators and copper hardline runs.
+    # ------------------------------------------------------------------
+    roof_meta = {}
+    for bay in range(SPOKES):
+        g = _bay_geometry(shape, bay)
+        theta = g[0]
+        meta = {}
+        # Inner main trunnion block, flanked by two heavier service pods.
+        z = _roof_block(p("roof_armour", "recess"), f"bay {bay+1} inner trunnion",
+                        shape, bay, g, theta, 16.48, 0, .96, 1.52, .72,
+                        "recess", .27, .36)
+        z = _roof_block(p("roof_armour", "alloy"), f"bay {bay+1} trunnion crown",
+                        shape, bay, g, theta, 16.48, 0, .67, 1.08, z + .15,
+                        "alloy", .20, .25)
+        meta["inner_crown"] = z
+        _roof_block(p("roof_armour", "graphite"), f"bay {bay+1} trunnion slot",
+                    shape, bay, g, theta, 16.53, 0, .29, .67, z + .09,
+                    "graphite", .09, .16)
+        for s in (-.40, 0.0, .40):
+            _roof_block(p("roof_light", "alloy"), f"bay {bay+1} trunnion fin",
+                        shape, bay, g, theta, 16.53 + s, 0, .050, .58, z + .095,
+                        "alloy", .017, .09)
+        for sign, rel in ((-1, -9.35), (1, 9.35)):
+            th = theta + radians(rel)
+            zf = _roof_block(p("roof_armour", "graphite"), f"bay {bay+1} inner service pod {sign:+d}",
+                             shape, bay, g, th, 16.66, 0, .84, 1.03, .53,
+                             "graphite", .23, .25)
+            meta[f"inner_{sign}"] = zf
+            _roof_block(p("roof_controls", "alloy"), f"bay {bay+1} inner pod lid {sign:+d}",
+                        shape, bay, g, th, 16.67, 0, .49, .68, zf + .105,
+                        "alloy", .16, .17)
+            # Hex service cap and loop/eye on the pod cap.
+            for dr, dt in ((-.26, -.40), (.26, .40)):
+                x, y, zz = _at(th, 16.68 + dr, dt, zf + .105)
+                p("roof_bolts", "alloy").cylinder(
+                    f"bay {bay+1} pod crown bolt {sign:+d}", (x, y, zz), (x, y, zz + .095),
+                    .076, "alloy", 6)
+        # Mid-ring central turbine / heat exchanger housing.
+        midmat = "recess"
+        zm = _roof_block(p("roof_armour", midmat), f"bay {bay+1} main exchanger",
+                         shape, bay, g, theta, 19.05, 0, 1.13, 2.04, .83,
+                         midmat, .31, .43)
+        meta["mid_top"] = zm
+        zc = _roof_block(p("roof_recess", "recess"), f"bay {bay+1} exchanger vent bed",
+                         shape, bay, g, theta, 19.06, 0, .70, 1.42, zm + .11,
+                         "recess", .19, .30)
+        # Raised bright louvre bars across dark vent bed; true extrusion.
+        for s in (-.54, -.27, 0.0, .27, .54):
+            _roof_block(p("roof_slats", "alloy"), f"bay {bay+1} exchanger louvre",
+                        shape, bay, g, theta, 19.07 + s, 0, .054, 1.25, zc + .065,
+                        "alloy", .023, .20)
+        for dr in (-.84, .84):
+            for dt in (-1.55, 1.55):
+                x, y, zz = _at(theta, 19.05 + dr, dt, zm - .025)
+                p("roof_bolts", "alloy").cylinder(
+                    f"bay {bay+1} exchanger clamp", (x, y, zz), (x, y, zz + .11),
+                    .10, "alloy", 6)
+        # Two flanking horizontal-piston service units with end glands.
+        for sign, rel in ((-1, -11.15), (1, 11.15)):
+            th = theta + radians(rel)
+            zf = _roof_block(p("roof_armour", "steel"), f"bay {bay+1} actuator saddle {sign:+d}",
+                             shape, bay, g, th, 19.12, 0, .88, 1.50, .36,
+                             "steel", .22, .27)
+            meta[f"mid_{sign}"] = zf
+            # Cylinder along tangent. Endpoints are above the sloping saddle.
+            zc0 = zf + .43
+            p0 = _at(th, 19.12, -1.38, zc0 - .11)
+            q0 = _at(th, 19.12, 1.38, zc0 + .11)
+            p("roof_cylinders", "graphite").cylinder(
+                f"bay {bay+1} service piston {sign:+d}", p0, q0, .265, "graphite", 14)
+            for dt, label in ((-1.45, "outer"), (1.45, "inner")):
+                center_t = dt * .93
+                center_z = zc0 + center_t * .0797
+                a = _at(th, 19.12, center_t - .095, center_z - .0076)
+                b = _at(th, 19.12, center_t + .095, center_z + .0076)
+                p("roof_glands", "alloy").cylinder(
+                    f"bay {bay+1} piston gland {label} {sign:+d}", a, b, .31, "alloy", 14)
+            # copper bypass line looping from piston end to next exchanger.
+            path = [_at(th, 18.05, sign * .58, _surface_z(shape, bay, g, th, 18.05) + .27),
+                    _at(theta + radians(rel * .7), 18.22, sign * .62, zc0 + .14),
+                    _at(theta + radians(rel * .35), 18.48, sign * .34, zm + .34),
+                    _at(theta, 18.72, sign * .18, zm + .37)]
+            for j in range(len(path) - 1):
+                p("roof_copper", "warm").cylinder(
+                    f"bay {bay+1} copper bypass {sign:+d} {j}", path[j], path[j+1],
+                    .105 if j == 0 else .092, "warm", 8)
+            for point in (path[0], path[-1]):
+                p("roof_glands", "alloy").cylinder(
+                    f"bay {bay+1} bypass union {sign:+d}", point,
+                    (point[0], point[1], point[2] + .075), .155, "alloy", 10)
+        # Outer lip compressor/intake shoes. These sit just inside the roof
+        # edge, strengthening the front rim instead of floating past it.
+        zo = _roof_block(p("roof_armour", "recess"), f"bay {bay+1} rim compressor",
+                         shape, bay, g, theta, 21.02, 0, .78, 1.61, .62,
+                         "recess", .24, .33)
+        meta["outer_top"] = zo
+        zcap = _roof_block(p("roof_armour", "alloy"), f"bay {bay+1} compressor alloy cap",
+                           shape, bay, g, theta, 21.03, .03, .50, 1.13, zo + .11,
+                           "alloy", .15, .24)
+        _roof_block(p("roof_dark", "graphite"), f"bay {bay+1} compressor intake slot",
+                    shape, bay, g, theta, 21.02, 0, .17, .57, zcap + .055,
+                    "graphite", .060, .12)
+        for sign, rel in ((-1, -8.0), (1, 8.0)):
+            th = theta + radians(rel)
+            zf = _roof_block(p("roof_armour", "steel"), f"bay {bay+1} outer shoulder block {sign:+d}",
+                             shape, bay, g, th, 21.00, 0, .72, 1.06, .34,
+                             "steel", .20, .23)
+            _roof_block(p("roof_controls", "alloy"), f"bay {bay+1} outer shoulder gel {sign:+d}",
+                        shape, bay, g, th, 21.00, 0, .40, .67, zf + .095,
+                        "alloy", .12, .15)
+        roof_meta[bay] = meta
+
+    # ------------------------------------------------------------------
+    # PLAT-D: hanging underside structure in the near-tower bays.  A sloped
+    # main keel actually follows the fitted underside; transverse frames,
+    # bolted sole plates, actuator rods and copper return lines hang from it.
+    # ------------------------------------------------------------------
+    for bay in range(SPOKES):
+        g = _bay_geometry(shape, bay)
+        theta = g[0]
+        r0, r1 = 14.15, 20.65
+        p0 = _at(theta, r0, 0, _underside_z(shape, bay, g, theta, r0) - .30)
+        p1 = _at(theta, r1, 0, _underside_z(shape, bay, g, theta, r1) - .30)
+        p("under_girders", "steel").beam(
+            f"bay {bay+1} sloped underside main keel", p0, p1, 1.05,
+            "steel", normal=_radial(theta), depth=.54)
+        # Three transverse ribs span beneath the bay roof.
+        for r, half in ((15.25, 1.22), (17.25, 1.66), (19.25, 1.88)):
+            za = _underside_z(shape, bay, g, theta, r) - .42
+            a = _at(theta, r, -half, za)
+            b = _at(theta, r, half, za)
+            p("under_ribs", "steel").beam(f"bay {bay+1} underside cross rib {r}",
+                                         a, b, .32, "steel", depth=.32)
+            for s, mat in ((-half * .72, "alloy"), (half * .72, "alloy")):
+                x, y, z = _at(theta, r, s, za)
+                p("under_rib_bolts", mat).cylinder(
+                    f"bay {bay+1} cross-rib boss", (x, y, z - .10), (x, y, z + .10),
+                    .16, mat, 8)
+        # Three armoured sole plates on the underside of the main keel.
+        for r in (15.55, 17.40, 19.35):
+            x, y, z = _at(theta, r, 0, _underside_z(shape, bay, g, theta, r) - .615)
+            _block(p("under_plates", "alloy"), f"bay {bay+1} underside sole shoe {r}",
+                   theta, r, 0, .53, .78, z - .13, z + .105, .16, .20, "alloy")
+            for s in (-.42, .42):
+                xb, yb, zb = _at(theta, r, s, z + .09)
+                p("under_bolts", "steel").cylinder(
+                    f"bay {bay+1} sole hex", (xb, yb, zb), (xb, yb, zb + .085),
+                    .08, "steel", 6)
+        # Twin cylindrical tie rods below the two flanks, plus copper return.
+        for sign, rel in ((-1, -5.55), (1, 5.55)):
+            th = theta + radians(rel)
+            pths = []
+            for rr in (14.72, 16.4, 18.1, 19.9):
+                pths.append(_at(th, rr, 0, _underside_z(shape, bay, g, th, rr) - .47))
+            for j in range(len(pths) - 1):
+                p("under_tie_rods", "graphite").cylinder(
+                    f"bay {bay+1} underside tie rod {sign:+d} {j}",
+                    pths[j], pths[j+1], .155, "graphite", 10)
+            for j in (0, 2):
+                pt = pths[j]
+                p("under_glands", "alloy").cylinder(
+                    f"bay {bay+1} tie rod gland {sign:+d} {j}", pt,
+                    (pt[0], pt[1], pt[2] + .105), .215, "alloy", 10)
+            # A second, smaller copper return just inboard of the tie rod.
+            th2 = theta + radians(rel * .56)
+            cp = [_at(th2, rr, 0, _underside_z(shape, bay, g, th2, rr) - .35)
+                  for rr in (14.55, 17.0, 19.8)]
+            for j in range(len(cp) - 1):
+                p("under_copper", "warm").cylinder(
+                    f"bay {bay+1} underside copper return {sign:+d} {j}",
+                    cp[j], cp[j+1], .105, "warm", 10)
+            for j in (0, 2):
+                pt = cp[j]
+                p("under_glands", "alloy").cylinder(
+                    f"bay {bay+1} copper compression union {sign:+d} {j}", pt,
+                    (pt[0], pt[1], pt[2] - .075), .165, "alloy", 10)
+        # Vertical drop hangers under the keel: visible mechanical teeth.
+        for r, drop in ((15.1, .58), (16.9, .45), (18.6, .52), (20.15, .38)):
+            x, y, z = _at(theta, r, 0, _underside_z(shape, bay, g, theta, r) - .52)
+            _block(p("under_hangers", "graphite"), f"bay {bay+1} drop hanger {r}",
+                   theta, r, 0, .24, .32, z - drop, z + .03, .08, .08, "graphite", .96)
+            # Alloy clevis pin through the lower hanger.
+            p("under_pins", "alloy").cylinder(
+                f"bay {bay+1} hanger clevis pin {r}",
+                _at(theta, r, -.42, z - drop * .58),
+                _at(theta, r, .42, z - drop * .58), .085, "alloy", 10)
+        # Suspended coffer plates cover the fitted underside near the root:
+        # alternating dark pockets and bright armored ribs are real slabs.
+        for ir, r in enumerate((15.75, 17.70, 19.55)):
+            for ia, rel in enumerate((-4.1, 0.0, 4.1)):
+                th = theta + radians(rel)
+                levels = []
+                for dr, dt in _outline(.70, .59, .17, .16):
+                    x, y, _ = _at(th, r + dr, dt, 0.0)
+                    levels.append(_underside_z(shape, bay, g, atan2(y, x), hypot(x, y)))
+                topz = max(levels) + .052
+                depth = (.24, .29, .25)[ir]
+                if (ir + ia) % 3 == 0:
+                    mat = "steel"
+                elif (ir + ia) % 3 == 1:
+                    mat = "recess"
+                else:
+                    mat = "graphite"
+                _block(p("under_coffers", mat), f"bay {bay+1} underside coffer {ir}-{ia}",
+                       th, r, 0, .70, .59, topz - depth, topz, .17, .16, mat, .94)
+                if (ir + ia) % 3 == 0:
+                    _block(p("under_coffer_caps", "alloy"),
+                           f"bay {bay+1} underside coffer key {ir}-{ia}",
+                           th, r, 0, .43, .35, topz - depth - .064,
+                           topz - depth + .005, .11, .10, "alloy", .95)
+
+    labels = {
+        "turntable": ("Platform • turntable graded cast shoes", "tooling"),
+        "turntable_underflange": ("Platform • turntable retaining flange", "steel"),
+        "alloy": ("Platform • turntable alloy crown caps", "alloy"),
+        "steel": ("Platform • turntable steel crown caps", "steel"),
+        "upper_ring": ("Platform • crown-seat drive shoes", "tooling"),
+        "upper_ring_bright": ("Platform • crown-seat alloy keys", "alloy"),
+        "upper_ring_dark": ("Platform • crown-seat recessed sockets", "recess"),
+        "upper_ring_warm": ("Platform • crown-seat copper buses", "warm"),
+        "upper_ring_bolts": ("Platform • crown-seat drive studs", "alloy"),
+        "alloy_bolts": ("Platform • turntable alloy hex studs", "alloy"),
+        "alloy_slats": ("Platform • turntable port alloy slats", "alloy"),
+        "alloy_bars": ("Platform • turntable sliding lock bars", "alloy"),
+        "graphite_ports": ("Platform • turntable dark port inserts", "graphite"),
+        "roof_armour": ("Platform • bay roof armour housings", "tooling"),
+        "roof_controls": ("Platform • bay roof alloy crown covers", "alloy"),
+        "roof_dark": ("Platform • bay roof nestled graphite vent beds", "graphite"),
+        "roof_recess": ("Platform • bay roof deep recessed exchanger beds", "recess"),
+        "roof_slats": ("Platform • bay roof exchanger louvre fins", "alloy"),
+        "roof_bolts": ("Platform • bay roof hex clamp batches", "alloy"),
+        "roof_cylinders": ("Platform • bay roof service piston bodies", "graphite"),
+        "roof_glands": ("Platform • bay roof glands and unions", "alloy"),
+        "roof_copper": ("Platform • bay roof copper bypass runs", "warm"),
+        "roof_light": ("Platform • bay roof trunnion pin fins", "alloy"),
+        "under_girders": ("Platform • underside sloped keel girders", "steel"),
+        "under_ribs": ("Platform • underside transverse ribs", "steel"),
+        "under_rib_bolts": ("Platform • underside cross-rib bosses", "alloy"),
+        "under_plates": ("Platform • underside alloy sole shoes", "alloy"),
+        "under_bolts": ("Platform • underside sole hex caps", "steel"),
+        "under_tie_rods": ("Platform • underside graphite tie rods", "graphite"),
+        "under_glands": ("Platform • underside rod glands and unions", "alloy"),
+        "under_copper": ("Platform • underside copper return lines", "warm"),
+        "under_hangers": ("Platform • underside drop hangers", "graphite"),
+        "under_pins": ("Platform • underside clevis pins", "alloy"),
+        "under_coffers": ("Platform • underside coffer plates", "tooling"),
+        "under_coffer_caps": ("Platform • underside coffer alloy keys", "alloy"),
+    }
+    for (category, material), temp in sorted(pools.items()):
+        base_name, palette = labels[category]
+        final_mat = material if category == "turntable" and material in (
+            "alloy", "steel", "ceramic", "graphite") else palette if palette != "tooling" else material
+        name = base_name if category != "turntable" else f"Platform • turntable {material} shoes"
+        _merge_temporary(temp, builder, name, final_mat)
+    builder.group = previous_group
