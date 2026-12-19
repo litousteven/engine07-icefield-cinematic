@@ -1,57 +1,57 @@
 {
   "metric": "binary silhouette IoU at alpha > 127",
-  "label": "detail-M05-icefield-basins",
+  "label": "detail-M06-cooling-hoods",
   "views": {
     "top-machine": {
       "reference_pixels": 490190,
-      "rendered_pixels": 466806,
-      "intersection": 457683,
+      "rendered_pixels": 467419,
+      "intersection": 458296,
       "union": 499313,
-      "iou": 0.9166254433591755,
-      "dice": 0.9564992957128348,
-      "precision": 0.9804565494016786,
-      "recall": 0.9336848976927314,
-      "area_error": -0.04770395152899896,
+      "iou": 0.917853130200896,
+      "dice": 0.9571672780853145,
+      "precision": 0.9804821798001365,
+      "recall": 0.9349354331993717,
+      "area_error": -0.046453416022358675,
       "passed_iou_90": true,
       "dimensions": [
         1085,
         1080
       ],
-      "delta_vs_upstream": 0.00896844335917546
+      "delta_vs_upstream": 0.010196130200895936
     },
     "oblique-machine": {
       "reference_pixels": 129230,
-      "rendered_pixels": 137152,
-      "intersection": 126538,
+      "rendered_pixels": 137157,
+      "intersection": 126543,
       "union": 139844,
-      "iou": 0.9048511198192272,
-      "dice": 0.950049177496978,
-      "precision": 0.922611409239384,
-      "recall": 0.9791689236245453,
-      "area_error": 0.061301555366400994,
+      "iou": 0.9048868739452532,
+      "dice": 0.9500688847428741,
+      "precision": 0.9226142304074892,
+      "recall": 0.9792076143310376,
+      "area_error": 0.06134024607289329,
       "passed_iou_90": true,
       "dimensions": [
         720,
         416
       ],
-      "delta_vs_upstream": -0.00021988018077279126
+      "delta_vs_upstream": -0.00018412605474671384
     },
     "front-machine": {
       "reference_pixels": 1123711,
-      "rendered_pixels": 1105521,
-      "intersection": 1086465,
+      "rendered_pixels": 1106258,
+      "intersection": 1087202,
       "union": 1142767,
-      "iou": 0.9507318639757711,
-      "dice": 0.9747437682574088,
-      "precision": 0.9827628783171012,
-      "recall": 0.9668544670293341,
-      "area_error": -0.016187436093443953,
+      "iou": 0.951376789844299,
+      "dice": 0.9750826132560587,
+      "precision": 0.9827743618577222,
+      "recall": 0.967510329613219,
+      "area_error": -0.015531573509558952,
       "passed_iou_90": true,
       "dimensions": [
         1833,
         1146
       ],
-      "delta_vs_upstream": 0.002544863975771139
+      "delta_vs_upstream": 0.0031897898442989625
     },
     "top-outline": {
       "reference_pixels": 804290,
@@ -89,23 +89,23 @@
     }
   },
   "aggregate": {
-    "mean_machine_iou": 0.924069475718058,
-    "min_machine_iou": 0.9048511198192272,
+    "mean_machine_iou": 0.9247055979968161,
+    "min_machine_iou": 0.9048868739452532,
     "mean_outline_iou": 0.9854173989041426,
     "all_machine_at_least_90": true,
     "upstream_mean_machine_iou": 0.9203049999999999,
-    "mean_machine_delta_vs_upstream": 0.003764475718058047
+    "mean_machine_delta_vs_upstream": 0.004400597996816136
   },
   "front_reference_diagnostic": {
     "available": true,
     "source_sha256": "94e3a51eba1d1b2e38c97b45ec17001060b34e205ac1aa2feb8c6d8102690232",
-    "overlap_pixels": 1083625,
-    "luminance_pearson_raw": 0.3018916657195429,
-    "luminance_pearson_blur2": 0.3490616218783966,
-    "luminance_pearson_blur8": 0.455628768776982,
-    "gradient_cosine_sigma1": 0.32011494040489197,
-    "mean_luminance_reference": 104.01642608642578,
-    "mean_luminance_model": 166.41497802734375,
+    "overlap_pixels": 1084301,
+    "luminance_pearson_raw": 0.3019319281476712,
+    "luminance_pearson_blur2": 0.3500330036386048,
+    "luminance_pearson_blur8": 0.4596078597597852,
+    "gradient_cosine_sigma1": 0.3217843174934387,
+    "mean_luminance_reference": 103.99655151367188,
+    "mean_luminance_model": 166.2154541015625,
     "note": "diagnostic only; lighting/material make this non-equivalent to geometry accuracy"
   }
 }

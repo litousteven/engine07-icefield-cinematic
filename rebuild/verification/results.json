@@ -13,10 +13,10 @@
         1080
       ],
       "reference_pixels": 490190,
-      "rendered_pixels": 466806,
-      "intersection": 457683,
+      "rendered_pixels": 467419,
+      "intersection": 458296,
       "union": 499313,
-      "iou": 0.9166254433591755,
+      "iou": 0.917853130200896,
       "passed": true
     },
     "oblique-machine": {
@@ -29,10 +29,10 @@
         416
       ],
       "reference_pixels": 129230,
-      "rendered_pixels": 137152,
-      "intersection": 126538,
+      "rendered_pixels": 137157,
+      "intersection": 126543,
       "union": 139844,
-      "iou": 0.9048511198192272,
+      "iou": 0.9048868739452532,
       "passed": true
     },
     "front-machine": {
@@ -44,10 +44,10 @@
         1146
       ],
       "reference_pixels": 1123711,
-      "rendered_pixels": 1105521,
-      "intersection": 1086465,
+      "rendered_pixels": 1106258,
+      "intersection": 1087202,
       "union": 1142767,
-      "iou": 0.9507318639757711,
+      "iou": 0.951376789844299,
       "passed": true
     },
     "top-outline": {

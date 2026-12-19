@@ -7,6 +7,7 @@ import numpy as np
 from arm_detail import (arm_bay_kit, arm_boot_kit, arm_deck_kit,
                         arm_root_kit, arm_ventral_kit)
 from geometry import deck_height, arm_angle_at, arm_floor, arm_height, arm_stations
+from tower_detail import add_tower_base_details
 
 
 def _at(angle, radial, tangent, height):
@@ -408,6 +409,7 @@ def add_details(builder, shape):
     _crown_panels(builder, shape)
     _cup_vanes(builder, shape)
     _rim_slats(builder, shape)
+    add_tower_base_details(builder, shape)
     arm_deck_kit(builder, shape)
     arm_bay_kit(builder, shape)
     arm_root_kit(builder, shape)
