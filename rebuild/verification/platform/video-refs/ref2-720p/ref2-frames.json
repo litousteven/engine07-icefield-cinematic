@@ -1,0 +1,119 @@
+{
+  "source": "direct MP4 URL supplied by user in conversation; switched unreachable mirror host cosov to mirrorcos to fetch identical signed path",
+  "stream": "24,687,573 bytes, H.264 MP4 1280x720,30fps,162.27s; public quality192 in filename =720p",
+  "decoded": "Blender5.3.1 VSE sampled every150frames=5s frame1..4868 (34 JPEG frames in local scratch)",
+  "archive": "3 contact sheets and 12 selected native scratch frames q92, renamed REF2-f; raw MP4 not committed",
+  "provenance": {
+    "source": "user-provided Bilibili direct mp4 URL; filename suggests quality192; switched mirror host cosov to mirrorcos to download",
+    "bytes": 24687573,
+    "sha256": "da9162adfbde4825ecc285e17075a32a8b64ce8b4d3bff2702c7ba3b49b365d4",
+    "raw_video_committed": false
+  },
+  "files": {
+    "REF2-f00151.jpg": {
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "68e1a2b17ae1eb8c793a0fb15da1a44791e5dfebf94aaa3606153998daa1cb3b"
+    },
+    "REF2-f00301.jpg": {
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "74993d62497a6d258d6011bc750d7b3d3d5db30ca2aca4f8b53c738d47ce789c"
+    },
+    "REF2-f00451.jpg": {
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "471c62e49e9dece3c169055f01fcc52c955c851fbb64af0a92b227f9942efecf"
+    },
+    "REF2-f00601.jpg": {
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "cc9245f6f4ff0f2db70894b082fe6896fba17153b8aad4dee5492d6a06740db5"
+    },
+    "REF2-f01051.jpg": {
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "307bdbf8b638248ccf408ff63868be1254cf950f919832b3b80ec313fa2b2060"
+    },
+    "REF2-f01201.jpg": {
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "77981bcb9115313d6e13708255160b1baa2a2580c4fd0dd1bc8732e8508d85d8"
+    },
+    "REF2-f01351.jpg": {
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "39d86fe6b673a675c2fdcaeb7c3de01b19184d7bbd4423b6ff9256525b440871"
+    },
+    "REF2-f02251.jpg": {
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "d7c96d31eb61ce502ffba3610be88b61b85b232b5063b1e7f9980d24e712432b"
+    },
+    "REF2-f02401.jpg": {
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "4510bccabc097cbaeda2d74f9921fd91ea4b9cc891b7dd1340f66023b4e0d068"
+    },
+    "REF2-f02551.jpg": {
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "4770a53f4350fac2a17a67be82e79c8b0f07ef5c2f12d84caf50686b30f92214"
+    },
+    "REF2-f02701.jpg": {
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "f1fb4e7e1c4a66211a88ee549ae1ef3ea9e97ac205a190414c00ede9d466315a"
+    },
+    "REF2-f03001.jpg": {
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "b65ebb9151c20aaae3078e8cb12ecfd4d54bb109ab69f41a316851b1dc5844d4"
+    },
+    "REF2-sheet-1.jpg": {
+      "size": [
+        1920,
+        810
+      ],
+      "sha256": "b969466c645c8752b9701d131cc7f1cea7e4d0a74c143450f7fc42d34121fa51"
+    },
+    "REF2-sheet-2.jpg": {
+      "size": [
+        1920,
+        810
+      ],
+      "sha256": "0dca900921f05f0b84be6ebe0f91e1a75cb92883fe74bb22a61051415a4e1714"
+    },
+    "REF2-sheet-3.jpg": {
+      "size": [
+        1920,
+        810
+      ],
+      "sha256": "125040178e356f0587ab382dce1a657b3466a62ca1bf18165763564ca12850b8"
+    }
+  }
+}
