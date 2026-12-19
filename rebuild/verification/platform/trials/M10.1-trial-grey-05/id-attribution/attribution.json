@@ -1,0 +1,44 @@
+﻿{
+    "label":  "M10.1-trial-grey-05-v2-attribution",
+    "method":  "full-scene first-hit emission ID renders on trial geometry; sum visible group pixels inside each flagged 32px tile of frozen v2 report",
+    "findings":  {
+                     "PLAT-B":  {
+                                    "conclusion":  "lower turntable ring is both main flood source and sole coverage of weak high-ref tiles; need angularly selective detail not global lightening",
+                                    "weak_group_overlap":  {
+                                                               "underside":  0,
+                                                               "upper_ring":  0,
+                                                               "roof":  86,
+                                                               "lower_ring":  7030
+                                                           },
+                                    "flood_group_pixel_overlap":  {
+                                                                      "underside":  0,
+                                                                      "upper_ring":  267,
+                                                                      "roof":  1194,
+                                                                      "lower_ring":  3431
+                                                                  },
+                                    "flood_tiles":  6
+                                },
+                     "PLAT-A":  {
+                                    "conclusion":  "all flagged A edges arise from upper crown-seat drive ring; 21 weak high-ref tiles also covered by upper ring; upper carrier recess needed for coverage",
+                                    "flood_group_pixel_overlap":  {
+                                                                      "underside":  0,
+                                                                      "upper_ring":  6344,
+                                                                      "roof":  0,
+                                                                      "lower_ring":  0
+                                                                  },
+                                    "flood_tiles":  11
+                                },
+                     "PLAT-C":  {
+                                    "conclusion":  "two roof-covered tiles at far right x1728/1792 are quiet in reference; most weak left/centre tiles are roof-covered so add selectively there",
+                                    "weak_group_pixel_overlap_partial":  {
+                                                                             "underside":  355,
+                                                                             "roof":  29822
+                                                                         },
+                                    "flood_group_pixel_overlap":  {
+                                                                      "roof":  2048
+                                                                  },
+                                    "flood_tiles":  2
+                                }
+                 },
+    "next":  "project individual k ring shoes/sector kits to screen to choose selective omissions/additions; no global material sweep"
+}
