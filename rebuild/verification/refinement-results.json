@@ -1,6 +1,6 @@
 {
   "metric": "binary silhouette IoU at alpha > 127",
-  "label": "detail-M04-boot-anchor",
+  "label": "detail-M05-icefield-basins",
   "views": {
     "top-machine": {
       "reference_pixels": 490190,

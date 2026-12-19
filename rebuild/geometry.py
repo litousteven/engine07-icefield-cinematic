@@ -29,6 +29,7 @@ class Part:
     faces: list
     material: str
     group: str
+    smooth: bool = False
 
 
 class Builder:
@@ -36,8 +37,8 @@ class Builder:
         self.parts = []
         self.group = "engine"
 
-    def mesh(self, name, vertices, faces, material="steel"):
-        self.parts.append(Part(name, list(vertices), list(faces), material, self.group))
+    def mesh(self, name, vertices, faces, material="steel", smooth=False):
+        self.parts.append(Part(name, list(vertices), list(faces), material, self.group, smooth))
 
     def loft(self, name, loops, material="steel", cap=True):
         width = len(loops[0])
@@ -231,4 +232,6 @@ def build(shape=None, details=False):
     if details:
         from detail_geometry import add_details
         add_details(b,s)
+        from icefield_detail import add_icefield_details
+        add_icefield_details(b,s)
     return b

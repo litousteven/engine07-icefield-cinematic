@@ -42,6 +42,10 @@ MATERIALS = {
     "foundation": ((0.25, 0.26, 0.27), 0.76, 0.08),
     "warm": ((0.42, 0.15, 0.042), 0.47, 0.14),
     "ceramic": ((0.64, 0.66, 0.67), 0.46, 0.15),
+    # Packed snow and exposed blue-grey ice ridges for the seven snow bays.
+    "snow": ((0.47, 0.52, 0.56), 0.82, 0.00),
+    "snow_packed": ((0.265, 0.315, 0.36), 0.78, 0.00),
+    "ice_ridge": ((0.075, 0.105, 0.135), 0.66, 0.00),
 }
 
 
@@ -82,6 +86,9 @@ def create_model(shape, details):
         bmesh.ops.recalc_face_normals(edit_mesh, faces=list(edit_mesh.faces))
         edit_mesh.to_mesh(mesh)
         edit_mesh.free()
+        if part.smooth:
+            mesh.polygons.foreach_set("use_smooth", [1] * len(mesh.polygons))
+            mesh.update()
         if part.material not in materials:
             materials[part.material] = surface_material(part.material)
         mesh.materials.append(materials[part.material])
