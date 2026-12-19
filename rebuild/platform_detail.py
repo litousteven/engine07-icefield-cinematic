@@ -257,7 +257,7 @@ def add_platform_details(builder, shape):
     # ------------------------------------------------------------------
     roof_meta = {}
     for bay in range(SPOKES):
-        if True:  # trial16: compare no roof kits as base, add crown braces and C structure
+        if False:
             # Trial12 diagnostic: the front-centre bay-0 roof delivers pixels
             # into several remaining PLAT-B quiet tiles; omit its kit briefly
             # to measure coverage/flood contribution before a finer redesign.
@@ -369,6 +369,34 @@ def add_platform_details(builder, shape):
             _roof_block(p("roof_controls", "alloy"), f"bay {bay+1} outer shoulder gel {sign:+d}",
                         shape, bay, g, th, 21.00, 0, .40, .67, zf + .095,
                         "alloy", .12, .15)
+        # Trial21 outer-wing terraces: the 720p white model shows the stepped
+        # platform continuing all the way into the arm flanks, not stopping at
+        # the inner ring.  Five paired radial ribs per bay follow the fitted
+        # roof boundary toward both arms, each a real layered steel/graphite
+        # block with an alloy arrestor cover.
+        outer_at = g[3]
+        for sign in (-1, 1):
+            for q, frac in enumerate((.55, .67, .78, .88, .96)):
+                rel = sign * frac * pi / SPOKES
+                th = theta + rel
+                r_edge = outer_at(rel) * .981
+                rc = r_edge - .68
+                if rc < 21.65:
+                    continue
+                wt = .66 if q < 4 else .56
+                zf = _roof_block(p("roof_armour", "steel"),
+                                 f"bay {bay+1} outer flank terrace {sign:+d} {q}",
+                                 shape, bay, g, th, rc, 0, .55, wt, .42 + .04 * (q % 2),
+                                 "steel", .16, .16)
+                zc = _roof_block(p("roof_controls", "alloy"),
+                                 f"bay {bay+1} flank terrace arrestor {sign:+d} {q}",
+                                 shape, bay, g, th, rc + .08, 0, .34, wt * .58,
+                                 zf + .095, "alloy", .10, .10)
+                if q in (0, 2, 4):
+                    _roof_block(p("roof_dark", "graphite"),
+                                f"bay {bay+1} flank terrace slot {sign:+d} {q}",
+                                shape, bay, g, th, rc - .10, 0, .12, wt * .31,
+                                zc + .045, "graphite", .045, .07)
         roof_meta[bay] = meta
 
     # ------------------------------------------------------------------
