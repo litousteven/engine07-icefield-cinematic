@@ -253,6 +253,24 @@ def add_platform_details(builder, shape):
                 p("mid_petal_bolts", "graphite").cylinder(
                     f"mid petal clamp stud {k+1:02d}", (x, y, z),
                     (x, y, z + .085), .076, "graphite", 6)
+    # Trial28: staggered underneath plates show through the gaps of the
+    # upper petals, continuing the layered skirt downward like overlapping
+    # shingles in the white-clay reference.
+    for k in range(28):
+        theta = TAU * k / 28.0
+        p("mid_petals_under", "steel").beam(
+            f"mid crown lower stagger petal {k+1:02d}",
+            _at(theta, 13.69, 0.0, 12.99), _at(theta, 15.08, 0.0, 12.195),
+            1.38, "steel", normal=_radial(theta), depth=.145)
+        p("mid_petals_bright", "alloy").beam(
+            f"mid lower petal rib {k+1:02d}",
+            _at(theta, 13.76, 0.0, 12.975), _at(theta, 14.95, 0.0, 12.28),
+            .14, "alloy", normal=_radial(theta), depth=.11)
+        for rr, zz in ((14.08, 12.83), (14.64, 12.50)):
+            x, y, z = _at(theta, rr, 0.0, zz)
+            p("mid_petal_bolts", "graphite").cylinder(
+                f"mid lower petal clamp {k+1:02d}", (x, y, z),
+                (x, y, z + .08), .070, "graphite", 6)
     for k in range(28):
         theta = TAU * (k + .5) / 28.0
         heavy = k % 4 == 0
@@ -553,6 +571,7 @@ def add_platform_details(builder, shape):
         "upper_radiator": ("Platform • crown-seat continuous cooling fin band", "steel"),
         "lower_radiator": ("Platform • lower turret radial cooling buttress band", "tooling"),
         "mid_petals": ("Platform • overlapping crown armor petals", "tooling"),
+        "mid_petals_under": ("Platform • staggered lower crown armor petals", "steel"),
         "mid_petals_bright": ("Platform • crown armor petal raised ribs", "alloy"),
         "mid_petal_bolts": ("Platform • crown armor petal clamp studs", "graphite"),
         "crown_buttress": ("Platform • gothic crown-seat lean braces", "steel"),
