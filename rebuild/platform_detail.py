@@ -173,7 +173,33 @@ def add_platform_details(builder, shape):
     p("turntable_underflange", "steel").lathe(
         "turntable lower retaining flange",
         [(13.46, 10.44), (15.14, 10.27), (15.24, 10.35), (15.14, 10.60),
-         (13.45, 10.78)], "steel", segments=140)
+        (13.45, 10.78)], "steel", segments=140)
+    # Video P1 00:28-00:35 reference: above the flanged turntable sits a
+    # dense ring of leaning gothic A-frames.  Trial16 adds solid steel
+    # buttress pairs from the upper ring top into the fitted crown skirt,
+    # with alloy apex shoes and graphite foot gussets (no decals).
+    for k in range(14):
+        theta = TAU * (2 * k + .5) / 28.0
+        apex = _at(theta, 10.88, 0.0, 15.06)
+        for s in (-1, 1):
+            foot = _at(theta, 13.03, s * .54, 13.79)
+            p("crown_buttress", "steel").beam(
+                f"crown gothic lean strut {k+1:02d} {s}", foot, apex,
+                .235, "steel", normal=_radial(theta), depth=.30)
+            # Short base shoe tying each strut to the ring.
+            p("crown_buttress_foot", "graphite").beam(
+                f"crown gothic foot shoe {k+1:02d} {s}",
+                _at(theta, 13.02, s * .32, 13.755), _at(theta, 12.72, s * .56, 13.89),
+                .30, "graphite", normal=_radial(theta), depth=.24)
+        # Horizontal tie and a small raised apex keystone.
+        p("crown_buttress", "steel").beam(
+            f"crown gothic tie {k+1:02d}",
+            _at(theta, 13.02, -.59, 13.83), _at(theta, 13.02, .59, 13.83),
+            .21, "steel", normal=_radial(theta), depth=.25)
+        p("crown_buttress_cap", "alloy").beam(
+            f"crown gothic apex shoe {k+1:02d}", _at(theta, 11.00, -.26, 14.97),
+            _at(theta, 11.00, .26, 14.97), .32, "alloy",
+            normal=_radial(theta), depth=.36)
     # Upper crown-seat drive/gimbal ring fills the previously smooth upper
     # shoulder band visible in PLAT-A.  Dark carrier + 28 real toothed shoes.
     builder.lathe("Platform • crown-seat upper drive carrier", [
@@ -226,7 +252,7 @@ def add_platform_details(builder, shape):
     # ------------------------------------------------------------------
     roof_meta = {}
     for bay in range(SPOKES):
-        if bay == 0:
+        if True:  # trial16: compare no roof kits as base, add crown braces and C structure
             # Trial12 diagnostic: the front-centre bay-0 roof delivers pixels
             # into several remaining PLAT-B quiet tiles; omit its kit briefly
             # to measure coverage/flood contribution before a finer redesign.
@@ -449,6 +475,9 @@ def add_platform_details(builder, shape):
         "upper_ring_dark": ("Platform • crown-seat recessed sockets", "recess"),
         "upper_ring_warm": ("Platform • crown-seat copper buses", "warm"),
         "upper_ring_bolts": ("Platform • crown-seat drive studs", "alloy"),
+        "crown_buttress": ("Platform • gothic crown-seat lean braces", "steel"),
+        "crown_buttress_foot": ("Platform • gothic brace foot gussets", "graphite"),
+        "crown_buttress_cap": ("Platform • gothic brace apex alloy shoes", "alloy"),
         "alloy_bolts": ("Platform • turntable alloy hex studs", "alloy"),
         "alloy_slats": ("Platform • turntable port alloy slats", "alloy"),
         "alloy_bars": ("Platform • turntable sliding lock bars", "alloy"),
