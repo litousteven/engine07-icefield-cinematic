@@ -226,6 +226,12 @@ def add_platform_details(builder, shape):
     # ------------------------------------------------------------------
     roof_meta = {}
     for bay in range(SPOKES):
+        if bay == 0:
+            # Trial12 diagnostic: the front-centre bay-0 roof delivers pixels
+            # into several remaining PLAT-B quiet tiles; omit its kit briefly
+            # to measure coverage/flood contribution before a finer redesign.
+            roof_meta[0] = {}
+            continue
         g = _bay_geometry(shape, bay)
         theta = g[0]
         meta = {}
