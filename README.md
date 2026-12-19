@@ -1,4 +1,4 @@
-# 行星发动机 07 · 七腿参考重建（M00–M09 已存档；**M10 阻断，未完成**）
+﻿# 行星发动机 07 · 七腿参考重建（M00–M09 已存档；**M10 阻断，未完成**）
 
 本目录的 `Engine07-Rebuild.blend` 是按冻结参考剪影拟合的**七腿行星发动机**。上游 `Icefield.blend` 的八臂雪原电影场景未改；当前执行分支为 `refine/reference-driven`。从 Blender 5.2.0 更新到官方 **5.3.1** 后，先完成外形/主结构四轮迭代，再按 [DETAIL_PLAN.md](DETAIL_PLAN.md) 提交了 M00–M09 细节与材质阶段产物；这些产物是当前中间稿，不等同整机验收完成。
 
@@ -81,5 +81,6 @@ python "$repo\rebuild\detail_metrics.py" --render-dir "$repo\rebuild\renders-gre
 
 `--history --accepted` 才追加历史。颜色材质与几何分开提交、分开评分；任何轮廓回退超过容差的试验均在历史中标为拒收，不混入当前中间稿。上述命令只复现 M00–M09 存档；平台修复及新验收按 [M10_PLATFORM_REMEDIATION.md](M10_PLATFORM_REMEDIATION.md) 执行。
 
-> **M10 review bundle (not accepted):** current best visual WIP trial28 colour40 + self-contained .blend are under [rebuild/verification/platform/candidates/trial28](rebuild/verification/platform/candidates/trial28/README.md). It fails frozen v2 gates and is NOT the formal rebuild; provided for user review per request. Formal Engine07-Rebuild.blend remains M09 draft.
+> **M10 review bundle (not accepted):** current best visual WIP trial31 colour40 + self-contained .blend are under [rebuild/verification/platform/candidates/trial31](rebuild/verification/platform/candidates/trial31/README.md). It fails frozen v2 gates and is NOT the formal rebuild; provided for user review per request. Formal Engine07-Rebuild.blend remains M09 draft.
+
 
