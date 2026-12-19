@@ -211,6 +211,14 @@ def add_platform_details(builder, shape):
         (12.02, 12.84), (13.08, 12.73), (13.30, 12.88), (13.30, 13.30),
         (13.12, 13.54), (12.12, 13.82), (11.88, 13.74), (11.85, 13.15),
     ], "recess", segments=140)
+    # Trial23: reference video's wide crown ring carries a continuous dense
+    # tooth/flute band. Add 56 real thin radiator fins around the carrier.
+    for k in range(56):
+        theta = TAU * k / 56.0
+        _block(p("upper_radiator", "steel"),
+               f"upper carrier vertical cooling fin {k+1:02d}", theta, 13.39, 0,
+               .14, .095, 13.04, 13.52 + (.055 if k % 4 == 0 else 0.0),
+               .034, .030, "steel", .95)
     for k in range(28):
         theta = TAU * (k + .5) / 28.0
         heavy = k % 4 == 0
@@ -508,6 +516,7 @@ def add_platform_details(builder, shape):
         "upper_ring_dark": ("Platform • crown-seat recessed sockets", "recess"),
         "upper_ring_warm": ("Platform • crown-seat copper buses", "warm"),
         "upper_ring_bolts": ("Platform • crown-seat drive studs", "alloy"),
+        "upper_radiator": ("Platform • crown-seat continuous cooling fin band", "steel"),
         "crown_buttress": ("Platform • gothic crown-seat lean braces", "steel"),
         "crown_buttress_foot": ("Platform • gothic brace foot gussets", "graphite"),
         "crown_buttress_cap": ("Platform • gothic brace apex alloy shoes", "alloy"),
