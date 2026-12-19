@@ -179,7 +179,7 @@ def add_platform_details(builder, shape):
     # buttress pairs from the upper ring top into the fitted crown skirt,
     # with alloy apex shoes and graphite foot gussets (no decals).
     for k in range(14):
-        if k not in (0, 3, 4):
+        if False:
             # Trial17: retain only braces whose projections cover the two
             # newly recovered high-reference A tiles; omit the others that
             # only added gradients in quiet reference cells.
