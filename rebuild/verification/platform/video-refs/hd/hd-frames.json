@@ -1,0 +1,107 @@
+{
+  "source_url": "https://www.bilibili.com/video/BV1Tz4y1S7Ft",
+  "phase": "P1 00:28.00–00:35.04; frame673..841 at24fps",
+  "stream": "public unauthenticated DASH video-only max available 480p, avc1.64001F,852x480,649403bps,13376981 bytes; 1080p advertised by API but not served without login",
+  "extraction": "Blender5.3.1 VSE decoded P1-480.mp4; sampled every6frames=0.25s from frame673 to835 plus endpoint841 (29 PNG frames); selected native PNGs + contact sheets archived here; full raw video and full-sequence 29 frames remain local scratch",
+  "crops": "crop box native x120..740,y40..390 enlarged2x with LANCZOS for visual inspection only; no AI generation",
+  "files": {
+    "P1HD-f00679.png": {
+      "size": [
+        852,
+        480
+      ],
+      "sha256": "7b128c1a5669f52e06e8effb2622bb9ffcdacd703aea6d09787f4ea7feec5127"
+    },
+    "P1HD-f00685.png": {
+      "size": [
+        852,
+        480
+      ],
+      "sha256": "74778b730f6dfccb9506f247f1bdf9f5615b2147b98d0884c6703eff1ba6ee08"
+    },
+    "P1HD-f00697.png": {
+      "size": [
+        852,
+        480
+      ],
+      "sha256": "8c7004e986da1c8c1cb5e54a7766ac8561443df1d23530fc6e5d75da5eca292e"
+    },
+    "P1HD-f00721.png": {
+      "size": [
+        852,
+        480
+      ],
+      "sha256": "09eca8ccdbeccecbe76c25b2e045b3ad1b6184f425e4d144cca7e2c723bf92ca"
+    },
+    "P1HD-f00733.png": {
+      "size": [
+        852,
+        480
+      ],
+      "sha256": "e941c9e6d709bce381b822853d01965f7bbb6b3cf635cb41e48a953a6dcd61db"
+    },
+    "P1HD-f00751.png": {
+      "size": [
+        852,
+        480
+      ],
+      "sha256": "e9ae4461061aabc74ab1c96937eec7686f7a968b99c14368a70f52bcdf46836a"
+    },
+    "P1HD-f00769.png": {
+      "size": [
+        852,
+        480
+      ],
+      "sha256": "00d4d1c9ff9ade2b90f33c8391e3c9a2b6f85d354874f010593504f58cc43ea4"
+    },
+    "P1HD-f00799.png": {
+      "size": [
+        852,
+        480
+      ],
+      "sha256": "229e0f970f447e455535abe481c794d14a37ab95cbaeb2dcd201901c77dbf1da"
+    },
+    "P1HD-f00817.png": {
+      "size": [
+        852,
+        480
+      ],
+      "sha256": "9532b3454a7c869b69ba708cf6bca31e8e10731cd847d625185714a71ed7d91f"
+    },
+    "P1HD-f00829.png": {
+      "size": [
+        852,
+        480
+      ],
+      "sha256": "7ce95df7f1438059c49b41456c255e37b2a8103c7c98e2bdd22327163f8e620a"
+    },
+    "P1HD-f00841.png": {
+      "size": [
+        852,
+        480
+      ],
+      "sha256": "de07fe31a641045f0272ee29b2a87f1f7e6895c2435712ea63eb98d54aaebad2"
+    },
+    "P1HD-sheet-1.jpg": {
+      "size": [
+        1704,
+        960
+      ],
+      "sha256": "d3f0298f69b198cd4300934fe157c508e5dd36216b60f1c168cb216725c06f32"
+    },
+    "P1HD-sheet-2.jpg": {
+      "size": [
+        1704,
+        960
+      ],
+      "sha256": "76775bf5734863d3369d5e32e8bb90e75a02f20c6082a5563c6243f17e8d44f6"
+    },
+    "P1HD-sheet-3.jpg": {
+      "size": [
+        1704,
+        960
+      ],
+      "sha256": "b5a165a9e09aa9fee8ccc5b3670ca5d3157a2a986ae0030db0c17ff89a502089"
+    }
+  }
+}
