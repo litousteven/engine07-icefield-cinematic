@@ -68,3 +68,5 @@ Trial history `iterations/M10.1-trial-grey-01..05.json` records successive mater
 | PLAT-D | .371 | .432 | 25.9% | 0% | FAIL |
 
 Upper drive ring raises PLAT-A almost to coverage target; PLAT-B improves but floods quiet reference tiles; C and D remain structurally under-covered (D geometry mostly not visible in its frozen blue ROI). Fast raster check (not native IoU acceptance): top .921936 (up from .920315), front .957125 (up from .951735), oblique .903603 (down .000089 vs .903692, outside the ±.00005 tolerance) — oblique must be corrected. No M10.1 acceptance is claimed; `platform-results.json` and `renders-grey` are restored to frozen M09 FAIL baseline.
+
+**Trial06 rejected (material-only experiment):** lightening upper carrier/roof mains to graphite reduces contrast but costs A coverage 51.2->44.2% and C sigma1 .437->.383 (coverage32->20%); B flood remains .75. Code restored to trial05 WIP. Trial06 JSON/previews archived. Next changes must be spatially selective using visible object IDs, not another global brightness sweep.
