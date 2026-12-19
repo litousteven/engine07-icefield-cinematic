@@ -179,6 +179,11 @@ def add_platform_details(builder, shape):
     # buttress pairs from the upper ring top into the fitted crown skirt,
     # with alloy apex shoes and graphite foot gussets (no decals).
     for k in range(14):
+        if k not in (0, 3, 4):
+            # Trial17: retain only braces whose projections cover the two
+            # newly recovered high-reference A tiles; omit the others that
+            # only added gradients in quiet reference cells.
+            continue
         theta = TAU * (2 * k + .5) / 28.0
         apex = _at(theta, 10.88, 0.0, 15.06)
         for s in (-1, 1):
