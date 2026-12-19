@@ -173,7 +173,17 @@ def add_platform_details(builder, shape):
     p("turntable_underflange", "steel").lathe(
         "turntable lower retaining flange",
         [(13.46, 10.44), (15.14, 10.27), (15.24, 10.35), (15.14, 10.60),
-        (13.45, 10.78)], "steel", segments=140)
+         (13.45, 10.78)], "steel", segments=140)
+    # Trial27: video720p turret side is a continuous fluted drum. Add a
+    # lower ring of 56 deep radial cooling/buttress fins outside the cast
+    # shoes, bridging the staggered shoe gaps from z10.84 to12.13.
+    for k in range(56):
+        theta = TAU * k / 56.0
+        fmaterial = "alloy" if k % 8 == 0 else "steel"
+        _block(p("lower_radiator", fmaterial),
+               f"lower turret radiator buttress {k+1:02d}", theta, 15.35, 0,
+               .34, .085, 10.84, 12.12 + (.075 if k % 4 == 0 else 0.0),
+               .075, .028, fmaterial, .94)
     # Video P1 00:28-00:35 reference: above the flanged turntable sits a
     # dense ring of leaning gothic A-frames.  Trial16 adds solid steel
     # buttress pairs from the upper ring top into the fitted crown skirt,
@@ -541,6 +551,7 @@ def add_platform_details(builder, shape):
         "upper_ring_warm": ("Platform • crown-seat copper buses", "warm"),
         "upper_ring_bolts": ("Platform • crown-seat drive studs", "alloy"),
         "upper_radiator": ("Platform • crown-seat continuous cooling fin band", "steel"),
+        "lower_radiator": ("Platform • lower turret radial cooling buttress band", "tooling"),
         "mid_petals": ("Platform • overlapping crown armor petals", "tooling"),
         "mid_petals_bright": ("Platform • crown armor petal raised ribs", "alloy"),
         "mid_petal_bolts": ("Platform • crown armor petal clamp studs", "graphite"),
