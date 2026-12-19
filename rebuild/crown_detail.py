@@ -181,7 +181,7 @@ def add_cup_emitter_hardware(builder, shape):
             _wedge_blade(builder, shape,
                          f"Cup emitter • secondary wedge blade {secondary_number:02d}",
                          theta, secondary_fractions, secondary_widths,
-                         secondary_heights, floor + .101, "steel")
+                         secondary_heights, floor + .101, "emitter_cyan")
 
     # Fourteen segmented emitter petals in gaps adjacent to primary blades.
     petals = Builder()
@@ -202,8 +202,8 @@ def add_cup_emitter_hardware(builder, shape):
             # counter-clockwise convex-like polygon.
             bottom = inner + list(reversed(outer))
             top = [(x, y, petal_top) for x, y, _z in bottom]
-            petals.loft(f"emitter petal {k+1}-{side:+d}", [bottom, top], "steel")
-    _merge(petals, builder, "Cup emitter • 14 segmented floor petals", "steel")
+            petals.loft(f"emitter petal {k+1}-{side:+d}", [bottom, top], "emitter_blue")
+    _merge(petals, builder, "Cup emitter • 14 segmented floor petals", "emitter_blue")
 
     # Seven copper busbars in the remaining dark gaps between secondary blades.
     bars = Builder()

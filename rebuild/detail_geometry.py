@@ -350,7 +350,7 @@ def _cup_vanes(builder, shape):
         "Cup centre ignition hub",
         [(.001, floor+.035), (radius*.098, floor+.035), (radius*.11, floor+.075),
          (radius*.11, floor+.215), (radius*.083, floor+.305), (radius*.035, floor+.35), (.001, floor+.35)],
-        "alloy", segments=64
+        "emitter_white", segments=64
     )
     builder.lathe(
         "Cup hub lock collar",

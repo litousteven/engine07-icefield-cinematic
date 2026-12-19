@@ -166,7 +166,7 @@ def build(shape=None, details=False):
         (d*1.015*s["crown_taper"],top-2),(d*.965*s["crown_taper"],top-.6),(d*.91*s["crown_taper"],top),
         (d*.785,top),(d*.765,top-.18),(d*.765,top-3.5),
         (d*.73,top-4.2),(.001,top-4.2)],"steel")
-    b.lathe("Recessed emitter",[(.002,top-4.2),(d*.75,top-4.2),(d*.75,top-4.05),(.002,top-4.05)],"recess")
+    b.lathe("Recessed emitter",[(.002,top-4.2),(d*.75,top-4.2),(d*.75,top-4.05),(.002,top-4.05)],"emitter_core")
     tip,w = s["arm_tip"],s["arm_width"]
     for arm in range(SPOKES):
         title = f"{arm+1:02}"

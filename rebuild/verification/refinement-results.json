@@ -1,6 +1,6 @@
 {
   "metric": "binary silhouette IoU at alpha > 127",
-  "label": "detail-M08-rim-armor",
+  "label": "detail-M09-final-color",
   "views": {
     "top-machine": {
       "reference_pixels": 490190,
@@ -100,12 +100,12 @@
     "available": true,
     "source_sha256": "94e3a51eba1d1b2e38c97b45ec17001060b34e205ac1aa2feb8c6d8102690232",
     "overlap_pixels": 1084301,
-    "luminance_pearson_raw": 0.3024335662602728,
-    "luminance_pearson_blur2": 0.3507157395863531,
-    "luminance_pearson_blur8": 0.46040005664352757,
-    "gradient_cosine_sigma1": 0.32238736748695374,
+    "luminance_pearson_raw": 0.3055190777784658,
+    "luminance_pearson_blur2": 0.35596228542426595,
+    "luminance_pearson_blur8": 0.4676382983449416,
+    "gradient_cosine_sigma1": 0.39204275608062744,
     "mean_luminance_reference": 103.99655151367188,
-    "mean_luminance_model": 166.1812744140625,
+    "mean_luminance_model": 128.33180236816406,
     "note": "diagnostic only; lighting/material make this non-equivalent to geometry accuracy"
   }
 }

@@ -34,7 +34,9 @@ GROUP_NAMES = {
     "detail": "Engine | Plating, braces and conduits",
 }
 
-MATERIALS = {
+# M09 appearance palette (linear RGB base colour, roughness, metallic).
+# Grey-diagnostic renders keep using the exact pre-M09 neutral values below.
+GREY_MATERIALS = {
     "steel": ((0.33, 0.36, 0.38), 0.44, 0.30),
     "alloy": ((0.50, 0.52, 0.52), 0.39, 0.25),
     "graphite": ((0.17, 0.18, 0.19), 0.47, 0.21),
@@ -48,6 +50,54 @@ MATERIALS = {
     "ice_ridge": ((0.075, 0.105, 0.135), 0.66, 0.00),
 }
 
+MATERIALS = {
+    "steel": ((0.155, 0.185, 0.215), 0.42, 0.55),
+    "alloy": ((0.285, 0.305, 0.295), 0.40, 0.48),
+    "graphite": ((0.060, 0.070, 0.082), 0.50, 0.34),
+    "recess": ((0.014, 0.018, 0.023), 0.62, 0.16),
+    "foundation": ((0.105, 0.122, 0.134), 0.76, 0.08),
+    "warm": ((0.315, 0.102, 0.028), 0.36, 0.62),
+    "ceramic": ((0.395, 0.390, 0.345), 0.47, 0.16),
+    "snow": ((0.360, 0.400, 0.435), 0.86, 0.00),
+    "snow_packed": ((0.190, 0.235, 0.275), 0.80, 0.00),
+    "ice_ridge": ((0.045, 0.068, 0.092), 0.66, 0.00),
+    # Layered fusion aperture: dark glass rim, blue petals, cyan secondary
+    # vanes and a near-white central core.  Emission strength remains modest
+    # so the metal blades and copper busbars stay readable.
+    "emitter_core": ((0.010, 0.025, 0.050), 0.28, 0.22),
+    "emitter_blue": ((0.015, 0.060, 0.180), 0.23, 0.00),
+    "emitter_cyan": ((0.020, 0.165, 0.320), 0.20, 0.00),
+    "emitter_white": ((0.520, 0.740, 0.900), 0.20, 0.00),
+}
+
+EMISSION = {
+    "emitter_core": ((0.006, 0.050, 0.110), 0.65),
+    "emitter_blue": ((0.025, 0.250, 0.950), 4.2),
+    "emitter_cyan": ((0.060, 0.560, 1.000), 3.6),
+    "emitter_white": ((0.680, 0.890, 1.000), 6.5),
+}
+
+# Procedural wear/grain networks used only in the coloured M09 appearance.
+# name: dark colour, light colour, noise scale, detail, distortion,
+#       roughness, bump strength, bump distance.
+TEXTURE = {
+    "steel": ((.085, .105, .130), (.225, .245, .265), 28, 3.2, .25, .44, .26, .035),
+    "alloy": ((.165, .180, .190), (.395, .405, .370), 17, 3.0, .32, .40, .20, .024),
+    "graphite": ((.028, .034, .041), (.105, .116, .126), 34, 3.4, .30, .50, .24, .035),
+    "recess": ((.008, .011, .014), (.028, .034, .040), 22, 2.6, .25, .62, .16, .030),
+    "foundation": ((.052, .065, .076), (.170, .185, .190), 9, 3.0, .45, .78, .28, .055),
+    "warm": ((.140, .085, .046), (.475, .205, .060), 19, 3.0, .58, .36, .19, .020),
+    "ceramic": ((.235, .250, .220), (.510, .490, .420), 13, 3.5, .42, .49, .22, .028),
+    "snow": ((.300, .340, .375), (.440, .485, .500), 7, 4.0, .36, .86, .20, .045),
+}
+
+GREY_MAP = {
+    "emitter_core": "recess",
+    "emitter_blue": "steel",
+    "emitter_cyan": "steel",
+    "emitter_white": "alloy",
+}
+
 
 def parse_arguments():
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
@@ -59,22 +109,57 @@ def parse_arguments():
     parser.add_argument("--views", nargs="+", choices=list(VIEWS), default=list(VIEWS))
     parser.add_argument("--samples", type=int, default=16)
     parser.add_argument("--base-only", action="store_true")
+    parser.add_argument("--grey", action="store_true",
+                        help="render with frozen neutral diagnostic palette; default is final colour")
     return parser.parse_args(args)
 
 
-def surface_material(name):
-    color, roughness, metallic = MATERIALS.get(name, MATERIALS["steel"])
+def surface_material(name, grey=False):
+    if grey:
+        name = GREY_MAP.get(name, name)
+        color, roughness, metallic = GREY_MATERIALS.get(name, GREY_MATERIALS["steel"])
+    else:
+        color, roughness, metallic = MATERIALS.get(name, MATERIALS["steel"])
     material = bpy.data.materials.new(name.title())
     material.use_nodes = True
     material.diffuse_color = (*color, 1)
-    surface = material.node_tree.nodes.get("Principled BSDF")
+    tree = material.node_tree
+    surface = tree.nodes.get("Principled BSDF")
     surface.inputs["Base Color"].default_value = (*color, 1)
     surface.inputs["Roughness"].default_value = roughness
     surface.inputs["Metallic"].default_value = metallic
+    if not grey and name in TEXTURE:
+        dark, light, scale, detail, distortion, rough, strength, distance = TEXTURE[name]
+        coords = tree.nodes.new("ShaderNodeTexCoord")
+        noise = tree.nodes.new("ShaderNodeTexNoise")
+        noise.noise_dimensions = "3D"
+        noise.inputs["Scale"].default_value = scale
+        noise.inputs["Detail"].default_value = detail
+        noise.inputs["Roughness"].default_value = .62
+        noise.inputs["Distortion"].default_value = distortion
+        ramp = tree.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.interpolation = "EASE"
+        ramp.color_ramp.elements[0].position = .28
+        ramp.color_ramp.elements[0].color = (*dark, 1)
+        ramp.color_ramp.elements[1].position = .76
+        ramp.color_ramp.elements[1].color = (*light, 1)
+        bump = tree.nodes.new("ShaderNodeBump")
+        bump.inputs["Strength"].default_value = strength
+        bump.inputs["Distance"].default_value = distance
+        tree.links.new(coords.outputs["Object"], noise.inputs["Vector"])
+        tree.links.new(noise.outputs["Fac"], ramp.inputs["Fac"])
+        tree.links.new(ramp.outputs["Color"], surface.inputs["Base Color"])
+        tree.links.new(noise.outputs["Fac"], bump.inputs["Height"])
+        tree.links.new(bump.outputs["Normal"], surface.inputs["Normal"])
+        surface.inputs["Roughness"].default_value = rough
+    if not grey and name in EMISSION:
+        emission_color, strength = EMISSION[name]
+        surface.inputs["Emission Color"].default_value = (*emission_color, 1)
+        surface.inputs["Emission Strength"].default_value = strength
     return material
 
 
-def create_model(shape, details):
+def create_model(shape, details, grey=False):
     collections = {key: bpy.data.collections.new(label) for key, label in GROUP_NAMES.items()}
     materials = {}
     for part in build(shape, details=details).parts:
@@ -90,7 +175,7 @@ def create_model(shape, details):
             mesh.polygons.foreach_set("use_smooth", [1] * len(mesh.polygons))
             mesh.update()
         if part.material not in materials:
-            materials[part.material] = surface_material(part.material)
+            materials[part.material] = surface_material(part.material, grey)
         mesh.materials.append(materials[part.material])
         obj = bpy.data.objects.new(part.name, mesh)
         collections[part.group].objects.link(obj)
@@ -250,7 +335,7 @@ def main():
     fit = json.loads(args.input.read_text())
     bpy.ops.wm.read_factory_settings(use_empty=True)
 
-    asset = create_model(fit["shape"], details=not args.base_only)
+    asset = create_model(fit["shape"], details=not args.base_only, grey=args.grey)
     lighting = bpy.data.collections.new("Studio lights")
     world = create_lighting(lighting)
     opening_scene = bpy.context.scene
