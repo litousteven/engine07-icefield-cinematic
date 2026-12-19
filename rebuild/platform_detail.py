@@ -133,6 +133,12 @@ def add_platform_details(builder, shape):
             material, hr, ht, top, thick = "alloy", .69, 1.28, 12.15, .15
         else:
             material, hr, ht, top, thick = "steel", .675, 1.23, 12.11, .12
+        if k in (0, 12):
+            # Trial10: the two dark heavy shoes at the front-left/front-right
+            # projected flood coordinates are the plausible edge contributors
+            # (trial09 showed their decorations alone were not).  Reduce only
+            # their contrast to graphite, retain geometry and neighbours.
+            material = "graphite"
         pool = p("turntable", material)
         _block(pool, f"turntable shoe {k+1:02d}", theta, rc, 0, hr, ht,
                11.62, top, hr * .27, ht * .20, material)
