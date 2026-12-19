@@ -1,59 +1,75 @@
-# 行星发动机 07 · 参考图重建与迭代修改
+# 行星发动机 07 · 七腿参考重建（M00–M09 完成）
 
-[Icefield.blend](Icefield.blend) 是八臂雪原电影场景；本目录的 `Engine07-Rebuild.blend` 是**七腿实体参考**的相机拟合重建。当前工作分支为 `refine/reference-driven`，从上游 `d8ed5b7` 开始留痕。
+本目录的 `Engine07-Rebuild.blend` 是按冻结参考剪影拟合的**七腿行星发动机**。上游 `Icefield.blend` 的八臂雪原电影场景未改；当前执行分支为 `refine/reference-driven`。从 Blender 5.2.0 更新到官方 **5.3.1** 后，先完成外形/主结构四轮迭代，再按 [DETAIL_PLAN.md](DETAIL_PLAN.md) 完成 M00–M09 细节与材质阶段。
 
-[Blender 工程](rebuild/Engine07-Rebuild.blend) · [细节补充计划](DETAIL_PLAN.md) · [最终机器可读验收](rebuild/verification/refinement-results.json) · [上游格式验收](rebuild/verification/results.json) · [逐次历史](rebuild/refinement-history.jsonl) · [迭代记录 JSON](rebuild/verification/iterations/)
+[最终 Blender 工程](rebuild/Engine07-Rebuild.blend) · [细节计划及执行结果](DETAIL_PLAN.md) · [剪影验收](rebuild/verification/refinement-results.json) · [灰色几何细节诊断](rebuild/verification/grey/detail-results.json) · [最终彩色外观诊断](rebuild/verification/detail-results.json) · [剪影历史](rebuild/refinement-history.jsonl) · [细节历史](rebuild/detail-history.jsonl)
 
-![最终俯视灰模](rebuild/renders/top-preview.png)
+![最终彩色俯视](rebuild/renders/top-preview.png)
 
-## 最终结果（Blender 5.3.1 实渲，原尺寸 alpha > 127）
+![最终彩色低机位近景](rebuild/renders/front-preview.png)
 
-| 视角 | 冻结参考 ROI | 5.3.1 基线 | 本次最终稿 | 变化 | 判定 |
+## 最终验收
+
+Blender 5.3.1 原生 Cycles 透明底图，冻结人工掩膜 alpha > 127，严格 IoU：
+
+| 视角 | 分辨率 | 上游起点 | 最终稿 | 累计变化 | 判定 |
 |---|---:|---:|---:|---:|---|
-| 俯视总平面 / 机体 | 1085 × 1080 | 90.7657% | **91.6625%** | +0.8968pp | PASS |
-| 斜俯视 / 机体 | 720 × 416 | 90.5071% | **90.4777%** | −0.0294pp | PASS |
-| 低机位近景 / 机体 | 1833 × 1146 | 94.8187% | **95.0103%** | +0.1916pp | PASS |
-| **三视角平均 IoU** | | **92.0305%** | **92.3835%** | **+0.3530pp** | **PASS** |
-| 俯视 / 含底盘外廓 | 1085 × 1080 | 99.3324% | 99.3202% | −0.0122pp | 参考 |
-| 斜俯视 / 含底盘外廓 | 720 × 416 | 97.7673% | 97.7662% | −0.0011pp | 参考 |
+| 俯视机体 | 1085×1080 | 90.7657% | **91.7853%** | +1.0196pp | PASS |
+| 斜俯视机体 | 720×416 | 90.5071% | **90.4896%** | −0.0175pp | PASS |
+| 低机位近景机体 | 1833×1146 | 94.8187% | **95.1343%** | +0.3156pp | PASS |
+| **三视角均值** | | **92.0305%** | **92.4697%** | **+0.4392pp** | **PASS** |
+| 俯视含底盘外廓 | 1085×1080 | 99.3324% | 99.3202% | −0.0122pp | 参考 |
+| 斜俯视含底盘外廓 | 720×416 | 97.7673% | 97.7633% | −0.0040pp | 参考 |
 
-- **主要指标是人工冻结剪影的严格 IoU（交并比）**，脚本 [review_metrics.py](rebuild/review_metrics.py) 只用 NumPy 与 Pillow，不依赖商用求解器或手填分数。参考掩膜只读，从未参与改写。
-- Prec / Recall / 面积误差、并集像素与逐视角差异图都在 `rebuild/verification/`；差异图灰=重合、红=参考有模型缺、青=模型有参考无。
-- **剪影 IoU 只验证投影，不证明内部装甲、轴销和管线的还原精度。** 三个参考机位里，只有低机位近景有本地同源的原始参考 JPEG（`ref/4f589…jpg`，即重建任务中的 image-3）。因此只对它附一个辅助诊断：在双方重叠且模型不透明的前景内，白化亮度 Pearson r（原图 / 高斯 σ=2 / σ=8）由 **0.2801 / 0.3239 / 0.4128** 变为 **0.2922 / 0.3383 / 0.4398**，Sobel 梯度余弦由 **0.3061** 变为 **0.3131**。它受材质、灯光和相机采光影响，**不是几何正确率，也不是验收线**；其余两视角的原图不在此仓库，不能伪造同指标。
+- 主指标只有冻结剪影，不含颜色/纹理打分。[review_metrics.py](rebuild/review_metrics.py) 用 NumPy+Pillow 重新计算 IoU/Dice/Precision/Recall/面积误差并重画差异图。参考蒙版只读，相机未动。
+- **灰模细节诊断**：用 `detail_metrics.py` 对本地同源低机位原图（`ref/4f589…jpg`）计算固定前景/ROI 亮度 Pearson r、Sobel 梯度余弦及边缘能量比。`--grey` 配色精确复现 M08 灰模像素，最终灰模复验：全前景 raw r **0.3024**、σ=2 **0.3507**、σ=8 **0.4604**、梯度余弦 **0.3224**、边缘能量比 **0.596**；近臂甲板 raw r **0.1371**、梯度余弦 **0.3441**；冠部/肩区 raw r **0.1037**、梯度余弦 **0.3640**。这些值受灯光影响，只是辅助，不是几何真值。
+- **最终彩色外观诊断**（M09 独立记录）：raw r **0.3055**、σ=2 **0.3560**、σ=8 **0.4676**、梯度余弦 **0.3920**、边缘能量比 **0.743**；模型前景平均亮度 **128.3**（参考 **104.0**，M09 前为 164.1）。色板、程序化材质和发光带来的变化不冒充新几何；因材质/灯光影响，颜色诊断不可与灰模数值混作几何还原率。
 
-## 每一版改了什么，分数怎样变
+## 细节里程碑（M00–M09）
 
-下表均为 Blender 5.3.1 原生透明背景 Cycle 实渲；`samples` 只影响预览着色，机体蒙版由脚本固定用 8 采样发光覆盖渲染。历史中的 `accepted:false` 是实测后未提交的回撤试验。
+| 提交 | 阶段 | 新增/改动 | 俯视 | 斜俯视 | 低机位 | 均值 |
+|---|---|---|---|---:|---:|---:|---:|
+| `2312404` | M00 | 固定 ROI 灰模细节诊断基线与工具 | 91.6625% | 90.4777% | 95.0103% | 92.3835% |
+| `e9df98c` | M01 | 七臂顶面倒角装甲瓦、暗槽、脊盖、百叶散热槽、横锁杆/轴环、接线盒、批处理紧固件 | 91.6625% | 90.4777% | 95.0367% | 92.3923% |
+| `f15049b` | M02 | 侧开舱：节点三角板/销、双管束、主拉杆/逆撑、小型液压缸、带框铰链检修门、真实百叶 | 91.6625% | 90.4777% | 95.0367% | 92.3923% |
+| `b2c3fa0` | M03 | 肩根承力腹板与压力硬管、支管；腿腹双龙骨、6 横肋、双管线与底部维护格栅 | 91.6625% | 90.4777% | 95.0564% | 92.3989% |
+| `24ca697` | M04 | 七臂端靴叠甲、垫床/暗缝、冠盖/趾盖、侧翼护甲、侧颊装甲和锁紧凸台 | 91.6625% | 90.4851% | 95.0732% | 92.4069% |
+| `6164f71` | M05 | 七雪湾连续羽状冰脊高度场、分档雪冰材质；仅 `plinth` 组，不动机体 | 91.6625% | 90.4851% | 95.0732% | 92.4069% |
+| `678941f` | M06 | 21 个中空梯形冷却罩、深槽、真实水平百叶和斜撑/X 撑 | **91.7853%** | 90.4887% | **95.1377%** | **92.4706%** |
+| `3f0ac1d` | M07 | 冠部 7 主舱梯笼/双条/铜管 + 14 次舱仪表百叶罩 + 铆钉排；杯内 7+14 楔形叶、14 发射瓣、7 铜排、28 夹爪端帽 | 91.7853% | 90.4887% | 95.1343% | 92.4694% |
+| `35839ca` | M08 | 外环内斜面 21 块分级装甲、检修拉手/暗槽、锚栓、7 个落脚鞍座与耐磨条/锁销 | 91.7853% | **90.4896%** | 95.1343% | 92.4697% |
+| `6b0423d` | M09 | 最终 PBR/程序化磨损材质、铜管与陶瓷/枪钢分色、分层蓝/青/白发光喷口、冻结灰模复验 | **91.7853%** | **90.4896%** | **95.1343%** | **92.4697%** |
 
-| Git | 步骤 | 俯视机体 | 斜俯视机体 | 低机位机体 | 三视角均值 |
-|---|---|---:|---:|---:|---:|
-| `c50d89c` | 5.3.1 复渲基线 + 验收脚本 | 90.7657% | 90.5071% | 94.8187% | 92.0305% |
-| `eb2a232` | 开放桁架臂 + 逐臂逐站宽度/弯曲拟合 | **91.5886%** | 90.4996% | 94.8846% | 92.3243% |
-| `ad87a2c` | 铰轴贯穿销、轴承环、分段液压缸 | 91.5942% | 90.4997% | 94.9701% | 92.3547% |
-| `f938f80` | 喷口杯内瓣肋/导向环 + 冠部加强桁架 + 冠形回调 | 91.6625% | **90.4796%** | 95.0103% | **92.3842%** |
-| `f4d30d6` | 外环 168 道径向肋槽（最终稿） | 91.6625% | 90.4777% | 95.0103% | 92.3835% |
+M06 的纯剪影均值最高，比最终稿高 0.0009pp；M07 的外壁新增件收回已有包络后只让低机位变化 −0.0034pp（计划 ±0.005pp 容差内），以很小的剪影代价换来后续发射器和材质细节，终稿保留完整细节链。历史中的 `accepted:false` 和 `verification/iterations/` 保存被拒试验；没有隐藏负向读数：例如 M02–M03 新增明亮桁架曾让 raw r 从 M01 的 .3093 回落到 .3019，之后 M06/M07 才回升到 .3024；见 [detail-history.jsonl](rebuild/detail-history.jsonl)。
 
-1. **step01 — 把“贴花桁架”改成真正可透视的臂侧舱。** 原来每条臂是全实心石墨壳，侧面的弦杆和斜杆只是贴在外壁上的细条。现在改为薄装甲顶板壳 + 薄底板 + 内缩承力脊梁，外侧是贯通的立体桁架舱。同时给每条臂新增 8 个站位的独立宽度和沿跨中鼓出的弯曲参数；以三视角联合目标做坐标搜索，159 次改动被接受。首版仅开放桁架、未拟合臂形时实测斜俯视 90.4260%（均值 92.0099%）低于基线，故及时回调并拟合轮廓后再提交。
-2. **step02 — 肩部机构有真实体积。** 七个肩座的贯穿销、端部轴环、载荷头枢轴均为闭口圆筒；原方截面液压杆改为后耳环、缸筒、压盖、活塞杆、杆端眼依次连接，并加厚拉/压板。低机位近景 IoU +0.0855pp，近景灰模亮度/梯度辅助指标也改善。
-3. **step03 — 原来只是一张暗色平盘的喷口杯。** 新建 56 道径向内壁厚/薄瓣肋、3 道阶梯导向环、14 道径向底板筋和带锁环的中心点火毂；冠部三角撑、立柱和顶端 5 对女墙肋加厚，补王柱和柱脚节点。未调轮廓时低机位 IoU 微降 0.0044pp（92.3532% vs 92.3547% 的均值），记入历史 `accepted:false`；回调冠高、外径、环顶/环内参数后均值升至 92.3842%，是纯剪影均值最高的一版。
-4. **step04 — 外环不再是一圈光面。** 外环斜壁加 168 道嵌入式矩形截面的径向肋（24 粗锁石肋 + 72 钢肋 + 72 深色细槽），并用独立 `rim` 分组避免污染本来不含外环的低机位近景。第一次把环截面整体重拟合虽然俯视 +0.1327pp、均值微升，但斜俯视实渲回退 0.1179pp，未接受；随后仅保留低浮雕肋槽。最终该步俯视/近景完全不变，斜俯视少 0.0019pp（约 3 个剪影像素），均值 −0.0009pp，属于细节层的等价轮廓改动：用可忽略的像素抖动换取外环肋槽的结构还原。如果只认数值极大值，`f938f80` 的 92.3842% 是最高的；两者差别仅约两个边界像素，终稿保留更接近参考外环的 `f4d30d6`。
+## 代码与场景
 
-## 工程与边界
-
-- 重建主体是程序化网格，分 `Engine | Drum and seven structural arms`、`Engine | Plating, braces and conduits`、`Engine | Retaining ring`、`Engine | Recessed display floor` 等组；三台 `Reference camera` 共享同一套发动机，视角不同、机位独立。`Icefield.blend` 的八臂电影场景没有动。
-- `rebuild/Engine07-Rebuild.blend` 默认打开 `02 · Three-quarter`；另有 `01 · Overhead`、`03 · Low close view`。
-- 剪影仍非任意角度三维准确：俯视 Recall 93.37% / Precision 98.05%，参考覆盖率不足；斜俯视 Recall 97.89% / Precision 92.28%，模型在该机位仍多出 6.09% 前景面积。误差图显示俯视残留红区集中在拱肩根部的非径向过渡，斜俯视残留主要在前景外环与塔肩外轮廓。低机位细节密度和原电影级灰模仍相差很大，本轮没改材质/灯光，也未把 90% 线当作全模型达到参考精度的声明。
+- `rebuild/geometry.py`：拟合影形基础、开放臂壳/内脊、肩座、冠部车削体；Builder 支持倒角/斜切棱柱、实体圆筒、平滑着色与批处理。
+- `rebuild/arm_detail.py`：M01–M04，顶甲板、侧开舱、肩根/腿腹、端靴四个套件。
+- `rebuild/icefield_detail.py`：M05，7 张确定性 156×184 节点雪湾高度场，13 条羽状主脊各带 13 对分支。
+- `rebuild/tower_detail.py`：M06，21 组空心壳体/凹深板/百叶/斜撑。
+- `rebuild/crown_detail.py`：M07，主次冠部舱段与杯内楔形发射硬件。
+- `rebuild/rim_detail.py`：M08，外环内斜面装甲与落脚鞍座。
+- `rebuild/blender_export.py`：M09，最终 `MATERIALS`（14 种，含 4 种发射材质）和 `GREY_MATERIALS` 冻结诊断色板；`--grey` 复现原始灰模。8 种金属/铜/陶瓷/雪材质使用程序化 Noise→ColorRamp→Principled 与 Bump；金属粗糙度/金属度分级，发射为蓝/青/白分层。文件自包含，无外部库/图片。
+- `rebuild/review_metrics.py`、`detail_metrics.py`：分别验证投影与近景灰模/外观辅助指标；所有历史报告均在 `rebuild/verification/`。
+- 最终 `.blend`：约 10.45 MB；俯视/斜俯视场景 4751 个网格对象，低机位场景 4552 个（不含 rim/plinth）；三台相机、三场景。无链接库/外部图片。最终 40 采样预览在 [renders](rebuild/renders)；冻结灰模诊断图在 [renders-grey](rebuild/renders-grey/README.md)，其 `front-preview.png` 的 RGBA 像素与 M08 提交逐字节像素相等（仅 PNG 容器字节不同）。
 
 ## 复现
 
-需要 Blender 5.3.1（本机位于 `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`）以及含 NumPy、Pillow 的 Python。参考图不随 Git 分发；冻结掩膜已在仓库中，前视原始 JPEG 仅本机有。
+需要 Blender 5.3.1 和带 NumPy、Pillow 的 Python。参考原图不随 Git 分发，冻结掩膜已提交；本地原始 JPEG 用于可选的亮度/梯度诊断。
 
 ```powershell
 $repo = 'D:\litou\project\blender\engine\analysis\engine07-review\full'
-& 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe' --background --factory-startup --disable-autoexec --python-exit-code 1 `
-  --python "$repo\rebuild\blender_export.py" -- --render both --samples 40 `
-  --output "$repo\rebuild\Engine07-Rebuild.blend" --render-dir "$repo\rebuild\renders"
-python "$repo\rebuild\review_metrics.py" --label my-check
+$bl   = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
+# 最终彩色材质、默认 40 采样
+& $bl --background --factory-startup --disable-autoexec --python-exit-code 1 --python "$repo\rebuild\blender_export.py" -- `
+  --render both --samples 40 --output "$repo\rebuild\Engine07-Rebuild.blend" --render-dir "$repo\rebuild\renders"
+python "$repo\rebuild\review_metrics.py" --label my-final
+python "$repo\rebuild\detail_metrics.py" --label my-final-color
+# 灰色几何诊断（不覆盖最终彩色渲染）
+& $bl --background --factory-startup --disable-autoexec --python-exit-code 1 --python "$repo\rebuild\blender_export.py" -- `
+  --render both --samples 40 --grey --output "$env:TEMP\engine07-grey.blend" --render-dir "$repo\rebuild\renders-grey"
+python "$repo\rebuild\detail_metrics.py" --render-dir "$repo\rebuild\renders-grey" --report-dir "$repo\rebuild\verification\grey" --label my-grey
 ```
 
-`review_metrics.py` 会重算 IoU/Dice/Precision/Recall/面积误差、重绘逐视角差异、更新 `verification/results.json` 与 `refinement-results.json`；`--history --accepted` 才会追加历史。上游旧脚本 `measure_export.py`、`blender_export.py` 和 `fit.json` 保留了参数化来源；`fit.json` 的 shape 新增的是每臂各站位宽度与弯曲项，三台相机没有再移动。
+`--history --accepted` 才追加历史。颜色材质与几何分开提交、分开评分；任何轮廓回退超过容差的试验均在历史中标为拒收，不混入最终工程。
