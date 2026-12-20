@@ -1,47 +1,69 @@
-# 冰原点火 · ENGINE 07
+# 行星发动机 · 第六阶段（最终版）
 
-[播放短片](output/Icefield.mp4) · [打开 Blender 工程](Icefield.blend) · [分镜回读](output/Contact.png) · [斜俯灰模](review/oblique.png)
+**11 公里冰原发动机** · Blender 5.3.1 · Cycles / AgX · 28 采样并降噪
 
-![发射面预热](output/260.png)
+[![第六阶段最终四机位组图](engine07-stage6/preview/realism/contact.jpg)](engine07-stage6/preview/realism/orbit.jpg)
 
-## 交付
+第六阶段已确认为项目最终版。主交付为 [写实冰原工程](engine07-stage6/scenes/realism.blend)：在保留七臂主机 1024 个机械网格的基础上，把整机定标为 30 km × 11 km，并加入三维冰架与海岸、工业片区、高架、码头、体积云和极地天光。最终成片为四个机位，全部使用 Cycles、AgX、28 采样并降噪。
 
-18 秒，24 fps，432 帧。Blender 5.3.1 Cycles 用 Apple M5 Metal 渲染原生 1920 × 804，多层 32 位 EXR，12 采样并降噪。MP4 采用 H.264 High 和 48 kHz 双声道 AAC。原创合成风雪、运输车低频、启机和延迟轰鸣。
+## 最终画面
 
-| 帧 | 画面 |
-| --- | --- |
-| [80](output/80.png) | 雪地运输车沿进场桥驶向拱洞 |
-| [216](output/216.png) | 侧移抬升，经过液压机构、格栅和冠部桁架 |
-| [260](output/260.png) | 全景观察未点火的基座和网格面 |
-| [336](output/336.png) | 蓝白喷流与环冠反照 |
-| [415](output/415.png) | 后撤至雪原全景 |
+| 01 Crosswind | 02 Western approach |
+| :---: | :---: |
+| [![越过前景工业区和高架线，观察腰部云带](engine07-stage6/preview/realism/summit.jpg)](engine07-stage6/preview/realism/summit.jpg) | [![从西南侧低空看海湾、设施与支腿](engine07-stage6/preview/realism/slope.jpg)](engine07-stage6/preview/realism/slope.jpg) |
+| `summit` · 1152 × 1584 | `slope` · 1600 × 1000 |
+| **03 Zenith** | **04 Ice canyon** |
+| [![垂直俯拍海岸、码头和七臂布局](engine07-stage6/preview/realism/orbit.jpg)](engine07-stage6/preview/realism/orbit.jpg) | [![从环内冰谷仰视平台、塔冠与臂根](engine07-stage6/preview/realism/bay.jpg)](engine07-stage6/preview/realism/bay.jpg) |
+| `orbit` · 1800 × 1440 | `bay` · 1080 × 1440 |
 
-## 工程
+## 打开工程
 
-Icefield.blend 默认打开电影场景第 266 帧。帧 1、121、241 切换机位，第 286 帧起喷流升起。网格、相机、车辆、喷流与灯光均可编辑。最终雾雪、流动光纹、辉光和调色由 grade.py 使用深度层合成，Blender 直接渲染显示合成前底片。声音由 sound.py 生成，在输出时混入。
+- **[写实冰原工程](engine07-stage6/scenes/realism.blend) — 最终版**。1092 个对象、1024 个主机网格、四台最终相机；冰原、工业片区、体积云与最终光照都在这一份工程内。
+- [原分色工程](engine07-stage6/scenes/cinematic.blend) — 保留原有比例、材质分色和五个外景机位；需要原版机械特写时使用。
+- [原灰模工程](engine07-stage6/scenes/clay.blend) — 保留原有比例、五个外景机位和灰模光照。
 
-第二场景是从相邻 wandering-earth-engine 工程追加的原地图存档，保留其三路、A–G 和 C/D/F 室内。两个场景的机体相互独立。地图未参与短片渲染，未做游戏运行时测试。源工程未修改。
+三份文件均可独立打开，没有缺失的外部依赖。完整机位参数、集合结构、比例与材质说明见 [阶段 6 说明](engine07-stage6/README.md)。
 
-## 迭代检查
+## 交付要点
 
-用图 12 对齐低环冠和浅碟轮廓，图 01 指导雪雾与体量，图 13 用于冠部设备。按直径约 100 个 Blender 单位归一，外端实测跨度 104.8，地表以上至冠顶约 24.35，坑底为 −7。比例为艺术估算。雾雪使用程序合成，未做流体模拟。
+| 项目 | 最终值 |
+|---|---|
+| 包络 | 30 km × 30 km × 11 km（校验实测约 30000 × 30000 × 11000 m） |
+| 主机 | 七臂布局，1024 个机械网格；`Engine`（30 km × 11 km）为父对象 |
+| 场景 | `60 Glacial coast` / `61 Districts and rail` / `62 Troposphere` / `63 Survey cameras` |
+| 镜头 | `summit` 竖幅云带、`slope` 西侧低空、`orbit` 垂直俯拍、`bay` 冰谷仰视 |
+| 渲染 | Cycles · AgX High Contrast · 曝光 -0.18 · 28 采样 + 降噪 |
+| 校验 | [工程与尺度](engine07-stage6/checks/verify.txt) · [成片尺寸](engine07-stage6/checks/realism.txt) · [保留机位](engine07-stage6/checks/renders.txt) |
 
-- 5f5bbd3 归档早期模型和流程。Ignition.blend、layout.blend 和 finish.py 为历史文件。
-- ceab0d3 的拱顶与斜臂同轴，已标记 rejected-overlap。888c28e 撤回该布局，把承力臂偏转 22.5°，重建连续拱壳和锚座。见[顶视](review/top.png)、[侧视](review/side.png)和[冠部](review/crown.png)。灰模为结构阶段截图。
-- f06e828 补充法兰紧固件、百叶、液压件和分组厂区。cb19972 限制点火闪光，后续为两侧增加低云和喷流纹理。
-- [结构检查](review/packcheck.log)以射线抽查主承力网格上八个拱洞和八条斜撑，不代表全场景碰撞验证。[解码检查](review/test.log)核对所有帧、音频和五张关键帧。
+![第六阶段灰模证明组图](engine07-stage6/preview/realism/clay_contact.jpg)
+
+灰模证明与彩色成片共用同一组相机、画幅和构图，只替换为中性世界光、灰色材质覆盖和 8 采样，用于核对形体、遮挡和轮廓。对应 JPG 位于 `engine07-stage6/preview/realism/`，原始 PNG 在本地 `renders/realism/`（不随 Git 提交）。
+
+## 目录
+
+| 路径 | 内容 |
+|---|---|
+| `engine07-stage6/scenes/` | 三份 `.blend` 工程 |
+| `engine07-stage6/scripts/` | 主机、冰原、写实光照、灰模证明、校验与预览脚本 |
+| `engine07-stage6/preview/realism/` | 四张最终 JPG、四张灰模 JPG、`contact.jpg` 与 `clay_contact.jpg` 总览 |
+| `engine07-stage6/comparisons/`、`preview/` | 保留的第一版五机位成片与参考对照 |
+| `engine07-stage6/checks/` | 最终校验记录 |
+| `engine07-stage6/README.md` | 最终版完整说明与重建步骤 |
 
 ## 重建
 
-在此目录运行。run 指向本机 Blender，py 指向其带 NumPy 的 Python，ff 指向 FFmpeg。两个可执行文件的本机软链接不进 Git，在其他机器可建立同名链接。负片缓存及参考图不进 Git。下列步骤会重新生成对应文件。
+在 `engine07-stage6/` 目录用 Blender 5.3.1 执行；已有工程时可直接从第三条命令开始。`scripts/plates.py` 另需 Pillow、Windows Arial 和工作区同级 `new_ref` 中的参考图。
 
-    mkdir -p negative output review v3
-    ./run --python-exit-code 1 -P build.py
-    ./run Engine07.blend --python-exit-code 1 -P audit.py
-    ./run Engine07.blend --python-exit-code 1 -P metal.py -P render.py -o //negative/f -s 1 -e 432 -a
-    ./py sound.py
-    ./py still.py
-    sh finalize.sh
-    ./py verify.py
+```powershell
+$b = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
+& $b -b --factory-startup --python-exit-code 1 -P scripts/icefield.py -- clay save
+& $b -b --factory-startup --python-exit-code 1 -P scripts/icefield.py -- save
+& $b -b --factory-startup --python-exit-code 1 -P scripts/realism.py
+& $b -b --factory-startup --python-exit-code 1 -P scripts/proof.py
+& $b -b --factory-startup --python-exit-code 1 -P scripts/verify.py
+python scripts/plates.py
+```
 
-build.py 调用 saucer.py、trim.py 和 district.py。若要重新打包原地图，需相邻原项目，再执行 ./run Engine07.blend --python-exit-code 1 -P package.py。交付工程本身已包含地图。
+## 范围
+
+最终版是静态场景：已完成建模、材质、光照、成片和比例校验，未做绑定转向动画、运动范围或全场碰撞验证。镜头为构图设计，并非反求标定；参考图只用于构图对照，不参与模型或渲染。工业片区与港口按远景比例原创，封闭且无室内；俯视参考中的海岸缺口和太空电梯基地未重建，保留实体闭合外环与冰盆。写实工程对主机做了 Z 向约 1.3135 倍缩放，原版机械特写请使用 [原分色工程](engine07-stage6/scenes/cinematic.blend)。
