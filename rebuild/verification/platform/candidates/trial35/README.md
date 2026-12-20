@@ -1,0 +1,7 @@
+﻿# M10 trial35 review candidate (WIP — NOT ACCEPTED)
+
+Open `Engine07-M10-trial35-WIP.blend` in Blender 5.3.1. Independent reopen audit: 4848 mesh objects in overhead/three-quarter scenes; self-contained. NOT formal rebuild, NOT accepted, no human signoff.
+
+Newest visible systems: seven non-uniform heavy tapered steel cooling cowls, graphite pockets, recessed front intake slots with raised bars; sixteen thick steel flying-buttress struts to fitted roof anchors; thick roof-fitted pressure pipe bundles with copper returns/clamps; and now all fourteen flanking outer shoulder blocks carry real graphite cooling cavities, ten raised alloy/steel vertical heat-exchange fins each, two horizontal tie frames, radial clamps and copper jumper/union on their radial exterior faces. Also retained: layered overlapping crown armor petals,14 gothic crown braces, upper/lower radiator bands, full seven-bay roofs and ray-targeted grilles on main exchanger/rim compressor outer faces. Front reads as three adjacent finned cooling assemblies flanking a heavy central hood tower with diagonal braces and pipes.
+
+Frozen v2 grey24: A sigma1 1.145/sigma2 1.238/coverage69.8%/flood.74; B1.290/1.445/91.3%/.88; C.903/.891/84.0%/.flood1.00; D geometry-only. A/B/C absolute ratios & coverage pass, C coverage rose66→84%; incremental quiet-tile flood all FAIL (now every quiet tile flagged), D/G1/physical positive/human evidence absent. Still visually much simpler than original mechanical-city reference. WIP review only; formal assets remain M09 interim.
