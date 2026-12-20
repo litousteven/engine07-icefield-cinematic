@@ -677,6 +677,47 @@ def add_platform_details(builder, shape):
             zf = _roof_block(p("roof_armour", "steel"), f"bay {bay+1} outer shoulder block {sign:+d}",
                              shape, bay, g, th, 21.00, 0, .72, 1.06, .34,
                              "steel", .20, .23)
+            # Trial35: first-hit rays of remaining red C/B tiles land on the
+            # outer radial faces of these flanking shoulder blocks. Fit each
+            # with a graphite cooling cavity, ten raised alloy/steel vertical
+            # heat-exchange fins, two horizontal tie frames, radial clamps and
+            # a copper jumper, making the angular shoulder a genuine assembly.
+            _block(p("shoulder_out_dark", "graphite"),
+                   f"bay {bay+1} outer shoulder face graphite cooling cavity {sign:+d}",
+                   th, 21.73, 0, .080, .88, zf - .72, zf - .075,
+                   .038, .09, "graphite", .985)
+            for j in range(10):
+                tc = -.765 + j * .17
+                fm = "alloy" if j % 3 else "steel"
+                _block(p("shoulder_out_fins", fm),
+                       f"bay {bay+1} outer shoulder face raised fin {sign:+d} {j+1:02d}",
+                       th, 21.803, tc, .055, .043, zf - .675,
+                       zf - (.105 if j in (2, 7) else .075),
+                       .014, .014, fm, .98)
+            for j, zz in enumerate((zf - .55, zf - .245)):
+                tm = "steel" if j == 0 else "alloy"
+                _block(p("shoulder_out_ties", tm),
+                       f"bay {bay+1} outer shoulder face tie frame {sign:+d} {j+1}",
+                       th, 21.838, 0, .054, .80, zz - .060, zz + .060,
+                       .021, .065, tm, .99)
+            for tc in (-.82, .82):
+                for zz in (zf - .66, zf - .115):
+                    p("shoulder_out_bolts", "alloy").cylinder(
+                        f"bay {bay+1} outer shoulder face clamp {sign:+d}",
+                        _at(th, 21.80, tc, zz), _at(th, 21.925, tc, zz),
+                        .056, "alloy", 6)
+            pp = [_at(th, 21.88, -.88, zf - .095),
+                  _at(th, 21.89, -.83, zf - .23),
+                  _at(th, 21.875, -.68, zf - .34),
+                  _at(th, 21.845, -.51, zf - .42)]
+            for j in range(len(pp) - 1):
+                p("shoulder_out_copper", "warm").cylinder(
+                    f"bay {bay+1} outer shoulder copper jumper {sign:+d} {j+1}",
+                    pp[j], pp[j + 1], .034, "warm", 8)
+            p("shoulder_out_bolts", "alloy").cylinder(
+                f"bay {bay+1} outer shoulder copper jumper union {sign:+d}",
+                _at(th, 21.81, -.51, zf - .43),
+                _at(th, 21.91, -.51, zf - .43), .061, "alloy", 8)
             _roof_block(p("roof_controls", "alloy"), f"bay {bay+1} outer shoulder gel {sign:+d}",
                         shape, bay, g, th, 21.00, 0, .40, .67, zf + .095,
                         "alloy", .12, .15)
@@ -860,6 +901,11 @@ def add_platform_details(builder, shape):
         "roof_fly_gusset": ("Platform • flying buttress graphite gusset cheeks", "graphite"),
         "roof_pipe_bundle": ("Platform • heavy shoulder pipe bundles", "tooling"),
         "roof_pipe_clamps": ("Platform • pipe bundle elbows/glands/collars", "tooling"),
+        "shoulder_out_dark": ("Platform • outer shoulder face graphite cooling cavities", "graphite"),
+        "shoulder_out_fins": ("Platform • outer shoulder face raised cooling fins", "tooling"),
+        "shoulder_out_ties": ("Platform • outer shoulder face tie frames", "tooling"),
+        "shoulder_out_bolts": ("Platform • outer shoulder face clamps/unions", "alloy"),
+        "shoulder_out_copper": ("Platform • outer shoulder face copper jumpers", "warm"),
         "rim_face_dark": ("Platform • rim compressor outer-face intake graphite bed", "graphite"),
         "rim_face_fins": ("Platform • rim compressor outer-face intake heat fins", "tooling"),
         "rim_face_ties": ("Platform • rim compressor outer-face intake cross bars", "tooling"),
