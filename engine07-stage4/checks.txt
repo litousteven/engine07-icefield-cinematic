@@ -1,0 +1,14 @@
+audit.log
+ISLANDS 22594 main 22594 unlinked groups in scope:
+Unlinked islands 0
+08A Rod mount pairs 14 unexpected overlaps 0
+10H Servo rods mount pairs 14 unexpected overlaps 0
+Rocker versus curved web 0
+Door versus curved web 0
+bevel.log
+ISLANDS 22594 main 22594 unlinked groups in scope:
+Unlinked islands 0
+08A Rod mount pairs 14 unexpected overlaps 0
+10H Servo rods mount pairs 14 unexpected overlaps 0
+Rocker versus curved web 0
+Door versus curved web 0
