@@ -1,0 +1,28 @@
+base.log
+ISLANDS 25899 main 25899 unlinked groups in scope:
+Unlinked islands 0
+08 Lift cylinder mount pairs 14 unexpected overlaps 0
+08A Rod mount pairs 14 unexpected overlaps 0
+10H Servo rods mount pairs 14 unexpected overlaps 0
+Leg crank versus curved web 0
+Door versus curved web 0
+PAIR 08 Lift cylinder 06 Pins 0
+PAIR 10 Head grille 41 Crown 0
+PAIR 03 Sling 10 Drum 0
+PAIR 05 Annular emitters 01 Main splitter 0
+PAIR 01 Main splitter 01B Igniter 0
+PAIR 06 Bifurcated collector 05 Annular emitters 0
+bevel.log
+ISLANDS 25899 main 25899 unlinked groups in scope:
+Unlinked islands 0
+08 Lift cylinder mount pairs 14 unexpected overlaps 0
+08A Rod mount pairs 14 unexpected overlaps 0
+10H Servo rods mount pairs 14 unexpected overlaps 0
+Leg crank versus curved web 0
+Door versus curved web 0
+PAIR 08 Lift cylinder 06 Pins 0
+PAIR 10 Head grille 41 Crown 0
+PAIR 03 Sling 10 Drum 0
+PAIR 05 Annular emitters 01 Main splitter 0
+PAIR 01 Main splitter 01B Igniter 0
+PAIR 06 Bifurcated collector 05 Annular emitters 0
