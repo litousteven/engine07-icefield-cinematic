@@ -434,6 +434,75 @@ def add_platform_details(builder, shape):
                 p("roof_bolts", "alloy").cylinder(
                     f"bay {bay+1} exchanger clamp", (x, y, zz), (x, y, zz + .11),
                     .10, "alloy", 6)
+        # Trial32: next reference-led macro pass. Original shows heavy,
+        # non-uniform trapezoid cooling cowls around its shoulder machinery,
+        # not only circular fins. Build a deep raised cowl around each main
+        # exchanger louvre bed: thick tapered front/back lips and side cheeks
+        # (all real chamfered prisms), alloy clamp trims, and an outer lip
+        # recessed radiator slot with raised bars. Heights vary per bay so
+        # the silhouette is deliberately non-uniform rather than a comb ring.
+        cowl_h = (1.08, .78, .96, .68, .93, .73, .89)[bay]
+        lip_zt = zm + cowl_h
+        _block(p("roof_cowl", "steel"),
+               f"bay {bay+1} cooling cowl heavy front lip",
+               theta, 20.035, 0, .205, 1.76, zm - .075, lip_zt,
+               .115, .25, "steel", .80)
+        back_zt = zm + cowl_h * .90
+        _block(p("roof_cowl", "steel"),
+               f"bay {bay+1} cooling cowl raked back lip",
+               theta, 18.075, 0, .185, 1.68, zm - .07, back_zt,
+               .10, .24, "steel", .81)
+        cheek_zts = []
+        for sign in (-1, 1):
+            cheek_zt = zm + cowl_h * .82
+            cheek_zts.append(cheek_zt)
+            _block(p("roof_cowl", "steel"),
+                   f"bay {bay+1} cooling cowl side cheek {sign:+d}",
+                   theta, 19.08, sign * 1.64, .86, .205, zm - .07, cheek_zt,
+                   .20, .075, "steel", .82)
+            # Raised alloy clamp strip along cheek crown.
+            _block(p("roof_cowl_trim", "alloy"),
+                   f"bay {bay+1} cooling cowl cheek alloy trim {sign:+d}",
+                   theta, 19.08, sign * 1.64, .73, .155,
+                   cheek_zt - .07, cheek_zt + .092,
+                   .155, .058, "alloy", .91)
+            # Three dark vent pockets down outside of each cheek (real inset).
+            for j, dt in enumerate((-.42, 0.0, .42)):
+                _block(p("roof_cowl_dark", "graphite"),
+                       f"bay {bay+1} cooling cowl cheek vent pocket {sign:+d} {j+1}",
+                       theta, 19.922 - .052 * j, sign * 1.64 + dt,
+                       .052, .246, zm + .20 + .04 * j, zm + .52 + .04 * j,
+                       .018, .055, "graphite", .93)
+        # Bright cap across the outer lip and a matching inset back stiffener.
+        _block(p("roof_cowl_trim", "alloy"),
+               f"bay {bay+1} cooling cowl front alloy crest",
+               theta, 20.085, 0, .142, 1.59, lip_zt - .065, lip_zt + .095,
+               .06, .20, "alloy", .88)
+        _block(p("roof_cowl_trim", "steel"),
+               f"bay {bay+1} cooling cowl back alloy stiffener",
+               theta, 18.035, 0, .105, 1.54, back_zt - .065, back_zt + .075,
+               .045, .17, "alloy", .90)
+        # Recessed intake slot on the outward face of the front lip, with
+        # eleven raised alloy/steel bars and bolted cheeks at both ends.
+        slot_lo, slot_hi = zm + .105, lip_zt - .235
+        _block(p("roof_cowl_dark", "graphite"),
+               f"bay {bay+1} cooling cowl front lip deep intake slot",
+               theta, 20.244, 0, .050, 1.47, slot_lo, slot_hi,
+               .022, .15, "graphite", .995)
+        for j in range(11):
+            tc = -1.25 + j * .25
+            bm = "alloy" if j % 3 else "steel"
+            _block(p("roof_cowl_bars", bm),
+                   f"bay {bay+1} cooling cowl front lip intake bar {j+1:02d}",
+                   theta, 20.293, tc, .035, .041, slot_lo + .047,
+                   slot_hi - (.055 if j in (2, 8) else .018),
+                   .010, .013, bm, .975)
+        for tc in (-1.40, 1.40):
+            for zz in (slot_lo + .04, slot_hi - .045):
+                p("roof_cowl_bolts", "alloy").cylinder(
+                    f"bay {bay+1} cooling cowl lip clamp",
+                    _at(theta, 20.258, tc, zz), _at(theta, 20.365, tc, zz),
+                    .058, "alloy", 6)
         # Two flanking horizontal-piston service units with end glands.
         for sign, rel in ((-1, -11.15), (1, 11.15)):
             th = theta + radians(rel)
@@ -695,6 +764,11 @@ def add_platform_details(builder, shape):
         "roof_side_brace": ("Platform • bay housing outer-face gothic load braces", "steel"),
         "roof_side_bolts": ("Platform • bay housing outer-face clamps and apex pins", "alloy"),
         "roof_side_copper": ("Platform • bay housing outer-face copper downcomers", "warm"),
+        "roof_cowl": ("Platform • non-uniform cast trapezoid cooling cowls", "steel"),
+        "roof_cowl_trim": ("Platform • cooling cowl alloy crown trims", "tooling"),
+        "roof_cowl_dark": ("Platform • cooling cowl real graphite vent pockets/slots", "graphite"),
+        "roof_cowl_bars": ("Platform • cooling cowl front-lip raised intake bars", "tooling"),
+        "roof_cowl_bolts": ("Platform • cooling cowl lip clamp studs", "alloy"),
         "rim_face_dark": ("Platform • rim compressor outer-face intake graphite bed", "graphite"),
         "rim_face_fins": ("Platform • rim compressor outer-face intake heat fins", "tooling"),
         "rim_face_ties": ("Platform • rim compressor outer-face intake cross bars", "tooling"),
