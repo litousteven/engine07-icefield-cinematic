@@ -1,0 +1,470 @@
+{
+  "schema": "m10-platform-geometry-audit-raw-v1",
+  "label": "trial35",
+  "file": "D:\\litou\\project\\blender\\engine\\analysis\\engine07-review\\full\\rebuild\\verification\\platform\\candidates\\trial35\\Engine07-M10-trial35-WIP.blend",
+  "claimed_gate_pass": false,
+  "status": "RAW_DIAGNOSTIC_ONLY_NOT_G4_SIGNOFF",
+  "scene_mesh_object_total": 4848,
+  "platform_object_prefix": "Platform",
+  "all_authored_platform": {
+    "objects": 97,
+    "vertices": 53464,
+    "polygons": 34590,
+    "triangles_equivalent": 93312,
+    "surface_area_world_units_squared": 7408.4611,
+    "bounds_world_min": [
+      -28.7376,
+      -30.7134,
+      4.958
+    ],
+    "bounds_world_max": [
+      31.9609,
+      31.1396,
+      15.2221
+    ],
+    "area_weighted_normal_bins": {
+      "bits": 4.098131049627029,
+      "effective_bins": 60.22761991230317,
+      "occupied_bins": 421
+    },
+    "normal_bins_definition": "unit normal components rounded to 0.2 in [-1,1]",
+    "orientation_area_fraction": {
+      "horizontal_abs_nz_ge_0.95": 0.4043,
+      "vertical_abs_nz_le_0.10": 0.4131,
+      "sloped_intermediate": 0.1826
+    },
+    "polygon_area": {
+      "max_single_face": 8.9542,
+      "quantiles_over_0.01m2_q50_q90_q99": [
+        0.08728301525115967,
+        0.7664377689361572,
+        3.0865097045898438
+      ],
+      "area_fraction_faces_ge_1m2": 0.5452,
+      "area_fraction_faces_ge_2m2": 0.2848
+    },
+    "elevation": {
+      "0.25m_bin_count": 42,
+      "bins_with_ge_0.5_percent_surface_area": 32,
+      "min_significant_z": 5.75,
+      "max_significant_z": 14.5,
+      "area_fraction_highest_slab": 0.0858
+    },
+    "limitations": [
+      "Raw mesh facts only; no frozen G4 thresholds and no PASS claimed.",
+      "Does not yet measure local depth variance, minimum plate thickness, connected solid separation, true openness of each slot, or suspended thin-sheet ratio.",
+      "Polygon area is a diagnostic of plain flat faces, not by itself proof of fake detail.",
+      "World bounds are authored world coordinates, corners may be chamfered."
+    ]
+  },
+  "groups": {
+    "underside_subsystem": {
+      "objects": 14,
+      "vertices": 6608,
+      "polygons": 4102,
+      "triangles_equivalent": 11620,
+      "surface_area_world_units_squared": 840.8078,
+      "bounds_world_min": [
+        -20.6608,
+        -20.2515,
+        6.8964
+      ],
+      "bounds_world_max": [
+        18.9845,
+        20.2624,
+        8.4504
+      ],
+      "area_weighted_normal_bins": {
+        "bits": 3.1598919107067127,
+        "effective_bins": 23.568048337697945,
+        "occupied_bins": 177
+      },
+      "normal_bins_definition": "unit normal components rounded to 0.2 in [-1,1]",
+      "orientation_area_fraction": {
+        "horizontal_abs_nz_ge_0.95": 0.5646,
+        "vertical_abs_nz_le_0.10": 0.1878,
+        "sloped_intermediate": 0.2476
+      },
+      "polygon_area": {
+        "max_single_face": 6.84489,
+        "quantiles_over_0.01m2_q50_q90_q99": [
+          0.07060784846544266,
+          0.30039137601852417,
+          1.5976009368896484
+        ],
+        "area_fraction_faces_ge_1m2": 0.5473,
+        "area_fraction_faces_ge_2m2": 0.1723
+      },
+      "elevation": {
+        "0.25m_bin_count": 7,
+        "bins_with_ge_0.5_percent_surface_area": 7,
+        "min_significant_z": 7.0,
+        "max_significant_z": 8.5,
+        "area_fraction_highest_slab": 0.2859
+      },
+      "limitations": [
+        "Raw mesh facts only; no frozen G4 thresholds and no PASS claimed.",
+        "Does not yet measure local depth variance, minimum plate thickness, connected solid separation, true openness of each slot, or suspended thin-sheet ratio.",
+        "Polygon area is a diagnostic of plain flat faces, not by itself proof of fake detail.",
+        "World bounds are authored world coordinates, corners may be chamfered."
+      ]
+    },
+    "cooling_cowls": {
+      "objects": 8,
+      "vertices": 3360,
+      "polygons": 2128,
+      "triangles_equivalent": 5824,
+      "surface_area_world_units_squared": 302.5449,
+      "bounds_world_min": [
+        -20.365,
+        -20.3741,
+        9.1842
+      ],
+      "bounds_world_max": [
+        19.4424,
+        20.3743,
+        11.8384
+      ],
+      "area_weighted_normal_bins": {
+        "bits": 3.717344701266634,
+        "effective_bins": 41.154970156134425,
+        "occupied_bins": 189
+      },
+      "normal_bins_definition": "unit normal components rounded to 0.2 in [-1,1]",
+      "orientation_area_fraction": {
+        "horizontal_abs_nz_ge_0.95": 0.2798,
+        "vertical_abs_nz_le_0.10": 0.5583,
+        "sloped_intermediate": 0.1619
+      },
+      "polygon_area": {
+        "max_single_face": 3.14127,
+        "quantiles_over_0.01m2_q50_q90_q99": [
+          0.033328067511320114,
+          0.5021502375602722,
+          2.326558828353882
+        ],
+        "area_fraction_faces_ge_1m2": 0.3803,
+        "area_fraction_faces_ge_2m2": 0.1963
+      },
+      "elevation": {
+        "0.25m_bin_count": 8,
+        "bins_with_ge_0.5_percent_surface_area": 7,
+        "min_significant_z": 10.25,
+        "max_significant_z": 11.75,
+        "area_fraction_highest_slab": 0.5048
+      },
+      "limitations": [
+        "Raw mesh facts only; no frozen G4 thresholds and no PASS claimed.",
+        "Does not yet measure local depth variance, minimum plate thickness, connected solid separation, true openness of each slot, or suspended thin-sheet ratio.",
+        "Polygon area is a diagnostic of plain flat faces, not by itself proof of fake detail.",
+        "World bounds are authored world coordinates, corners may be chamfered."
+      ]
+    },
+    "main_exchanger_outer_faces": {
+      "objects": 8,
+      "vertices": 4004,
+      "polygons": 2534,
+      "triangles_equivalent": 6944,
+      "surface_area_world_units_squared": 231.8054,
+      "bounds_world_min": [
+        -20.49,
+        -20.3048,
+        8.5565
+      ],
+      "bounds_world_max": [
+        19.1113,
+        20.3048,
+        10.4527
+      ],
+      "area_weighted_normal_bins": {
+        "bits": 3.5137409654896152,
+        "effective_bins": 33.5736309428347,
+        "occupied_bins": 188
+      },
+      "normal_bins_definition": "unit normal components rounded to 0.2 in [-1,1]",
+      "orientation_area_fraction": {
+        "horizontal_abs_nz_ge_0.95": 0.1273,
+        "vertical_abs_nz_le_0.10": 0.8342,
+        "sloped_intermediate": 0.0384
+      },
+      "polygon_area": {
+        "max_single_face": 5.49349,
+        "quantiles_over_0.01m2_q50_q90_q99": [
+          0.04275639355182648,
+          0.20657198131084442,
+          0.6818385124206543
+        ],
+        "area_fraction_faces_ge_1m2": 0.3318,
+        "area_fraction_faces_ge_2m2": 0.3318
+      },
+      "elevation": {
+        "0.25m_bin_count": 9,
+        "bins_with_ge_0.5_percent_surface_area": 8,
+        "min_significant_z": 8.5,
+        "max_significant_z": 10.5,
+        "area_fraction_highest_slab": 0.7783
+      },
+      "limitations": [
+        "Raw mesh facts only; no frozen G4 thresholds and no PASS claimed.",
+        "Does not yet measure local depth variance, minimum plate thickness, connected solid separation, true openness of each slot, or suspended thin-sheet ratio.",
+        "Polygon area is a diagnostic of plain flat faces, not by itself proof of fake detail.",
+        "World bounds are authored world coordinates, corners may be chamfered."
+      ]
+    },
+    "rim_compressor_outer_faces": {
+      "objects": 7,
+      "vertices": 3024,
+      "polygons": 1904,
+      "triangles_equivalent": 5264,
+      "surface_area_world_units_squared": 86.15,
+      "bounds_world_min": [
+        -22.02,
+        -21.7165,
+        8.9122
+      ],
+      "bounds_world_max": [
+        20.3761,
+        21.7165,
+        9.6837
+      ],
+      "area_weighted_normal_bins": {
+        "bits": 3.413040842208612,
+        "effective_bins": 30.35741616067796,
+        "occupied_bins": 221
+      },
+      "normal_bins_definition": "unit normal components rounded to 0.2 in [-1,1]",
+      "orientation_area_fraction": {
+        "horizontal_abs_nz_ge_0.95": 0.2154,
+        "vertical_abs_nz_le_0.10": 0.7577,
+        "sloped_intermediate": 0.0269
+      },
+      "polygon_area": {
+        "max_single_face": 1.70522,
+        "quantiles_over_0.01m2_q50_q90_q99": [
+          0.0136930076405406,
+          0.060047391802072525,
+          1.7052158117294312
+        ],
+        "area_fraction_faces_ge_1m2": 0.2771,
+        "area_fraction_faces_ge_2m2": 0.0
+      },
+      "elevation": {
+        "0.25m_bin_count": 4,
+        "bins_with_ge_0.5_percent_surface_area": 4,
+        "min_significant_z": 9.0,
+        "max_significant_z": 9.75,
+        "area_fraction_highest_slab": 0.6943
+      },
+      "limitations": [
+        "Raw mesh facts only; no frozen G4 thresholds and no PASS claimed.",
+        "Does not yet measure local depth variance, minimum plate thickness, connected solid separation, true openness of each slot, or suspended thin-sheet ratio.",
+        "Polygon area is a diagnostic of plain flat faces, not by itself proof of fake detail.",
+        "World bounds are authored world coordinates, corners may be chamfered."
+      ]
+    },
+    "outer_shoulder_face_grilles": {
+      "objects": 7,
+      "vertices": 4480,
+      "polygons": 2828,
+      "triangles_equivalent": 7784,
+      "surface_area_world_units_squared": 99.4588,
+      "bounds_world_min": [
+        -21.8335,
+        -21.9204,
+        8.6358
+      ],
+      "bounds_world_max": [
+        21.152,
+        21.9204,
+        9.3631
+      ],
+      "area_weighted_normal_bins": {
+        "bits": 3.5032258404059324,
+        "effective_bins": 33.22244960756572,
+        "occupied_bins": 278
+      },
+      "normal_bins_definition": "unit normal components rounded to 0.2 in [-1,1]",
+      "orientation_area_fraction": {
+        "horizontal_abs_nz_ge_0.95": 0.2039,
+        "vertical_abs_nz_le_0.10": 0.7578,
+        "sloped_intermediate": 0.0383
+      },
+      "polygon_area": {
+        "max_single_face": 1.01146,
+        "quantiles_over_0.01m2_q50_q90_q99": [
+          0.03445200249552727,
+          0.16668701171875,
+          1.011459231376648
+        ],
+        "area_fraction_faces_ge_1m2": 0.2847,
+        "area_fraction_faces_ge_2m2": 0.0
+      },
+      "elevation": {
+        "0.25m_bin_count": 3,
+        "bins_with_ge_0.5_percent_surface_area": 3,
+        "min_significant_z": 8.75,
+        "max_significant_z": 9.25,
+        "area_fraction_highest_slab": 0.7212
+      },
+      "limitations": [
+        "Raw mesh facts only; no frozen G4 thresholds and no PASS claimed.",
+        "Does not yet measure local depth variance, minimum plate thickness, connected solid separation, true openness of each slot, or suspended thin-sheet ratio.",
+        "Polygon area is a diagnostic of plain flat faces, not by itself proof of fake detail.",
+        "World bounds are authored world coordinates, corners may be chamfered."
+      ]
+    },
+    "shoulder_pipe_bundles": {
+      "objects": 3,
+      "vertices": 3584,
+      "polygons": 2128,
+      "triangles_equivalent": 6496,
+      "surface_area_world_units_squared": 82.9606,
+      "bounds_world_min": [
+        -21.9377,
+        -21.8608,
+        8.268
+      ],
+      "bounds_world_max": [
+        20.7779,
+        21.8706,
+        11.2536
+      ],
+      "area_weighted_normal_bins": {
+        "bits": 5.4346402072698545,
+        "effective_bins": 229.21036521515703,
+        "occupied_bins": 314
+      },
+      "normal_bins_definition": "unit normal components rounded to 0.2 in [-1,1]",
+      "orientation_area_fraction": {
+        "horizontal_abs_nz_ge_0.95": 0.0424,
+        "vertical_abs_nz_le_0.10": 0.109,
+        "sloped_intermediate": 0.8486
+      },
+      "polygon_area": {
+        "max_single_face": 0.0721,
+        "quantiles_over_0.01m2_q50_q90_q99": [
+          0.035464171320199966,
+          0.056813180446624756,
+          0.07210014015436172
+        ],
+        "area_fraction_faces_ge_1m2": 0.0,
+        "area_fraction_faces_ge_2m2": 0.0
+      },
+      "elevation": {
+        "0.25m_bin_count": 13,
+        "bins_with_ge_0.5_percent_surface_area": 11,
+        "min_significant_z": 8.5,
+        "max_significant_z": 11.0,
+        "area_fraction_highest_slab": 0.2529
+      },
+      "limitations": [
+        "Raw mesh facts only; no frozen G4 thresholds and no PASS claimed.",
+        "Does not yet measure local depth variance, minimum plate thickness, connected solid separation, true openness of each slot, or suspended thin-sheet ratio.",
+        "Polygon area is a diagnostic of plain flat faces, not by itself proof of fake detail.",
+        "World bounds are authored world coordinates, corners may be chamfered."
+      ]
+    },
+    "crown_petals": {
+      "objects": 5,
+      "vertices": 2912,
+      "polygons": 2016,
+      "triangles_equivalent": 4704,
+      "surface_area_world_units_squared": 397.2097,
+      "bounds_world_min": [
+        -15.116,
+        -15.116,
+        12.1321
+      ],
+      "bounds_world_max": [
+        15.116,
+        15.116,
+        13.2448
+      ],
+      "area_weighted_normal_bins": {
+        "bits": 4.709673860159684,
+        "effective_bins": 111.0159472775122,
+        "occupied_bins": 222
+      },
+      "normal_bins_definition": "unit normal components rounded to 0.2 in [-1,1]",
+      "orientation_area_fraction": {
+        "horizontal_abs_nz_ge_0.95": 0.0121,
+        "vertical_abs_nz_le_0.10": 0.1235,
+        "sloped_intermediate": 0.8645
+      },
+      "polygon_area": {
+        "max_single_face": 2.92262,
+        "quantiles_over_0.01m2_q50_q90_q99": [
+          0.15900146961212158,
+          2.2097768783569336,
+          2.922617197036743
+        ],
+        "area_fraction_faces_ge_1m2": 0.7236,
+        "area_fraction_faces_ge_2m2": 0.7236
+      },
+      "elevation": {
+        "0.25m_bin_count": 5,
+        "bins_with_ge_0.5_percent_surface_area": 5,
+        "min_significant_z": 12.25,
+        "max_significant_z": 13.25,
+        "area_fraction_highest_slab": 0.4604
+      },
+      "limitations": [
+        "Raw mesh facts only; no frozen G4 thresholds and no PASS claimed.",
+        "Does not yet measure local depth variance, minimum plate thickness, connected solid separation, true openness of each slot, or suspended thin-sheet ratio.",
+        "Polygon area is a diagnostic of plain flat faces, not by itself proof of fake detail.",
+        "World bounds are authored world coordinates, corners may be chamfered."
+      ]
+    },
+    "gothic_buttresses": {
+      "objects": 7,
+      "vertices": 2184,
+      "polygons": 1400,
+      "triangles_equivalent": 3752,
+      "surface_area_world_units_squared": 205.3754,
+      "bounds_world_min": [
+        -20.6451,
+        -20.711,
+        8.8807
+      ],
+      "bounds_world_max": [
+        19.8099,
+        20.711,
+        12.195
+      ],
+      "area_weighted_normal_bins": {
+        "bits": 4.043996660994367,
+        "effective_bins": 57.05391289053304,
+        "occupied_bins": 190
+      },
+      "normal_bins_definition": "unit normal components rounded to 0.2 in [-1,1]",
+      "orientation_area_fraction": {
+        "horizontal_abs_nz_ge_0.95": 0.1808,
+        "vertical_abs_nz_le_0.10": 0.6456,
+        "sloped_intermediate": 0.1735
+      },
+      "polygon_area": {
+        "max_single_face": 0.69661,
+        "quantiles_over_0.01m2_q50_q90_q99": [
+          0.0994010791182518,
+          0.6520004272460938,
+          0.6966108679771423
+        ],
+        "area_fraction_faces_ge_1m2": 0.0,
+        "area_fraction_faces_ge_2m2": 0.0
+      },
+      "elevation": {
+        "0.25m_bin_count": 12,
+        "bins_with_ge_0.5_percent_surface_area": 12,
+        "min_significant_z": 9.0,
+        "max_significant_z": 12.25,
+        "area_fraction_highest_slab": 0.5701
+      },
+      "limitations": [
+        "Raw mesh facts only; no frozen G4 thresholds and no PASS claimed.",
+        "Does not yet measure local depth variance, minimum plate thickness, connected solid separation, true openness of each slot, or suspended thin-sheet ratio.",
+        "Polygon area is a diagnostic of plain flat faces, not by itself proof of fake detail.",
+        "World bounds are authored world coordinates, corners may be chamfered."
+      ]
+    }
+  }
+}

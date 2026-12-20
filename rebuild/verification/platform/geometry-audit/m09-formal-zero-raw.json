@@ -1,0 +1,11 @@
+{
+  "schema": "m10-platform-geometry-audit-raw-v1",
+  "label": "M09-formal-negative",
+  "file": "D:\\litou\\project\\blender\\engine\\analysis\\engine07-review\\full\\rebuild\\Engine07-Rebuild.blend",
+  "claimed_gate_pass": false,
+  "status": "RAW_DIAGNOSTIC_ONLY_NOT_G4_SIGNOFF",
+  "scene_mesh_object_total": 4751,
+  "platform_object_prefix": "Platform",
+  "all_authored_platform": null,
+  "groups": {}
+}
