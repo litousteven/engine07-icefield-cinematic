@@ -17,3 +17,6 @@ __pycache__/
 /testlog
 /zlog
 .DS_Store
+
+/engine07-stage6/work/
+/engine07-stage6/comparisons/ref_*.jpg

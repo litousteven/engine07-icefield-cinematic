@@ -1,0 +1,17 @@
+00:00.468  blend            | Read blend: "D:\litou\project\blender\engine-03\Versions\engine07-stage6\scenes\clay.blend"
+00:01.000  blend            | Read blend: "D:\litou\project\blender\engine-03\Versions\engine07-stage6\scenes\cinematic.blend"
+clay 1639 objects 51 collections //..\renders\clay_approach.png
+60 Icefield 139
+61 Surface facilities 431
+62 Weather and light 9
+63 Cinematic cameras 5
+Paths and collections OK
+cinematic 1639 objects 51 collections //..\renders\approach.png
+60 Icefield 139
+61 Surface facilities 431
+62 Weather and light 9
+63 Cinematic cameras 5
+Paths and collections OK
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
