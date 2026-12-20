@@ -1,4 +1,4 @@
-"""Add an editable icefield set to the Stage 5 engine. Run inside Blender."""
+"""Add an editable icefield set to the seven-arm engine. Run inside Blender."""
 from pathlib import Path
 from math import sin, cos, pi
 import sys, random
@@ -10,7 +10,13 @@ STAGE = HERE.parent
 args = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 draft = 'draft' in args
 rng = random.Random(75)
-bpy.ops.wm.open_mainfile(filepath=str(STAGE.parent/'engine07-stage5/scenes/paint.blend'))
+import runpy
+original=sys.argv
+try:
+    sys.argv=['blender','--','paint','in_memory']
+    runpy.run_path(str(HERE/'engine.py'))
+finally:
+    sys.argv=original
 scene = bpy.context.scene
 scene.render.engine='CYCLES'
 scene.cycles.samples=5 if draft else 18

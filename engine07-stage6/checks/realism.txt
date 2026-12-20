@@ -1,0 +1,8 @@
+clay_summit.png (1152, 1584)
+summit.png (1152, 1584)
+clay_slope.png (1600, 1000)
+slope.png (1600, 1000)
+clay_orbit.png (1800, 1440)
+orbit.png (1800, 1440)
+clay_bay.png (1080, 1440)
+bay.png (1080, 1440)
