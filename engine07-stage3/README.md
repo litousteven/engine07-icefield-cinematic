@@ -13,14 +13,14 @@
   
 ## 复现
 
-在本目录运行 PowerShell，按安装位置调整 Blender 路径。输出写入脚本所在目录。同名工程和渲染会更新。
+在本目录运行 PowerShell，按安装位置调整 Blender 路径。工程输出到 scenes，渲染输出到 renders。同名工程和渲染会更新。
 
     $b = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
-    & $b -b --factory-startup --python-exit-code 1 -P engine.py -- clay amber blue front plan gallery hydraulic reverse overview arm saddle
-    & $b -b --factory-startup --python-exit-code 1 -P engine.py -- paint overview blue
-    foreach ($a in 12,16,20,24) { & $b -b --factory-startup --python-exit-code 1 -P engine.py -- "study$a" }
-    & $b -b clay.blend --python-exit-code 1 -P verify.py
-    & $b -b paint.blend --python-exit-code 1 -P verify.py
+    & $b -b --factory-startup --python-exit-code 1 -P scripts/engine.py -- clay amber blue front plan gallery hydraulic reverse overview arm saddle
+    & $b -b --factory-startup --python-exit-code 1 -P scripts/engine.py -- paint overview blue
+    foreach ($a in 12,16,20,24) { & $b -b --factory-startup --python-exit-code 1 -P scripts/engine.py -- "study$a" }
+    & $b -b scenes/clay.blend --python-exit-code 1 -P scripts/verify.py
+    & $b -b scenes/paint.blend --python-exit-code 1 -P scripts/verify.py
 
 clay 后省略机位名可渲染全部。amber 和 blue 对应两张实物图，front 正面，plan 俯视，overview 斜上，gallery 平台，hydraulic 油缸，saddle 肩座，arm 侧舱，reverse 低机位，另有 refLow、refHigh、refVideo、refArm、valve、toe。study 只输出坡度试渲。仓库预览为 JPG，原始 PNG 按需生成。
 

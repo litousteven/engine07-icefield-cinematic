@@ -4,9 +4,16 @@ from mathutils import Vector as V,Matrix as M
 from collections import defaultdict
 b.ops.wm.read_factory_settings(use_empty=True)
 S=b.context.scene
-root=os.path.dirname(os.path.abspath(__file__))
+root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 arg=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else ['clay']
 mode=arg[0];pilot=mode=='pilot';color=mode=='paint'
+is_study = mode.startswith('study')
+is_probe = mode in ('test', 'probe')
+scene_dir = os.path.join(root, 'work', 'scenes') if is_probe else os.path.join(root, 'scenes')
+if not is_study:
+ os.makedirs(scene_dir, exist_ok=True)
+render_dir = os.path.join(root, 'work', 'studies') if is_study or is_probe else os.path.join(root, 'renders')
+
 D=tau/7
 study=mode.startswith('study')
 degrees=float(mode[5:]) if study else 20
@@ -23,13 +30,15 @@ def mounted(a,x,y):
  T=M.Rotation(a,3,'Z')@V((x,y,10.48+surface(x,y)))-R@V((x,y,10.48))
 def fit_point(q):
  x,y,z=q;r=math.hypot(x,y)
- if C.startswith(('40 ','41 ','50 ')):return V((x*.856,y*.856,16.68+(z-17.82)*.885))
+ if C.startswith(('40 ','41 ','50 ')):return V((x*.856,y*.856,16.17+(z-17.82)*.84))
  if C.startswith('10 '):
   m=min(1,max(0,(z-13.6)/4.22))
-  return V((x*(1-.144*m),y*(1-.144*m),z-1.14*m))
+  return V((x*(1-.144*m),y*(1-.144*m),z-1.65*m))
  if not C.startswith('20 '):return q
  key=section.split()[0]
- if key in ('04','05'):dz=gate
+ if key in ('04','05'):
+  # Reduce door clear width while keeping the frame upright.
+  return V((x,y,z+gate))
  elif key in ('06C','07','10','11','11B'):dz=.77*max(0,min(1,(13.53-z)/2.67))
  elif key=='14':
   # Follow shoulder and meet the upper chord at the tangent point.
@@ -190,8 +199,8 @@ def leg(i):
    axle(*pt(x,-.167,.7),.177,.164,1)
    axle(*pt(x,-.261,.7),.092,.094,2)
   for f in (.56,.81):
-   pipe([pt(24.1,.47,f),pt(24.44,.04,f),pt(25.8,.04,f),pt(26.12,.47,f)],.068)
-  for x in (21.8,28.07):
+   pipe([pt(24.48,.47,f),pt(24.65,.04,f),pt(25.8,.04,f),pt(26.12,.47,f)],.068)
+  for x in (23.864,28.07):
    part('10 Bell crank '+str(s))
    p=pt(x,-.09,.52)
    if x>27:
@@ -199,8 +208,8 @@ def leg(i):
     cheek([(x-.62,Z(x-.62)-.44),(x+.62,Z(x+.62)-.44),(x+.24,p[2]-.19),(x-.26,p[2]-.19)],y,.25,1)
     for e in (-.45,.45):
      beam(pt(x+e,-.12,.85),p,.12,.132,0)
-    strut(pt(x,-.08,.52),pt(x+1.46,.018,.18),.159)
-    axle(*pt(x+1.46,.018,.18),.173,.435,1)
+    strut(pt(x,-.08,.52),pt(x+1.267,.018,.18),.159)
+    axle(*pt(x+1.267,.018,.18),.173,.435,1)
    for e,f in ([(-.66,.83),(.49,.17)] if x<27 else [(-.61,.18)]):
     q=pt(x+e,.02,f)
     beam(p,q,.17,.15,2);axle(*q,.14,.44,1)
@@ -221,68 +230,166 @@ def leg(i):
    for f in (.45,.82):
     beam(pt(x,.21,f),pt(x,1.25,f),.109,.154,2)
   part('10D Crosshead '+str(s))
-  for x in (22.18,26.49,29.73):
-   for h in (.18,.81):axle(*pt(x,.31,h),.132,.64,2)
+  for x in (26.28,29.67):
+   for h in (.18,.81):axle(*pt(x,.065,h),.107,.553,2)
    for e in (-1,1):
-    beam(pt(x+e*.064,.199,.182),pt(x+.171+e*.064,.199,.824),.093,.103,2)
-   beam(pt(x,.173,.516),pt(x+.29,.173,.819),.199,.153,0)
+    beam(pt(x+e*.064,-.097,.182),pt(x+.171+e*.064,-.097,.824),.093,.103,2)
+   beam(pt(x,-.09,.516),pt(x+.29,-.09,.819),.199,.153,0)
+  # Secondary cylinders sit outboard of the return lines, below the lip.
+  part('10E Diagonal servos '+str(s))
+  for x,dx in ((22.81,-.26),(26.05,-.126),(28.93,.184)):
+   for h,dh in ((.81,-.266),(.182,.278)):
+    p=pt(x,-.41,h);q=pt(x+dx,-.41,h+dh)
+    part('10H Servo rods '+str(s))
+    strut(p,q,.107)
+    part('10E Diagonal servos '+str(s))
+    for X,F in ((x,h),(x+dx,h+dh)):
+     axle(*pt(X,-.209,F),.117,.657,0)
+     axle(*pt(X,-.549,F),.083,.084,2)
+     beam(pt(X,.285,F),pt(X,.034,F),.23,.237,1)
+  part('10F Service hatch '+str(s))
+  for x in (22.71,24.79,25.83,28.87):
+   u=x-.223;v=x+.223
+   for h in (.527,.829):
+    beam(pt(u,.31,h),pt(v,.31,h),.223,.107,0)
+   for k in (u,v):
+    beam(pt(k,.341,.533),pt(k,.341,.816),.122,.134,1)
+   beam(pt(x,.429,.54),pt(x,.429,.81),.321,.213,2)
+   for h in (.621,.683,.745):
+    beam(pt(u+.065,.293,h),pt(v-.065,.293,h),.096,.055,1)
+   pin(*pt(u,.213,.569),.064,.324,2)
+  part('10G Return header '+str(s))
+  for x0,x1 in [(20.37,22.63),(22.7,26.31),(27.18,29.82)]:
+   pipe([pt(x0,.64,.143),pt(x0+.21,.507,.08),pt(x1-.2,.507,.08),pt(x1,.62,.176)],.064,3)
+   for x in (x0+.32,x1-.31):
+    beam(pt(x-.056,.507,.08),pt(x+.056,.507,.08),.098,None,2)
+    beam(pt(x,.32,.122),pt(x,.524,.122),.131,.167,0)
   part('11 Toe trunnion '+str(s))
   beam(pt(30.32,.4,.14),pt(31.87,.4,.8),.51,.41,0)
   beam(pt(30.32,.4,.83),pt(31.87,.4,.26),.28,.29,1)
   axle(*pt(31.21,.31,.47),.41,.93,2);axle(*pt(31.21,-.19,.47),.26,.18,1)
   for x in (32.21,33.04):beam(pt(x,.46,.12),pt(x,.46,.91),.45,.64,1)
- # follow the actual crown of each pitch with local plates
+ # Each tray follows the local chord; dimensions are measured along the deck.
  for j,(p,q) in enumerate(zip(stations,stations[1:])):
   x,w,z,_=p;X,W2,H,_=q;l=math.hypot(X-x,H-z)
   zone(name,a,math.atan2(z-H,X-x),x,0,z)
-  part('12 Dorsal / %d'%j)
-  box(l*.5,0,.13,l+.03,1.27,.32,2,.108)
+  part('12 Skin / %d'%j)
+  def path(points,width,thick,mat):
+   for u,v in zip(points,points[1:]):beam(u,v,width,thick,mat)
   for s in (-1,1):
    def tile(poly,h,d,m):panel([(u,v*s) for u,v in poly],h,d,m)
-   tile([(.035,.71),(.035,w-.09),(.6*l,W2-.08),(.83*l,W2-.48),(l-.03,W2-.48),(l-.03,1.04),(.7*l,.71)],.0,.183,1)
-   tile([(.12,w-.21),(.11,w-.63),(.52*l,W2-.69),(.69*l,W2-1.13),(.91*l,W2-1.11),(.65*l,W2-.27)],.177,.147,2)
-   beam((.09,s*(w-.14),.207),(.57*l,s*(W2-.16),.207),.12,.15,1)
-   beam((.57*l,s*(W2-.16),.207),(.83*l,s*(W2-.56),.207),.12,.15,1)
-   for k in range(7):box(.66*l+k*.043*l,s*(W2-.31),.079,.024*l,.4,.145,0)
-   if j in (3,4):
-    tile([(.1,1.38),(.5,1.69),(.5*l,1.65),(.72*l,1.31),(.49*l,1.21)],.196,.158,1)
-    for t in (.24,.48):
-     box(l*t,1.39*s,.438,.23,.76,.223,1,.044)
-     box(l*t,1.39*s,.551,.109,.39,.063,0)
-    for k in range(8):box(.72*l+k*.113,1.26*s,.256,.061,.51,.133,2)
-   if j in (0,3,4,6):
-    yy=1.18 if j!=0 else 1.87
-    tile([(.22,.83),(.42,yy+.32),(.58*l,yy+.32),(.82*l,.86)],.178,.13,1)
-    pipe([(.23,.91*s,.19),(.52,yy*s,.39),(.53*l,yy*s,.39),(.8*l,.93*s,.21)],.088)
-    for k in (.34,.49):box(k*l,s*yy,.38,.1,.33,.24,2,.035)
-   if j in (1,2,5):
-    beam((.17,s*(w-.48),.31),(l-.26,s*.93,.31),.236,.19,1)
-   for k in (.18,.57):pin(k*l,s*(w+(W2-w)*k-.41),.278,.094,.114,0,6)
-  if j in (3,4):
+   def trace(points,h,width,thick,m=1):path([(u,s*v,h) for u,v in points],width,thick,m)
+   def lock(u,v,h,r):
+    pin(u,v*s,h-.04,r,.089,0,12);pin(u,v*s,h+.043,.67*r,.063,2,6)
+   # notched rails with an exposed grating between cheek and edge
+   tile([(.023,.051),(.023,w-.12),(.48*l,(w+W2)*.5-.12),(.63*l,W2-.47),(l-.026,W2-.47),(l-.026,.051)],-.023,.147,1)
+   trace([(.04,w-.147),(.48*l,(w+W2)*.5-.147),(.64*l,W2-.49),(l-.04,W2-.49)],.161,.131,.134,2)
+   trace([(.63*l,W2-.085),(l-.04,W2-.085)],.094,.132,.185,1)
+   for k in range(8):box(l*(.646+.044*k),s*(W2-.278),.09,l*.022,.398,.194,0)
+   if j<3:
+    tile([(.05,1.1),(.05,w-.41),(.44*l,W2-.35),(.75*l,1.89),(.99*l,1.79),(.99*l,1.21),(.39*l,1.21)],.116,.123,2)
+    trace([(.08,w-.46),(.46*l,1.68),(.9*l,1.68)],.287,.21,.14)
+    for k in range(3):box(.19*l+k*.17,1.44*s,.282,.097,.42,.142,0)
+    lock(.21,w-.72,.234,.125)
+   if j==3:
+    part('13 Forked carrier '+str(s))
+    tile([(.012,.91),(.012,2.32),(.75,2.24),(1.5,1.74),(l-.71,1.74),(l-.21,1.19),(l-.21,.91)],.112,.207,2)
+    trace([(.15,2.19),(1.38,1.54),(l-.93,1.54),(l-.33,1.04)],.361,.204,.139)
+    for k in range(2):
+     trace([(.96,2.6-k*.19),(1.73,2.13-k*.19),(2.82,2.13-k*.19),(3.43,1.78-k*.19)],.164,.094,.128,2)
+    for u in (.57,1.66,2.49,3.62):
+     box(u,s*1.143,.365,.388,.52,.176,1,.048)
+     box(u,s*1.22,.482,.219,.32,.084,0)
+    for k in range(5):box(.28+k*.124,1.86*s,.393,.064,.56,.168,1)
+    part('14 Dorsal rails')
+    box(l/2,.825*s,.336,l-.21,.17,.46,0,.058)
+    pipe([(.086,.809*s,.22),(.35,.809*s,.651),(l-.35,.809*s,.651),(l-.086,.809*s,.22)],.096)
+    for u in (.41,1.43,2.57,l-.41):
+     box(u,s*.82,.577,.141,.392,.243,2,.067)
+     lock(u,1.02,.446,.082)
+   if j in (4,5):
+    part('16 Diamond frame '+str(s))
+    if j==4:
+     pts=[(1.487,1.29),(1.53,1.49),(2.5,2.33),(l,1.31)]
+     tile([(1.403,.64),(1.39,.92),(2.59,2.16),(l-.04,1.19),(l-.04,.36),(1.66,.36)],.121,.155,2)
+     trace([(1.51,.71),(2.63,1.61),(l,.85)],.3,.165,.149)
+     for k in range(3):
+      box(1.79+k*.207,s*2.291,.18,.171,.321,.177,2,.031)
+     trace([(1.42,2.55),(1.42,1.93),(1.78,1.44)],.171,.106,.128)
+    else:
+     pts=[(.0,1.31),(.94,.56),(1.21,.56)]
+     tile([(.02,1.18),(.99,.44),(l-.07,.44),(l-.07,1.46),(1.53,1.46),(.53,1.97),(.02,1.97)],.116,.147,1)
+     trace([(.0,.85),(.69,.34)],.293,.166,.151)
+     trace([(.19,2.16),(.96,1.76),(l-.13,1.76)],.238,.148,.249,2)
+    trace(pts,.353,.311,.304,1)
+    for u,v in pts[1:-1]:
+     pin(u,v*s,.128,.219,.406,2,10);lock(u,v,.515,.134)
+    for u,v in zip(pts,pts[1:]):
+     n=max(1,round(math.dist(u,v)/.32))
+     for k in range(n):
+      f=(k+.5)/n;lock(u[0]+(v[0]-u[0])*f,u[1]+(v[1]-u[1])*f,.498,.077)
+   if j==6:
+    part('18 Toe runner '+str(s))
+    tile([(.021,.53),(.021,1.33),(.56,1.33),(.95,1.7),(l-.12,1.7),(l-.12,.66)],.11,.141,2)
+    tile([(.12,2.07),(.71,1.86),(l-.44,1.86),(l-.44,2.66),(1.48,2.66)],.115,.12,1)
+    trace([(.12,.77),(.66,1.02),(l-.14,1.02)],.278,.219,.149)
+    trace([(.12,1.23),(.61,1.23),(1.1,1.55),(l-.19,1.55)],.284,.133,.091)
+    for k in range(2):box(1.67+k*.94,s*2.25,.26,.73,.36,.091,2,.037)
+  if j==0:
+   part('12A Turret saddle')
+   taper([(0,.78,.113,.75),(.93,.97,.11,.91),(1.89,1.05,.11,.46),(l,.82,.11,.39)],1)
    for s in (-1,1):
-    box(l/2,.56*s,.434,l,.19,.35,0,.064)
-    pipe([(.06,.74*s,.15),(.48,.74*s,.62),(l-.43,.74*s,.62),(l-.04,.74*s,.16)],.082)
-   for k in range(3):
-    x=(k+.5)*l/3
-    box(x,0,.351,l/3-.095,.91,.177,1,.051)
-    for h in range(5):box(x+(h-2)*.19,0,.5,.106,.77,.171,2,.032)
-    for e in (-1,1):box(x+e*.54,0,.58,.102,1.27,.126,1)
-  elif j==0:
-   taper([(0,.66,.19,.79),(.68,.82,.22,.97),(1.85,1.02,.21,.57),(l,.95,.21,.46)],1)
+    cheek([(.11,.26),(.27,.87),(.73,1.02),(2.36,.37),(2.36,.21)],s*.61,.143,2)
+   for k in range(8):box(l-.86+k*.11,0,.46,.063,1.34,.182,0)
+  if j in (1,2):
+   part('12B Coupling '+str(j))
+   box(l/2,0,.232,l-.04,1.86,.239,0,.073)
    for s in (-1,1):
-    cheek([(.12,.24),(.27,.87),(.69,1.04),(2.36,.39),(2.36,.2)],s*.63,.164,2)
+    box(l/2,s*.731,.42,l-.1,.315,.332,1,.075)
+    for k in range(4):box(.25+k*.37,.731*s,.579,.131,.4,.134,2)
+   for k in range(6):box(.15+k*(l-.3)/5,0,.434,.119,1.2,.214,2)
+   box(l/2,0,.563,l,.262,.182,1,.039)
+  if j==3:
+   part('14B Recessed spine')
+   box(l/2,0,.173,l,1.47,.133,0,.032)
    for s in (-1,1):
-    for k in range(3):
-     y=(1.12+.25*k)*s
-     beam((.21,y,.51),(1.46,y,.26),.13,.19,2)
-    box(1.59,1.4*s,.36,.167,.89,.221,0,.041)
-   for k in range(8):box(l-.84+k*.11,0,.54,.063,1.33,.196,0)
-  else:
+    beam((.11,s*.32,.277),(l-.11,s*.32,.277),.104,None,2)
+   for k in range(7):
+    u=.33+k*(l-.66)/6
+    box(u,0,.365,.247,1.26,.227,1,.046)
+    for s in (-1,1):pin(u,.451*s,.46,.079,.106,2,6)
+   box(l/2,0,.49,l-.29,.21,.154,2,.042)
+  if j==4:
+   part('15 Transverse coolers')
+   for y in (-1.73,-.64,.64,1.73):box(.644,y,.156,1.074,.321,.213,0,.039)
+   box(.642,0,.327,1.242,4.46,.224,0,.072)
    for s in (-1,1):
-    tile([(.04,.087),(.04,.81),(.43*l,.81),(l-.065,.34),(l-.065,.087)],.264,.236,1)
-    beam((.16,s*.61,.516),(.88*l,s*.22,.516),.137,.131,2)
-   box(l*.36,0,.56,.28,1.54,.182,2,.04)
- zone(name,a);part('13 Foot / locks')
+    for k in range(7):box(.651,s*(.66+.208*k),.547,1.21,.108,.298,1,.033)
+    box(.67,2.147*s,.496,.73,.61,.243,2,.048)
+    for k in (-1,1):pin(.67+k*.211,2.147*s,.59,.081,.114,1,8)
+   box(.65,0,.46,1.286,.96,.319,2,.086)
+   for k in range(5):box(.16+k*.244,0,.648,.101,.71,.167,1)
+   part('17 Recessed instrument')
+   box(2.42,0,.173,2.19,.818,.119,0)
+   for s in (-1,1):box(2.44,.414*s,.356,2.19,.139,.488,1,.046)
+   for k in range(4):
+    box(1.67+k*.431,0,.334,.29,.51,.254,2,.063)
+    pin(1.67+k*.431,0,.458,.096,.097,0,10)
+   box(3.46,0,.391,.413,1.215,.414,2,.079)
+   box(3.46,0,.627,.158,1.15,.097,4)
+  if j==5:
+   part('17B Lock bridge')
+   for s in (-1,1):
+    box(1.39,.513*s,.389,1.29,.38,.56,2,.067)
+    axle(1.11,.613*s,.584,.154,.452,1)
+   box(1.12,0,.724,.615,1.39,.178,1,.059)
+   pin(1.11,0,.798,.148,.103,6,10)
+   box(1.81,0,.394,.297,.811,.271,0,.063)
+   for s in (-1,1):pin(1.81,.249*s,.524,.105,.063,5)
+  if j==6:
+   taper([(.01,.423,.12,.487),(1.43,.311,.12,.309),(l,.276,.12,.28)],1,.045)
+
+ zone(name,a);part('19 Foot / locks')
  taper([(31.93,2.73,1.52,2.79),(33.43,3.43,1.55,3.06),(35.43,3.47,1.97,2.79)],1,.21)
  for s in (-1,1):
   box(34.48,1.97*s,2.91,1.77,2.81,.43,1,.104)
@@ -316,27 +423,42 @@ def deck(i):
   cheek([(15.82,7.17),(16.48,7.48),(17.05,10.32),(15.73,10.32)],2.85*s,.66,0)
   beam((16.44,2.93*s,7.23),(17.14,2.93*s,10.56),.58,.25,1)
   for y in (2.24,3.46):beam((16.16,y*s,7.55),(16.65,y*s,9.96),.129,.199,2)
+ zone(name,a+D/2,x=-.137)
  part('04 Recessed gate')
- box(15.85,0,8.68,1.72,3.4,2.83,0,.26)
+ box(15.79,0,8.68,1.813,2.52,2.83,0,.243)
  for s in (-1,1):
   part('05 Door '+str(s))
-  box(16.733,s*.772,8.62,.176,1.45,2.46,2,.11)
-  for y in (.094,1.48):box(16.88,y*s,8.61,.227,.139,2.51,1)
-  for h in (7.51,8.23,9.74):box(16.883,s*.776,h,.22,1.33,.133,1)
-  beam((16.92,.12*s,9.68),(16.92,1.41*s,8.31),.194,.225,1)
+  box(16.733,s*.562,8.62,.176,1.069,2.46,2,.073)
+  for y in (.076,1.092):box(16.88,y*s,8.61,.227,.11,2.51,1)
+  for h in (7.51,8.23,9.74):box(16.883,s*.571,h,.22,.988,.135,1)
+  beam((16.92,.096*s,9.68),(16.92,1.041*s,8.31),.16,.2,1)
   for k in range(5):
-   y=.21+.21*k
-   beam((16.834,y*s,8.29),(16.834,(y-.13)*s,9.53-y*.97),.087,.076,0)
-  for h in (7.81,9.19):pin(16.98,1.49*s,h,.105,.41)
-  beam((16.91,s*.27,8.01),(17.084,s*.27,8.01),.107,None,0,8)
+   y=.18+.167*k
+   beam((16.834,y*s,8.29),(16.834,(y-.1)*s,9.566-y*1.23),.091,.069,0)
+  for h in (7.81,9.19):pin(16.98,1.093*s,h,.105,.41)
+  beam((16.91,s*.21,8.01),(17.084,s*.21,8.01),.107,None,0,8)
+  cheek([(16.21,7.28),(16.8,7.56),(16.82,9.53),(16.42,10.03),(15.96,9.95),(15.96,7.31)],s*1.384,.39,2)
+  for k in range(8):box(16.836,1.393*s,7.897+.18*k,.157,.296,.076,1)
+ zone(name,a+D/2)
  part('06 Ribbed canopy')
- for k in range(-5,6):
+ for k in range(-4,5):
   cheek([(16.37,9.87),(17.32,9.87),(16.98,10.43),(16.37,10.43)],k*.312,.283,1)
  for y in (-.92,.92):pin(16.33,y,10.44,.272,.13,2,12)
  for k in range(2+i%3):
   y=(k-(1+i%3)*.5)*.32
   pipe([(11.03,y,10.2),(11.68,y,10.83),(15.41,y,10.83),(15.85,y,10.27)],.104)
  for x in (12.51,14.76):box(x,0,10.74,.19,1.51,.46,2,.063)
+ part('06 Crown access')
+ for s in (-1,1):
+  box(12.765,.813*s,10.635,.635,.129,.422,2,.048)
+  box(14.647,.813*s,10.635,3.145,.129,.422,2,.048)
+  for k in range(7):
+   x=12.7+k*.456
+   beam((x,s*.828,10.739),(x+.273,s*.828,10.886),.141,.116,1)
+ for x in (13.39,15.44):
+  box(x,0,10.873,.344,1.645,.198,1,.06)
+  for y in (-.61,.61):pin(x,y,10.941,.106,.131,0,6)
+ for k in range(6):box(15.76+k*.167,0,10.594,.09,1.338,.226,2)
  part('06B Underslung walkway')
  ring(12.19,15.81,6.71,.24,2,D-.02,0,16)
  for s in (-1,1):
@@ -358,12 +480,15 @@ def deck(i):
   for k in range(4):
    y=(1.9+.45*k)*s
    beam((11.06,y,10.39),(10.17,y,12.81),.17,.33,0)
+ for s in (-1,1):box(10.19,s*1.536,11.539,.375,.179,2.13,0,.039)
  for k in range(6):box(10.05,0,10.66+.33*k,.42,3.17,.119,2)
  for s in (-1,1):
   part('08 Apron cylinder '+str(s))
-  p=(13.52,s*4.15,11.24);q=(16.92,1.97*s,11.32)
+  p=(13.98,s*4.02,11.63);q=(16.89,1.973*s,11.678)
   def anchor(t):return (t[0],t[1],t[2]+surface(*t[:2]))
-  strut(anchor(q),anchor(p),.286)
+  part('08A Rod '+str(s))
+  strut(anchor(q),anchor(p),.253)
+  part('08 Apron cylinder '+str(s))
   for x,y,z in (p,q):
    # anchor pivots stay horizontal
    zone(name,a+D/2,z=surface(x,y))
@@ -378,7 +503,7 @@ def deck(i):
    y=s*(3.71+k*.29)
    box(14.53,y,10.51,1.46,.157,.184,2)
   part('08B Lock and end plate '+str(s))
-  for x,y in [(13.52,4.15),(16.92,1.97)]:
+  for x,y in [(13.98,4.02),(16.89,1.973)]:
    zone(name,a+D/2,z=surface(x,y))
    for o in (-.31,.31):pin(x+o,y*s,10.723,.086,.148,2,6)
   zone(name,a+D/2)
@@ -423,11 +548,23 @@ def deck(i):
     pin(x,y,10.62,.239,.166,2,12);pin(x,y,10.78,.156,.156,1,8)
     pin(x,y,10.927,.083,.097,0,6)
    pipe([(14.53,y,10.88),(14.73,y,11.1),(15.2,y,11.1),(15.45,y,10.88)],.062)
+  box(16.218,1.784*s,10.463,.349,1.158,.258,2,.049)
   for k in range(3+i%2):
-   box(16.6, s*(1.48+.222*k),10.6,.681,.119,.111,2)
+   box(16.6, s*(1.48+.222*k),10.521,.681,.119,.233,2)
+  pin(16.51,1.064*s,10.15,.211,.413,2,12)
   pin(16.51,1.064*s,10.49,.246,.142,0,16)
   pin(16.51,1.064*s,10.62,.14,.062,1,10)
   zone(name,a+D/2)
+  part('08E Inspection pockets '+str(s))
+  mounted(a+D/2,14.57,3.34*s)
+  for k in range(2):
+   x=14.56+k*.813;y=3.38*s
+   box(x,y,10.566,.62,.601,.327,0,.047)
+   box(x,y,10.777,.724,.688,.154,2,.058)
+   for off in (-.282,.282):
+    box(x+off,y,10.916,.133,.668,.168,1,.031)
+    box(x,y+off,10.916,.52,.111,.168,1,.032)
+   box(x,y,10.866,.383,.371,.085,0,.021)
   part('09 Open cable race '+str(s))
   mounted(a+D/2,12.82,s*.93)
   pipe([(10.45,s*.93,11.38),(11.57,s*.93,10.81),(12.71,s*.93,10.81),(12.94,s*.93,10.46)],.088)
@@ -533,7 +670,16 @@ def deck(i):
  for k in range(6):box(13.21+.25*k,0,18.22,.137,1.34,.15,0)
  box(13.86,0,17.6,1.84,2.98,1.15,1,.2)
  for k in range(6):
-  for l in range(3):beam((14.78,k*.4-1,17.31+l*.31),(14.87,k*.4-1,17.31+l*.31),.126,None,2,8)
+  for l in range(3):beam((14.72,k*.4-1,17.31+l*.31),(14.87,k*.4-1,17.31+l*.31),.126,None,2,8)
+ part('15 Rocker cheek plates')
+ for s in (-1,1):
+  y=1.435*s
+  cheek([(10.46,13.53),(12.84,13.53),(13.24,14.75),(12.72,15.35),(11.94,14.5),(10.46,14.14)],y,.148,2)
+  beam((10.61,1.534*s,13.76),(12.73,1.534*s,14.95),.129,.153,1)
+  for x,z in [(11.09,13.88),(12.72,14.88)]:
+   axle(x,y,z,.184,.447,0);axle(x,1.696*s,z,.119,.137,1)
+  for k in range(3):
+   beam((14.86,.98*s,17.3+.31*k),(14.86,.14*s,17.3+.31*k),.057,.065,2)
 def core():
  zone('10 Drum');part('Foundation')
  pin(0,0,.5,8.5,10,0,98)
@@ -603,12 +749,13 @@ def shoot(views):
    sp=area.spaces.active;sp.overlay.show_overlays=False;sp.region_3d.view_distance=78;sp.region_3d.view_location=(0,0,8);sp.shading.color_type='MATERIAL'
  S['platform_pitch_deg']=degrees
  if study:S.cycles.samples=4
- if not study:b.ops.wm.save_as_mainfile(filepath=os.path.join(root,mode+'.blend'),compress=True)
+ if not study:b.ops.wm.save_as_mainfile(filepath=os.path.join(scene_dir,mode+'.blend'),compress=True)
  for name,pos,target,w,ratio in views:
   if study and len(arg)==1 and name not in ('amber','blue'):continue
   if len(arg)>1 and name not in arg:continue
   S.camera=cams[name];S.render.resolution_x=980 if pilot else (930 if study else 1440);S.render.resolution_y=int(S.render.resolution_x/ratio)
-  S.render.filepath=os.path.join(root,mode+'_'+name+'.png');b.ops.render.render(write_still=True)
+  os.makedirs(render_dir, exist_ok=True)
+  S.render.filepath=os.path.join(render_dir,mode+'_'+name+'.png');b.ops.render.render(write_still=True)
 if pilot:
  core();leg(0);deck(0);setup();shoot([('fit',(42,-49,30),(3,-18,9),37,1.45),('drive',(21,-38,22),(6,-13,11),18,1.6),('side',(-40,-30,12),(0,-23,7),21,1.7)])
 def crown():
@@ -651,7 +798,7 @@ def crown():
   for k in range(8):
    box(9.77-k*.165,0,20.24+k*.424,.19,.93,.125,2)
   box(9.38,0,21.45,.54,.67,.76,1,.09)
-  for s in (-1,1):beam((9.68,.16*s,21.49),(9.77,.16*s,21.49),.092,None,0)
+  for s in (-1,1):beam((9.57,.16*s,21.49),(9.77,.16*s,21.49),.092,None,0)
  zone('50 Injector');part('Manifold')
  ring(6.05,6.81,23.39,.21,2,n=126)
  ring(6.37,6.99,20.13,.25,1,n=126)
@@ -668,14 +815,17 @@ def crown():
   for k in range(15):box(2.16+.27*k,0,21.16,.082,.65,.085,0)
   pin(1.17,0,20.79,.23,.48,1)
   zone('50 Injector',a+D/2);part('Emitter %d'%j)
-  ring(2.08,5.82,20.01,.2,2,D*.63,0,14)
+  ring(2.08,5.82,20.01,.2,2,D*.78,0,14)
   for k in range(3):
    r=2.54+k*1.26
    for h in range(-k-1,k+2):
-    x=r*cos(.75*h/r);y=r*sin(.75*h/r)
-    pin(x,y,20.18,.376,.22,0,10);pin(x,y,20.39,.335,.14,5,10)
+    x=r*cos(.55*h/r);y=r*sin(.55*h/r)
+    pin(x,y,20.012,.252,.389,0,10);pin(x,y,20.39,.217,.14,5,10)
   for s in (-1,1):beam((1.98,0,20.55),(5.66,s*1.84,20.55),.16,.19,1)
   box(4.18,0,20.56,3.66,.129,.13,3)
+  for x,y in ((2.04,0),(5.63,1.82),(5.63,-1.82),(5.76,0)):
+   pin(x,y,19.96,.103,.64,2,10)
+   pin(x,y,20.16,.147,.097,1,10)
 def base():
  zone('01 Basin');part('Plinth')
  pin(0,0,0,37.62,1.01,0,224)
@@ -727,6 +877,9 @@ if not pilot:
  ('amber',(0,-90,30),(0,0,8),80,1100/687),
  ('blue',(0,-90,30),(0,0,8),80,835/541),
  ('front',(0,-130,13),(0,0,11.1),80,950/438),
+ ('armor',(0,-40,40),(0,-24.4,6.82),21.84,.71),
+ ('coupler',(8,-34,24),(0,-21.7,8.2),12.6,1.52),
+ ('port',(-28,-29,7.1),(0,-24.51,6.39),13.7,1.98),
  ('refLow',(-7,-49,12.48),(-10.45,-13,9.5),32,1.6),
  ('refHigh',(13,-45,31),(-2.2,-8,14.47),36,1.6),
  ('refVideo',(0,-57,25),(0,0,21.11),29,16/9),

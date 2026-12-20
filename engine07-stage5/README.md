@@ -11,19 +11,19 @@
 
 ## 重建与检查
 
-脚本同目录输出，同名文件会更新。手工修改请另存。PowerShell 示例
+工程输出到 scenes，渲染输出到 renders。同名文件会更新。手工修改请另存。PowerShell 示例
 
     $b = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
-    & $b -b --factory-startup --python-exit-code 1 -P engine.py -- clay tower crown rocker grille mouth injector petal refCup refYoke overview blue front plan refLow refHigh amber
-    & $b -b --factory-startup --python-exit-code 1 -P engine.py -- paint overview tower mouth rocker
-    & $b -b clay.blend --python-exit-code 1 -P verify.py
-    & $b -b clay.blend --python-exit-code 1 -P audit.py -- all
-    & $b -b clay.blend --python-exit-code 1 -P audit.py -- all bevel
+    & $b -b --factory-startup --python-exit-code 1 -P scripts/engine.py -- clay tower crown rocker grille mouth injector petal refCup refYoke overview blue front plan refLow refHigh amber
+    & $b -b --factory-startup --python-exit-code 1 -P scripts/engine.py -- paint overview tower mouth rocker
+    & $b -b scenes/clay.blend --python-exit-code 1 -P scripts/verify.py
+    & $b -b scenes/clay.blend --python-exit-code 1 -P scripts/audit.py -- all
+    & $b -b scenes/clay.blend --python-exit-code 1 -P scripts/audit.py -- all bevel
 
-省略机位名输出全部。渲染和建模仅需 Blender。可选的 python compare.py 本地参考目录路径 使用 Pillow 和 Windows Arial 字体生成并排图。含参考照片的并排图保留在本地交付包内。
+省略机位名输出全部。渲染和建模仅需 Blender。可选的 python scripts/compare.py 本地参考目录路径 使用 Pillow 和 Windows Arial 字体生成并排图。含参考照片的并排图保留在本地交付包内。
 
 ## 结果与局限
 
-checks.txt 记录基础网格和求值后检查。静态 BVH 表面接触容差 0.00005，排除冰雪。共 25899 个网格块连入主体。摇臂缸体接触 14 组耳座对象，未检出与其他对象交叉。另检查端部格栅与外舱、斜罩与塔鼓、喷孔与主隔梁、点火轴与主隔梁、汇流管与喷孔。
+checks/checks.txt 记录基础网格和求值后检查。静态 BVH 表面接触容差 0.00005，排除冰雪。共 25899 个网格块连入主体。摇臂缸体接触 14 组耳座对象，未检出与其他对象交叉。另检查端部格栅与外舱、斜罩与塔鼓、喷孔与主隔梁、点火轴与主隔梁、汇流管与喷孔。
 
 静态连接包括承力结构的相交搭接。检测不能排除所有内嵌穿插，未验证运动范围。塔冠主副舱排列、喷孔数量、点火井深度和遮挡区走管按多张参考估算。没有绑定转向动画，材质仍为初步分色。

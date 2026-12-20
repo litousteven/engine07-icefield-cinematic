@@ -1,10 +1,6 @@
-sm*.jpg
-angles.jpg
-compare*.jpg
-*.zip
-*.blend1
-*.log
-top.tmp
-probe.blend
-pilot.blend
+/comparisons/
+/packages/
+/renders/
+/work/
 *.blend[0-9]
+/scenes/pilot.blend
