@@ -1,0 +1,243 @@
+{
+  "schema": "m10-platform-id-pixel-stats-v1",
+  "label": "trial35",
+  "claimed_gate_pass": false,
+  "status": "DIAGNOSTIC_PIXEL_COUNTS_ONLY_NOT_G5_OR_HUMAN_SIGNOFF",
+  "source_meta": "idvis-meta.json",
+  "views": {
+    "overhead": {
+      "categories": {
+        "crown_armor_petals": {
+          "pixels": 10885,
+          "fraction_of_visible_platform": 0.1765
+        },
+        "radiator_bands": {
+          "pixels": 625,
+          "fraction_of_visible_platform": 0.0101
+        },
+        "gothic_buttresses": {
+          "pixels": 1681,
+          "fraction_of_visible_platform": 0.0273
+        },
+        "cooling_cowls_and_flyers": {
+          "pixels": 4121,
+          "fraction_of_visible_platform": 0.0668
+        },
+        "roof_exchanger_outer_grilles": {
+          "pixels": 141,
+          "fraction_of_visible_platform": 0.0023
+        },
+        "rim_compressor_intake_grilles": {
+          "pixels": 470,
+          "fraction_of_visible_platform": 0.0076
+        },
+        "outer_shoulder_face_grilles": {
+          "pixels": 595,
+          "fraction_of_visible_platform": 0.0096
+        },
+        "shoulder_pipe_bundles": {
+          "pixels": 734,
+          "fraction_of_visible_platform": 0.0119
+        },
+        "other_roof_machinery": {
+          "pixels": 28142,
+          "fraction_of_visible_platform": 0.4563
+        },
+        "underside_subsystem": {
+          "pixels": 0,
+          "fraction_of_visible_platform": 0.0
+        },
+        "crown_ring_carriers_and_turntable": {
+          "pixels": 14283,
+          "fraction_of_visible_platform": 0.2316
+        },
+        "other_platform": {
+          "pixels": 0,
+          "fraction_of_visible_platform": 0.0
+        }
+      },
+      "total_visible_platform_pixels": 61677,
+      "opaque_nonplatform_occluder_pixels": 740648
+    },
+    "threequarter": {
+      "categories": {
+        "crown_armor_petals": {
+          "pixels": 2329,
+          "fraction_of_visible_platform": 0.1591
+        },
+        "radiator_bands": {
+          "pixels": 602,
+          "fraction_of_visible_platform": 0.0411
+        },
+        "gothic_buttresses": {
+          "pixels": 383,
+          "fraction_of_visible_platform": 0.0262
+        },
+        "cooling_cowls_and_flyers": {
+          "pixels": 1508,
+          "fraction_of_visible_platform": 0.103
+        },
+        "roof_exchanger_outer_grilles": {
+          "pixels": 342,
+          "fraction_of_visible_platform": 0.0234
+        },
+        "rim_compressor_intake_grilles": {
+          "pixels": 274,
+          "fraction_of_visible_platform": 0.0187
+        },
+        "outer_shoulder_face_grilles": {
+          "pixels": 305,
+          "fraction_of_visible_platform": 0.0208
+        },
+        "shoulder_pipe_bundles": {
+          "pixels": 345,
+          "fraction_of_visible_platform": 0.0236
+        },
+        "other_roof_machinery": {
+          "pixels": 5225,
+          "fraction_of_visible_platform": 0.3569
+        },
+        "underside_subsystem": {
+          "pixels": 12,
+          "fraction_of_visible_platform": 0.0008
+        },
+        "crown_ring_carriers_and_turntable": {
+          "pixels": 3313,
+          "fraction_of_visible_platform": 0.2263
+        },
+        "other_platform": {
+          "pixels": 0,
+          "fraction_of_visible_platform": 0.0
+        }
+      },
+      "total_visible_platform_pixels": 14638,
+      "opaque_nonplatform_occluder_pixels": 178758
+    },
+    "low": {
+      "categories": {
+        "crown_armor_petals": {
+          "pixels": 29925,
+          "fraction_of_visible_platform": 0.1526,
+          "by_front_roi": {
+            "PLAT-A": 3628,
+            "PLAT-B": 9112,
+            "PLAT-C": 0,
+            "PLAT-D": 0
+          }
+        },
+        "radiator_bands": {
+          "pixels": 9250,
+          "fraction_of_visible_platform": 0.0472,
+          "by_front_roi": {
+            "PLAT-A": 0,
+            "PLAT-B": 3787,
+            "PLAT-C": 0,
+            "PLAT-D": 0
+          }
+        },
+        "gothic_buttresses": {
+          "pixels": 8118,
+          "fraction_of_visible_platform": 0.0414,
+          "by_front_roi": {
+            "PLAT-A": 6799,
+            "PLAT-B": 0,
+            "PLAT-C": 0,
+            "PLAT-D": 0
+          }
+        },
+        "cooling_cowls_and_flyers": {
+          "pixels": 17841,
+          "fraction_of_visible_platform": 0.091,
+          "by_front_roi": {
+            "PLAT-A": 0,
+            "PLAT-B": 6201,
+            "PLAT-C": 1657,
+            "PLAT-D": 0
+          }
+        },
+        "roof_exchanger_outer_grilles": {
+          "pixels": 5394,
+          "fraction_of_visible_platform": 0.0275,
+          "by_front_roi": {
+            "PLAT-A": 0,
+            "PLAT-B": 0,
+            "PLAT-C": 3538,
+            "PLAT-D": 0
+          }
+        },
+        "rim_compressor_intake_grilles": {
+          "pixels": 5566,
+          "fraction_of_visible_platform": 0.0284,
+          "by_front_roi": {
+            "PLAT-A": 0,
+            "PLAT-B": 0,
+            "PLAT-C": 5207,
+            "PLAT-D": 0
+          }
+        },
+        "outer_shoulder_face_grilles": {
+          "pixels": 7254,
+          "fraction_of_visible_platform": 0.037,
+          "by_front_roi": {
+            "PLAT-A": 0,
+            "PLAT-B": 0,
+            "PLAT-C": 5606,
+            "PLAT-D": 0
+          }
+        },
+        "shoulder_pipe_bundles": {
+          "pixels": 7953,
+          "fraction_of_visible_platform": 0.0406,
+          "by_front_roi": {
+            "PLAT-A": 0,
+            "PLAT-B": 789,
+            "PLAT-C": 3773,
+            "PLAT-D": 0
+          }
+        },
+        "other_roof_machinery": {
+          "pixels": 57194,
+          "fraction_of_visible_platform": 0.2917,
+          "by_front_roi": {
+            "PLAT-A": 0,
+            "PLAT-B": 1422,
+            "PLAT-C": 29992,
+            "PLAT-D": 8
+          }
+        },
+        "underside_subsystem": {
+          "pixels": 8381,
+          "fraction_of_visible_platform": 0.0428,
+          "by_front_roi": {
+            "PLAT-A": 0,
+            "PLAT-B": 2171,
+            "PLAT-C": 91,
+            "PLAT-D": 15
+          }
+        },
+        "crown_ring_carriers_and_turntable": {
+          "pixels": 39164,
+          "fraction_of_visible_platform": 0.1998,
+          "by_front_roi": {
+            "PLAT-A": 13611,
+            "PLAT-B": 13427,
+            "PLAT-C": 14,
+            "PLAT-D": 0
+          }
+        },
+        "other_platform": {
+          "pixels": 0,
+          "fraction_of_visible_platform": 0.0,
+          "by_front_roi": {
+            "PLAT-A": 0,
+            "PLAT-B": 0,
+            "PLAT-C": 0,
+            "PLAT-D": 0
+          }
+        }
+      },
+      "total_visible_platform_pixels": 196040,
+      "opaque_nonplatform_occluder_pixels": 928533
+    }
+  }
+}

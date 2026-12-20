@@ -1,0 +1,107 @@
+{
+  "schema": "m10-platform-id-visibility-mask-v1",
+  "label": "trial35",
+  "source_file": "D:\\litou\\project\\blender\\engine\\analysis\\engine07-review\\full\\rebuild\\verification\\platform\\candidates\\trial35\\Engine07-M10-trial35-WIP.blend",
+  "claimed_gate_pass": false,
+  "status": "DIAGNOSTIC_ID_MASKS_ONLY_NOT_G5_OR_HUMAN_SIGNOFF",
+  "encoding": "linear emission colours, Standard view, film transparent; RGB=palette, A=visibility",
+  "palette_linear_emission": {
+    "crown_armor_petals": [
+      1.0,
+      0.05,
+      0.4
+    ],
+    "radiator_bands": [
+      0.0,
+      0.75,
+      1.0
+    ],
+    "gothic_buttresses": [
+      1.0,
+      0.8,
+      0.0
+    ],
+    "cooling_cowls_and_flyers": [
+      0.1,
+      1.0,
+      0.1
+    ],
+    "roof_exchanger_outer_grilles": [
+      0.1,
+      0.25,
+      1.0
+    ],
+    "rim_compressor_intake_grilles": [
+      0.0,
+      1.0,
+      0.5
+    ],
+    "outer_shoulder_face_grilles": [
+      1.0,
+      0.3,
+      0.0
+    ],
+    "shoulder_pipe_bundles": [
+      0.65,
+      0.1,
+      1.0
+    ],
+    "other_roof_machinery": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "underside_subsystem": [
+      0.45,
+      0.25,
+      0.08
+    ],
+    "crown_ring_carriers_and_turntable": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "other_platform": [
+      0.85,
+      0.55,
+      0.65
+    ]
+  },
+  "nonplatform_occluders": "black emission",
+  "platform_object_counts_by_category": {
+    "roof_exchanger_outer_grilles": 8,
+    "other_roof_machinery": 13,
+    "cooling_cowls_and_flyers": 12,
+    "crown_armor_petals": 5,
+    "crown_ring_carriers_and_turntable": 21,
+    "gothic_buttresses": 3,
+    "shoulder_pipe_bundles": 5,
+    "radiator_bands": 2,
+    "outer_shoulder_face_grilles": 7,
+    "rim_compressor_intake_grilles": 7,
+    "underside_subsystem": 14
+  },
+  "views": [
+    {
+      "key": "overhead",
+      "scene": "01 | Overhead",
+      "width": 1085,
+      "height": 1080,
+      "file": "idvis-overhead.png"
+    },
+    {
+      "key": "threequarter",
+      "scene": "02 | Three-quarter",
+      "width": 720,
+      "height": 416,
+      "file": "idvis-threequarter.png"
+    },
+    {
+      "key": "low",
+      "scene": "03 | Low close view",
+      "width": 1833,
+      "height": 1146,
+      "file": "idvis-low.png"
+    }
+  ]
+}
