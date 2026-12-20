@@ -8,6 +8,37 @@ root=os.path.dirname(os.path.abspath(__file__))
 arg=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else ['clay']
 mode=arg[0];pilot=mode=='pilot';color=mode=='paint'
 D=tau/7
+study=mode.startswith('study')
+degrees=float(mode[5:]) if study else 20
+pitch=math.radians(degrees)
+def fall(r):
+ return .77-max(0,r-13.1)*math.tan(pitch)
+def surface(x,y):return fall(math.hypot(x,y))
+gate=fall(16.9)
+def mounted(a,x,y):
+ # rigid tangent plane at the centre of a subsystem
+ global R,T
+ yaw=math.atan2(y,x)
+ R=M.Rotation(a+yaw,3,'Z')@M.Rotation(pitch,3,'Y')@M.Rotation(-yaw,3,'Z')
+ T=M.Rotation(a,3,'Z')@V((x,y,10.48+surface(x,y)))-R@V((x,y,10.48))
+def fit_point(q):
+ x,y,z=q;r=math.hypot(x,y)
+ if C.startswith(('40 ','41 ','50 ')):return V((x*.856,y*.856,16.68+(z-17.82)*.885))
+ if C.startswith('10 '):
+  m=min(1,max(0,(z-13.6)/4.22))
+  return V((x*(1-.144*m),y*(1-.144*m),z-1.14*m))
+ if not C.startswith('20 '):return q
+ key=section.split()[0]
+ if key in ('04','05'):dz=gate
+ elif key in ('06C','07','10','11','11B'):dz=.77*max(0,min(1,(13.53-z)/2.67))
+ elif key=='14':
+  # Follow shoulder and meet the upper chord at the tangent point.
+  u=min(1,max(0,(r-18.38)/4.2))
+  dz=(1-u)*fall(r)+u*(7.6+(fall(18.38)+1.15)*.64-10.48)
+ elif key in ('01','02','03','06','06B','08C','12'):
+  dz=fall(r) if z>=9.35 else gate*min(1,max(0,(r-10)/5.6))
+ else:dz=0
+ return V((x,y,z+dz))
 groups={}; parts={}
 def zone(name,a=0,slope=0,x=0,y=0,z=0):
  global R,T,C
@@ -15,11 +46,12 @@ def zone(name,a=0,slope=0,x=0,y=0,z=0):
  R=M.Rotation(a,3,'Z')@M.Rotation(slope,3,'Y')
  T=M.Rotation(a,3,'Z')@V((x,y,z))
 def part(name):
- global P
+ global P,section
+ section=name
  P=parts.setdefault((C,name),([],[],[]))
 def geo(v,f,m):
  vs,fs,ms=P;k=len(vs)
- vs.extend(T+R@V(p) for p in v)
+ vs.extend(fit_point(T+R@V(p)) for p in v)
  fs.extend(tuple(i+k for i in q) for q in f);ms.extend([m]*len(f))
 def bridge(a,b,m):
  n=len(a)
@@ -84,7 +116,12 @@ def leg(i):
  a=-pi/2+i*D;name='30 Arm %02d'%i
  zone(name,a)
  # a flared saddle, neck, arched underside and toe
- stations=[(13.75,3.82,10.47,7.21),(16.6,3.52,10.52,7.16),(18.38,2.92,10.22,6.71),(20.1,2.52,9.62,6.04),(24.3,2.43,7.34,3.88),(28.1,2.68,5.23,2.02),(30.35,3.03,4.14,1.44),(33.76,3.27,2.86,1.36)]
+ def shoulder(x):return 10.48+fall(x)
+ h=shoulder(18.38)
+ stations=[(13.75,3.88,shoulder(13.75),7.35),(16.6,3.72,shoulder(16.6),6.92+gate*.68),
+  (18.38,3.32,h,h-3.06),(20.1,2.98,h-.73,h-3.91),
+  (24.3,2.84,6.82+(h-9.33)*.41,3.76+(h-9.33)*.41),
+  (28.1,2.96,4.98,1.94),(30.35,3.16,4.01,1.43),(33.76,3.36,2.86,1.36)]
  def interp(x,j):
   for p,q in zip(stations,stations[1:]):
    if x<=q[0]:return p[j]+(q[j]-p[j])*(x-p[0])/(q[0]-p[0])
@@ -258,7 +295,8 @@ def deck(i):
  zone(name,a+D/2);part('01 Undercroft')
  ring(8,15.95,6.94,.44,0,D-.004,0,18)
  ring(14.55,16.17,7.33,.29,2,D-.006,0,18)
- ring(8,13.53,9.94,.54,1,D-.004,0,18)
+ ring(8,13.1,9.94,.54,1,D-.004,0,18)
+ ring(13.1,13.53,9.94,.54,1,D-.004,0,18)
  ring(15.89,16.68,9.91,.57,1,D-.004,0,18)
  ring(13.51,15.92,9.94,.53,2,.211,0,6)
  for s in (-1,1):
@@ -323,19 +361,27 @@ def deck(i):
  for k in range(6):box(10.05,0,10.66+.33*k,.42,3.17,.119,2)
  for s in (-1,1):
   part('08 Apron cylinder '+str(s))
-  p=(13.81,s*4.21,11.02);q=(17.71,3.55*s,11.09)
-  strut(q,p,.286)
+  p=(13.52,s*4.15,11.24);q=(16.92,1.97*s,11.32)
+  def anchor(t):return (t[0],t[1],t[2]+surface(*t[:2]))
+  strut(anchor(q),anchor(p),.286)
   for x,y,z in (p,q):
+   # anchor pivots stay horizontal
+   zone(name,a+D/2,z=surface(x,y))
+   foot=.43*math.tan(pitch)
+   cheek([(x-.44,10.38+foot),(x+.44,10.38-foot),(x+.44,10.79),(x-.44,10.79)],y,.85,2)
    box(x,y,10.612,.89,.84,.32,2,.069)
    for off in (-.293,.293):
     cheek([(x-.41,10.49),(x+.45,10.49),(x+.21,z+.22),(x-.15,z+.22)],y+off,.126,1)
    axle(x,y,z,.169,.98,0);axle(x,y+.48*s,z,.114,.138,1)
+  mounted(a+D/2,14.53,4*s)
   for k in range(3):
    y=s*(3.71+k*.29)
    box(14.53,y,10.51,1.46,.157,.184,2)
   part('08B Lock and end plate '+str(s))
-  for x,y in [(13.81,4.21),(17.71,3.55)]:
+  for x,y in [(13.52,4.15),(16.92,1.97)]:
+   zone(name,a+D/2,z=surface(x,y))
    for o in (-.31,.31):pin(x+o,y*s,10.723,.086,.148,2,6)
+  zone(name,a+D/2)
   part('08C Flared shoulder '+str(s))
   def wing(q,z,h,m=1):panel([(x,s*y) for x,y in q],z,h,m)
   wing([(15.68,2.53),(17.17,2.31),(18.47,3.64),(18.28,5.69),(17.29,6.11),(15.03,5.37)],10.03,.53,1)
@@ -353,32 +399,69 @@ def deck(i):
    x=14.29+k*.53
    beam((x,s*4.42,10.58+k*.028),(x,s*5.55,10.58+k*.028),.069,.117,1)
    beam((x,s*4.45,10.58+k*.028),(x+.49,s*5.52,10.58+k*.028),.061,.071,2)
+  mounted(a+D/2,14.66,s*1.95)
+  zone(name,a+D/2)
+  part('08C Lattice '+str(s))
+  # diagonal ribs on the triangular armour outside the cylinder
+  wing([(14.18,3.89),(17.21,3.89),(17.21,5.41),(14.18,5.41)],10.42,.283,2)
+  for row in range(4):
+   u=14.28+row*.71
+   for y in (3.98,4.68):
+    beam((u,y*s,10.73),(u+.65,(y+.66)*s,10.73),.067,.099,2)
+    beam((u,(y+.66)*s,10.73),(u+.65,y*s,10.73),.067,.099,2)
+    beam((u,y*s,10.73),(u+.71,y*s,10.73),.079,.098,1)
   part('08D Pit frame '+str(s))
   # open well beside drive, recessed pipe manifold
-  for y in (1.37,3.13):
+  for y in (1.07,2.83):
    box(14.66,y*s,10.655,2.93,.146,.43,1,.032)
-  for x in (13.29,16.04):box(x,s*2.25,10.65,.163,1.88,.441,2)
-  for k in range(6):box(13.49+k*.132,s*2.25,10.76,.058,1.65,.133,0)
+  for x in (13.29,16.04):box(x,s*1.95,10.65,.163,1.88,.441,2)
+  for k in range(6):box(13.49+k*.132,s*1.95,10.76,.058,1.65,.133,0)
   for k in range(2):
-   y=(1.81+k*.83)*s
+   y=(1.51+k*.83)*s
    box(15.04,y,10.43,1.46,.68,.44,0,.101)
    for x in (14.54,15.45):
     pin(x,y,10.62,.239,.166,2,12);pin(x,y,10.78,.156,.156,1,8)
     pin(x,y,10.927,.083,.097,0,6)
    pipe([(14.53,y,10.88),(14.73,y,11.1),(15.2,y,11.1),(15.45,y,10.88)],.062)
-  if (i+int(s))%3==0:
-   for k in range(5):
-    box(15.22+k*.154,2.25*s,11.235,.079,1.86,.114,2)
-   for y in (1.39,3.11):box(15.56,s*y,11.015,.89,.121,.42,1)
   for k in range(3+i%2):
    box(16.6, s*(1.48+.222*k),10.6,.681,.119,.111,2)
   pin(16.51,1.064*s,10.49,.246,.142,0,16)
   pin(16.51,1.064*s,10.62,.14,.062,1,10)
+  zone(name,a+D/2)
   part('09 Open cable race '+str(s))
+  mounted(a+D/2,12.82,s*.93)
   pipe([(10.45,s*.93,11.38),(11.57,s*.93,10.81),(12.71,s*.93,10.81),(12.94,s*.93,10.46)],.088)
+  mounted(a+D/2,15.37,1.22*s)
   for k in range(2):
    y=(1.12+k*.33)*s
    beam((14.74,y,10.47),(16.11,y,10.48),.131,.19,1)
+  zone(name,a+D/2)
+  part('14 Curved bay / '+str(s))
+  # circular return ends inside the arm shoulder
+  rows=[]
+  for k in range(25):
+   u=1.156*k/24
+   x=25.13-8.05*cos(u);y=s*8.05*sin(u)
+   rows.append((x,y))
+  for k,((x,y),(X,Y)) in enumerate(zip(rows,rows[1:])):
+   def back(xx,yy):
+    return (xx-1.44*cos(yy/8.05),yy+s*1.44*abs(yy)/8.05)
+   panel([back(x,y),(x,y),(X,Y),back(X,Y)],9.97,.52,1)
+   if k>=4:
+    # Web under the curved flange; leave the centre clear for the doors.
+    panel([(x-.24,y),(x-.059,y),(X-.059,Y),(X-.24,Y)],9.27,.76,2)
+    if k%2==0:
+     beam((x,y,9.31),(X,Y,9.94),.093,.079,1)
+   if k>7:
+    panel([back(x,y),back(X,Y),(X-2.32,Y+s*.39),(x-2.32,y+s*.39)],10.01,.401,2)
+   if k>3 and k%3==1:
+    beam((x-.24,y,9.42),(x-1.52,y+s*.81,10.07),.221,.206,2)
+   beam((x,y,10.5),(X,Y,10.5),.138,.146,4)
+   if k>=4:beam((x-.06,y,9.28),(X-.06,Y,9.28),.19,.186,2)
+   if k>=4:beam((x-.12,y,9.78),(X-.12,Y,9.78),.197,.123,0)
+   if k>=4 and k%2==0:
+    beam((x-.25,y,9.21),(x-.25,y,10.15),.155,.46,0)
+  zone(name,a+D/2)
  zone(name,a)
  # flared intake and swept wings around each arm
  part('10 Central throat')
@@ -433,8 +516,8 @@ def deck(i):
   pipe([(11.33,1.51*s,13.81),(11.33,1.51*s,14.44),(12.5,1.51*s,15.45),(13.65,1.51*s,17.48)],.11)
   beam((11,y,13.66),(13.3,y,15.75),.61,.86,1)
   beam((13.4,y,13.59),(12.68,y,15.44),.58,.78,2)
-  ram((9.66,y,16.42),(12.9,y,14.53),.27)
-  beam((10,y,16.93),(14.14,y,17.64),.62,.93,1)
+  ram((8.38,y,15.95),(12.9,y,14.53),.27)
+  beam((8.09,y,16.11),(14.14,y,17.64),.62,.93,1)
   beam((12.66,y,15.42),(14.13,y,17.63),.62,.81,0)
  for x,z in [(12.78,15.27),(13.89,17.44)]:
   beam((x,-1.72,z),(x,1.72,z),.51,None,2,24)
@@ -503,16 +586,28 @@ def shoot(views):
   if name.startswith('ref'):
    d.type='PERSP';d.lens=w
   o=b.data.objects.new(name,d);S.collection.objects.link(o);o.location=pos;o.rotation_euler=(V(target)-V(pos)).to_track_quat('-Z','Y').to_euler();cams[name]=o
+  if name in ('amber','blue'):
+   W,H,cx,cy,rr,bh,k,az={'amber':(1100,687,574,302,432,207,.245,26.8),'blue':(835,541,416,255,386,187,.125,25.1)}[name]
+   g=math.sqrt(1-k*k);st=bh/rr*g;ct=math.sqrt(1-st*st);dist=36.55*ct/k
+   ang=math.radians(az);center=V((0,0,2.46))
+   o.location=center+V((sin(ang)*ct,-cos(ang)*ct,st))*dist
+   o.rotation_euler=(center-o.location).to_track_quat('-Z','Y').to_euler()
+   d.type='PERSP';d.lens=rr*g*dist/36.55*36/W
+   d.shift_x=(W/2-cx)/W;d.shift_y=(cy-bh*k-H/2)/W
   if name=='plan':o.rotation_euler=(0,0,pi-.069)
  S.camera=cams[views[0][0]]
- S.render.resolution_percentage=100;S.render.resolution_x=1200;S.render.resolution_y=909
+ S.render.use_file_extension=True
+ S.render.resolution_percentage=100;S.render.resolution_x=1440;S.render.resolution_y=round(1440/views[0][-1])
  for area in b.context.screen.areas:
   if area.type=='VIEW_3D':
    sp=area.spaces.active;sp.overlay.show_overlays=False;sp.region_3d.view_distance=78;sp.region_3d.view_location=(0,0,8);sp.shading.color_type='MATERIAL'
- b.ops.wm.save_as_mainfile(filepath=os.path.join(root,mode+'.blend'),compress=True)
+ S['platform_pitch_deg']=degrees
+ if study:S.cycles.samples=4
+ if not study:b.ops.wm.save_as_mainfile(filepath=os.path.join(root,mode+'.blend'),compress=True)
  for name,pos,target,w,ratio in views:
+  if study and len(arg)==1 and name not in ('amber','blue'):continue
   if len(arg)>1 and name not in arg:continue
-  S.camera=cams[name];S.render.resolution_x=980 if pilot else 1440;S.render.resolution_y=int(S.render.resolution_x/ratio)
+  S.camera=cams[name];S.render.resolution_x=980 if pilot else (930 if study else 1440);S.render.resolution_y=int(S.render.resolution_x/ratio)
   S.render.filepath=os.path.join(root,mode+'_'+name+'.png');b.ops.render.render(write_still=True)
 if pilot:
  core();leg(0);deck(0);setup();shoot([('fit',(42,-49,30),(3,-18,9),37,1.45),('drive',(21,-38,22),(6,-13,11),18,1.6),('side',(-40,-30,12),(0,-23,7),21,1.7)])
@@ -629,6 +724,9 @@ if not pilot:
  for j in range(7):leg(j);deck(j)
  crown();setup()
  shoot([('overview',(39,-76,66),(0,0,6),82,1.32),
+ ('amber',(0,-90,30),(0,0,8),80,1100/687),
+ ('blue',(0,-90,30),(0,0,8),80,835/541),
+ ('front',(0,-130,13),(0,0,11.1),80,950/438),
  ('refLow',(-7,-49,12.48),(-10.45,-13,9.5),32,1.6),
  ('refHigh',(13,-45,31),(-2.2,-8,14.47),36,1.6),
  ('refVideo',(0,-57,25),(0,0,21.11),29,16/9),
