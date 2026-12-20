@@ -503,6 +503,49 @@ def add_platform_details(builder, shape):
                     f"bay {bay+1} cooling cowl lip clamp",
                     _at(theta, 20.258, tc, zz), _at(theta, 20.365, tc, zz),
                     .058, "alloy", 6)
+        # Trial33: heavy flying buttress frames transfer the new tall cowls
+        # onto the roof flanks, echoing the reference's large diagonal
+        # gothic trusses. Each side gets a thick steel strut from a radial
+        # yoke pin high on the cowl to a graphite/ alloy anchor shoe on the
+        # sloping deck below, plus a secondary cross-tie to the other side.
+        for sign in (-1, 1):
+            rel_foot = sign * 7.35
+            thf = theta + radians(rel_foot)
+            rf = 20.38
+            zf = _surface_z(shape, bay, g, thf, rf)
+            foot = _at(thf, rf, 0.0, zf + .26)
+            apex = _at(theta, 20.155, sign * 1.12, lip_zt + .085)
+            p("roof_fly_brace", "steel").beam(
+                f"bay {bay+1} cooling cowl flying buttress {sign:+d}",
+                apex, foot, .18, "steel",
+                normal=(cos(theta + radians(rel_foot * .45)),
+                        sin(theta + radians(rel_foot * .45)), 0.0),
+                depth=.155)
+            # Steel/graphite anchor sole follows the actual roof at the foot.
+            _block(p("roof_fly_shoe", "graphite"),
+                   f"bay {bay+1} flying buttress graphite anchor sole {sign:+d}",
+                   thf, rf, 0.0, .40, .43, zf - .095, zf + .285,
+                   .12, .15, "graphite", .84)
+            _block(p("roof_fly_shoe_trim", "alloy"),
+                   f"bay {bay+1} flying buttress anchor alloy saddle {sign:+d}",
+                   thf, rf, 0.0, .27, .31, zf + .26, zf + .41,
+                   .08, .10, "alloy", .88)
+            pin_out = _at(theta, 20.35, sign * 1.12, lip_zt + .085)
+            pin_in = _at(theta, 19.98, sign * 1.12, lip_zt + .085)
+            p("roof_fly_pin", "alloy").cylinder(
+                f"bay {bay+1} flying buttress apex yoke pin {sign:+d}",
+                pin_in, pin_out, .115, "alloy", 10)
+            # Flat graphite gusset cheek just outside the cowl wall.
+            g0 = _at(theta, 20.245, sign * 1.19, lip_zt - .50)
+            g1 = _at(theta, 20.245, sign * 1.19, lip_zt - .10)
+            p("roof_fly_gusset", "graphite").beam(
+                f"bay {bay+1} flying buttress graphite gusset {sign:+d}",
+                g0, g1, .21, "graphite", normal=_radial(theta), depth=.13)
+            for zz in (lip_zt - .41, lip_zt - .19):
+                p("roof_fly_pin", "alloy").cylinder(
+                    f"bay {bay+1} flying buttress gusset clamp {sign:+d}",
+                    _at(theta, 20.30, sign * 1.19, zz),
+                    _at(theta, 20.425, sign * 1.19, zz), .057, "alloy", 6)
         # Two flanking horizontal-piston service units with end glands.
         for sign, rel in ((-1, -11.15), (1, 11.15)):
             th = theta + radians(rel)
@@ -769,6 +812,11 @@ def add_platform_details(builder, shape):
         "roof_cowl_dark": ("Platform • cooling cowl real graphite vent pockets/slots", "graphite"),
         "roof_cowl_bars": ("Platform • cooling cowl front-lip raised intake bars", "tooling"),
         "roof_cowl_bolts": ("Platform • cooling cowl lip clamp studs", "alloy"),
+        "roof_fly_brace": ("Platform • cooling cowl heavy flying buttress struts", "steel"),
+        "roof_fly_shoe": ("Platform • flying buttress graphite deck anchor soles", "graphite"),
+        "roof_fly_shoe_trim": ("Platform • flying buttress alloy anchor saddles", "alloy"),
+        "roof_fly_pin": ("Platform • flying buttress yoke pins and clamps", "alloy"),
+        "roof_fly_gusset": ("Platform • flying buttress graphite gusset cheeks", "graphite"),
         "rim_face_dark": ("Platform • rim compressor outer-face intake graphite bed", "graphite"),
         "rim_face_fins": ("Platform • rim compressor outer-face intake heat fins", "tooling"),
         "rim_face_ties": ("Platform • rim compressor outer-face intake cross bars", "tooling"),
