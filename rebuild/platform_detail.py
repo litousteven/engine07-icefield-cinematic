@@ -546,6 +546,47 @@ def add_platform_details(builder, shape):
                     f"bay {bay+1} flying buttress gusset clamp {sign:+d}",
                     _at(theta, 20.30, sign * 1.19, zz),
                     _at(theta, 20.425, sign * 1.19, zz), .057, "alloy", 6)
+        # Trial34: thick service pipe bundles from each cowl flank down the
+        # actual sloping roof toward the rim. Two substantial steel/graphite
+        # pressure pipes and one smaller warm copper return share bolted
+        # saddles; elbows bend over the real roof, not free-floating lines.
+        def _deck_pt(r, tc, lift):
+            xx, yy, _ = _at(theta, r, tc, 0.0)
+            zz0 = _surface_z(shape, bay, g, atan2(yy, xx), hypot(xx, yy))
+            return (xx, yy, zz0 + lift)
+
+        for sign in (-1, 1):
+            for pipe_no, (dt, rad, pm) in enumerate(((-.115, .105, "steel"),
+                                                      (.115, .105, "graphite"),
+                                                      (.265, .055, "warm"))):
+                tc0 = sign * (1.98 + dt)
+                pts = [_at(theta, 20.085, tc0, lip_zt - .47 - pipe_no * .045),
+                       _at(theta, 20.31, tc0 + sign * .04, zm - .60 - pipe_no * .04),
+                       _deck_pt(20.74, tc0 + sign * .055, .15 + rad),
+                       _deck_pt(21.36, tc0 + sign * .13, .16 + rad),
+                       _deck_pt(21.86, tc0 + sign * .20, .18 + rad)]
+                for j in range(len(pts) - 1):
+                    p("roof_pipe_bundle", pm).cylinder(
+                        f"bay {bay+1} shoulder pipe bundle {sign:+d} line{pipe_no+1} seg{j+1}",
+                        pts[j], pts[j + 1], rad, pm, 12 if pipe_no < 2 else 8)
+                # Alloy saddle collars around the two roof-bound elbows and
+                # the roof manifold foot.
+                for j in (2, 3):
+                    a, b = pts[j], pts[j + 1]
+                    k0 = [a[i] + (b[i] - a[i]) * .07 for i in range(3)]
+                    k1 = [a[i] + (b[i] - a[i]) * .19 for i in range(3)]
+                    k2 = [a[i] + (b[i] - a[i]) * .79 for i in range(3)]
+                    k3 = [a[i] + (b[i] - a[i]) * .93 for i in range(3)]
+                    for kk, (u, v) in enumerate(((k0, k1), (k2, k3))):
+                        p("roof_pipe_clamps", "alloy").cylinder(
+                            f"bay {bay+1} shoulder pipe bundle clamp {sign:+d} line{pipe_no+1} {j}-{kk}",
+                            u, v, rad + .043, "alloy", 12 if pipe_no < 2 else 8)
+                # Copper line uses warm steel glands instead of graphite look.
+                if pipe_no == 2:
+                    p("roof_pipe_clamps", "graphite").cylinder(
+                        f"bay {bay+1} copper return bulkhead gland {sign:+d}",
+                        _at(theta, 20.085, tc0, lip_zt - .56),
+                        _at(theta, 20.085, tc0, lip_zt - .43), .078, "graphite", 10)
         # Two flanking horizontal-piston service units with end glands.
         for sign, rel in ((-1, -11.15), (1, 11.15)):
             th = theta + radians(rel)
@@ -817,6 +858,8 @@ def add_platform_details(builder, shape):
         "roof_fly_shoe_trim": ("Platform • flying buttress alloy anchor saddles", "alloy"),
         "roof_fly_pin": ("Platform • flying buttress yoke pins and clamps", "alloy"),
         "roof_fly_gusset": ("Platform • flying buttress graphite gusset cheeks", "graphite"),
+        "roof_pipe_bundle": ("Platform • heavy shoulder pipe bundles", "tooling"),
+        "roof_pipe_clamps": ("Platform • pipe bundle elbows/glands/collars", "tooling"),
         "rim_face_dark": ("Platform • rim compressor outer-face intake graphite bed", "graphite"),
         "rim_face_fins": ("Platform • rim compressor outer-face intake heat fins", "tooling"),
         "rim_face_ties": ("Platform • rim compressor outer-face intake cross bars", "tooling"),
